@@ -1,0 +1,119 @@
+%==============================================================================
+% Section 2: Conventions and Legacy Index Map
+%==============================================================================
+\section{Conventions and Legacy Index Map}
+\label{sec:conventions}
+
+This section fixes the Lorentzian conventions used throughout the paper.
+Detailed convention tables are collected in Appendix~\ref{app:A}; the main
+text gives only the minimum needed for the calculations.
+
+\subsection{Signature, Frame, and Orientation}
+\label{sec:conventions:signature}
+
+The signature is
+\begin{equation}
+  \eta_{ab} = \mathrm{diag}(-1,+1,+1,+1).
+\end{equation}
+Frame indices are $a,b,\ldots=0,1,2,3$; spatial frame indices are
+$i,j,k=1,2,3$.  Time corresponds to $a=0$.
+
+The orientation is fixed by
+\begin{equation}
+  \epsilon_{0123} = +1, \qquad \epsilon^{0123} = -1.
+\end{equation}
+The sign flip for the raised epsilon follows from $\eta^{00}=-1$.
+The epsilon symbol and the epsilon tensor are distinguished throughout.
+
+\subsection{Coframe Ansatz}
+\label{sec:conventions:coframe}
+
+The Lorentzian closed-FLRW coframe is
+\begin{equation}
+  e^0 = N(t)\,dt, \qquad e^i = r(t)\,\sigma^i,
+\end{equation}
+where $\sigma^i$ are the left-invariant 1-forms on $\Sthree\simeq SU(2)$,
+normalised so that
+\begin{equation}
+  \int_{\Sthree}\sigma^1\wedge\sigma^2\wedge\sigma^3 = V_3.
+\end{equation}
+The unit-round normalisation gives $V_3=2\pi^2$.
+
+\subsection{$S^3$ Curvature Normalisation}
+\label{sec:conventions:s3norm}
+
+The principal convention is the unit-round $\Sthree$ normalisation,
+\begin{equation}
+  {}^{(3)}R = \frac{6\chi}{r^2}, \qquad \chi = 1.
+\end{equation}
+Earlier DPPU computations often use $\chi=4$.  The two conventions are related
+by the replacement $\chi\to4\chi$; they encode the same curvature geometry
+and do not affect the branch status.  In tables where a comparison with
+earlier conventions is needed, the value $\chi=4$ is shown explicitly.
+
+\subsection{Hodge Dual}
+\label{sec:conventions:hodge}
+
+For a 2-form $\omega$ in Lorentzian 4D,
+\begin{equation}
+  {*}{*}\,\omega = -\omega.
+\end{equation}
+The self-dual / anti-self-dual decomposition therefore requires complexification:
+\begin{equation}
+  \omega^{\pm} = \tfrac{1}{2}(\omega \mp i\,{*}\omega), \qquad
+  {*}\omega^{\pm} = \pm i\,\omega^{\pm}.
+\end{equation}
+This differs from the real SD/ASD decomposition in the Euclidean DPPU papers.
+The difference affects only the interpretive Appendix~\ref{app:H}.
+
+\subsection{Riemann Convention}
+\label{sec:conventions:riemann}
+
+The Riemann tensor follows the existing DPPU sign convention:
+\begin{equation}
+  R^a{}_{\!bcd}
+  = \partial_c\Gamma^a{}_{\!db}
+  - \partial_d\Gamma^a{}_{\!cb}
+  + \Gamma^a{}_{\!ce}\Gamma^e{}_{\!db}
+  - \Gamma^a{}_{\!de}\Gamma^e{}_{\!cb}.
+\end{equation}
+The global sign of the bulk Nieh--Yan exact-form identity depends on this
+curvature convention and is tracked explicitly in Appendix~\ref{app:F}.
+
+\subsection{Torsion Conventions}
+\label{sec:conventions:torsion}
+
+The Einstein--Cartan connection decomposes as
+\begin{equation}
+  \omega^a{}_{\!b} = \bar\omega^a{}_{\!b} + K^a{}_{\!b},
+\end{equation}
+and the torsion 2-form is
+\begin{equation}
+  T^a = de^a + \omega^a{}_{\!b}\wedge e^b.
+\end{equation}
+Here $K^a{}_{\!b}$ is the contortion.  No torsion kinetic term is introduced.
+The variables $\eta(t)$ and $V(t)$ may depend on time but their canonical
+momenta are primary constraints, so they are auxiliary variables.
+
+\subsection{Legacy Index Map}
+\label{sec:conventions:indexmap}
+
+In the Euclidean DPPU convention the Euclidean $S^1$ fibre occupies frame
+index $a=3$ and the spatial indices are $0,1,2$.  In the present Lorentzian
+convention the time direction is $a=0$ and the spatial indices are $1,2,3$.
+The correspondence is
+\begin{equation}
+  a_{\mathrm{new}} = (a_{\mathrm{old}} + 1) \bmod 4.
+\end{equation}
+This map is an odd permutation of $(0,1,2,3)$, so epsilon tensors and Hodge
+duals from the Euclidean tables cannot be carried over by simple relabelling.
+The full correspondence table is given in Appendix~\ref{app:A}.
+
+\subsection{Scope of Conventions}
+\label{sec:conventions:scope}
+
+The above conventions are fixed for the entire paper.  All subsequent branch
+classifications are stated under these conventions.  Changing the signature,
+the Riemann sign, or the $\Sthree$ normalisation would alter signs and
+coefficients but would not change the subject of the claims, which are
+restricted to the present convention.

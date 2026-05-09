@@ -1,0 +1,118 @@
+%==============================================================================
+% Appendix B: Hamiltonian Derivations and Constraint Diagnostics
+%==============================================================================
+\section{Hamiltonian Derivations and Constraint Diagnostics}
+\label{app:B}
+
+This appendix supplements Section~\ref{sec:hamiltonian}.
+
+\subsection{ADM Reduction}
+\label{app:B:adm}
+
+For the metric $ds^2=-N^2dt^2+r^2d\Omega_3^2$, the extrinsic curvature is
+\begin{equation}
+  K_{ij} = \frac{\dot r}{Nr}h_{ij}, \qquad K = \frac{3\dot r}{Nr}.
+\end{equation}
+Hence
+\begin{equation}
+  K_{ij}K^{ij} = \frac{3\dot r^2}{N^2r^2},
+  \qquad K^2 = \frac{9\dot r^2}{N^2r^2},
+  \qquad {}^{(3)}R = \frac{6\chi}{r^2}.
+\end{equation}
+The ADM bulk Lagrangian is
+\begin{equation}
+  L_{\mathrm{ADM}}
+  = \frac{V_3 r^3 N}{2\kappa^2}
+    \!\left({}^{(3)}R + K_{ij}K^{ij} - K^2\right)
+  = A\!\left(\chi Nr - \frac{r\dot r^2}{N}\right)
+  = L_{\mathrm{EH}},
+\end{equation}
+with $A=3V_3/\kappa^2$.
+
+\subsection{Direct Ricci Reduction}
+\label{app:B:ricci}
+
+From
+\begin{equation}
+  \bar R = \frac{6}{N^2}
+    \!\left(\frac{\ddot r}{r}
+           - \frac{\dot N\dot r}{Nr}
+           + \frac{\dot r^2}{r^2}
+           + \frac{N^2\chi}{r^2}\right),
+\end{equation}
+the Lagrangian before total-derivative removal is
+\begin{equation}
+  L_{\mathrm{before}}
+  = A\!\left(\frac{r^2\ddot r}{N}
+            + \frac{r\dot r^2}{N}
+            + \chi Nr
+            - \frac{r^2\dot r\dot N}{N^2}\right).
+\end{equation}
+The difference $L_{\mathrm{before}} - L_{\mathrm{EH}}$ equals
+\begin{equation}
+  \frac{d}{dt}\!\left(\frac{Ar^2\dot r}{N}\right).
+\end{equation}
+This equals the GHY slice functional of Appendix~\ref{app:G}.
+
+\subsection{Branch Functions}
+\label{app:B:branches}
+
+All $\alpha=0$ EC+NY branches share the form
+\begin{equation}
+  L_{\mathrm{red}} = Ar\!\left(NF - \frac{\dot r^2}{N}\right).
+\end{equation}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+Branch & $F$ \\
+\midrule
+H0 & $\chi$ \\
+AX & $\chi - \eta^2$ \\
+VT & $\chi + \dfrac{V^2r^2}{9}$ \\
+MX & $\chi - \eta^2 + \dfrac{V^2r^2}{9}
+       + \dfrac{2}{3}V\eta\kappa^2 r\,\theta_{\mathrm{NY}}$ \\
+\bottomrule
+\end{tabular}
+\caption{Branch functions for the $\alpha=0$ EC+NY Lorentzian branches.}
+\label{tab:app:B:branches}
+\end{table}
+
+The canonical momentum and constraint are
+\begin{equation}
+  p_r = -\frac{2Ar\dot r}{N},
+  \qquad
+  \mathcal{C} = -\frac{p_r^2}{4Ar} - ArF.
+\end{equation}
+
+\subsection{Auxiliary Equations}
+\label{app:B:aux}
+
+\paragraph{AX.}
+$\partial_\eta F = -2\eta = 0 \Rightarrow \eta=0$.
+
+\paragraph{VT.}
+$\partial_V F = \tfrac{2Vr^2}{9} = 0 \Rightarrow V=0$.
+
+\paragraph{MX.}
+\begin{align}
+  \partial_\eta F &= -2\eta + \tfrac{2}{3}V\kappa^2 r\,\theta_{\mathrm{NY}} = 0,\\
+  \partial_V F    &= \tfrac{2Vr^2}{9} + \tfrac{2}{3}\eta\kappa^2 r\,\theta_{\mathrm{NY}} = 0.
+\end{align}
+Equivalently,
+\begin{equation}
+  V\kappa^2 r\,\theta_{\mathrm{NY}} - 3\eta = 0,
+  \qquad
+  Vr + 3\eta\kappa^2\theta_{\mathrm{NY}} = 0.
+\end{equation}
+The determinant of the $(\eta,V)$ auxiliary Hessian is
+\begin{equation}
+  -\frac{4r^2}{9}\!\left(1 + \kappa^4\theta_{\mathrm{NY}}^2\right).
+\end{equation}
+Up to a positive overall factor, the non-degeneracy is governed by
+$-(1+\kappa^4\theta_{\mathrm{NY}}^2)$.  For real $\theta_{\mathrm{NY}}$ this
+is non-zero, so $\eta=V=0$ follows.  In the Dirac-style language of
+Section~\ref{sec:hamiltonian}, $\partial_\eta F=\partial_V F=0$ are secondary
+auxiliary constraints; the non-degenerate Hessian determines the auxiliary
+multipliers at the next step.

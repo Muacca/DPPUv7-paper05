@@ -1,0 +1,117 @@
+%==============================================================================
+% Section 6: Pontryagin and Nieh-Yan Diagnostic Channels
+%==============================================================================
+\section{Pontryagin and Nieh-Yan Diagnostic Channels}
+\label{sec:pontryagin}
+
+This section introduces $\Pform$, $\Pint$, $\PX$, $\PQ$, and $\QNY$ as
+mutually independent diagnostic quantities.  Although they all appear in the
+neighbourhood of the ``odd-parity'' or ``boundary'' language, their
+mathematical levels and roles in the paper differ.
+
+\subsection{$\Pform$: Exact Zero in the Lorentzian Branch}
+\label{sec:pontryagin:pform}
+
+The form-Hodge Pontryagin density is defined as
+\begin{equation}
+  \Pform = \tfrac{1}{4}\,R^{ab}{}_{\!cd}\,({*}R_{ab})^{cd},
+\end{equation}
+where the Hodge star acts on the form indices $(c,d)$.  In the Lorentzian
+convention of Section~\ref{sec:conventions} one has ${*}{*}=-1$ on 2-forms.
+
+In all Lorentzian closed-FLRW EC branches of the present paper (AX, VT, MX),
+\begin{equation}
+  \Pform = 0.
+\end{equation}
+This zero arises from an algebraic cancellation in the form-Hodge contraction,
+not from vanishing curvature.  Representative non-zero curvature blocks remain
+(see Appendix~\ref{app:C}).  The statement $\Pform=0$ is therefore a strong
+form-channel statement but does not suppress diagnostics defined via different
+contractions.
+
+\subsection{$\Pint$: Channel Split and MX Internal Non-Zero}
+\label{sec:pontryagin:pint}
+
+The internal-pair diagnostic $\Pint$ is obtained by contracting a
+Pfaffian-type combination over the internal curvature-pair indices.  With the
+Lorentzian metric-aware epsilon ($\epsilon^{0123}=-1$), the $S^3$
+normalisation parameter $\chi$ retained, in the MX sector:
+\begin{equation}
+  P_{\mathrm{int}}^{\mathrm{MX}}
+  = \frac{2V\eta(-V^2r^2 + 9\eta^2 - 9\chi)}{9r^3}.
+\end{equation}
+For AX and VT:
+\begin{equation}
+  P_{\mathrm{int}}^{\mathrm{AX}} = P_{\mathrm{int}}^{\mathrm{VT}} = 0.
+\end{equation}
+The older $\chi=4$ form and the Euclidean comparison are given in
+Appendix~\ref{app:C}.
+
+The co-existence
+\begin{equation}
+  \Pform = 0, \qquad P_{\mathrm{int}}^{\mathrm{MX}} \neq 0
+\end{equation}
+is not a contradiction: the two quantities contract different index pairs.
+Furthermore, the non-vanishing of $\Pint$ does not break the $\alpha=0$
+Hamiltonian constraint.  On the real auxiliary solution $\eta=V=0$, both
+$P_{\mathrm{int}}^{\mathrm{MX}}$ and the local Nieh--Yan scalar
+\begin{equation}
+  \Lambda_{\mathrm{NY}}^{\mathrm{MX}}(t)
+  = \theta_{\mathrm{NY}}\frac{2V(t)\eta(t)}{r(t)}
+\end{equation}
+vanish on shell.  Their off-shell non-vanishing belongs to the diagnostic
+dictionary; it is not an admissibility failure.
+
+\subsection{Five Diagnostic Quantities}
+\label{sec:pontryagin:five}
+
+The five diagnostic quantities used in this paper occupy different algebraic
+channels:
+
+\begin{itemize}
+  \item $\Pform$: form-Hodge Pontryagin diagnostic.
+  \item $\Pint$: internal-pair curvature diagnostic.
+  \item $\QNY$: exact-form Nieh--Yan boundary primitive.
+  \item $\PX$: canonical obstruction diagnostic for the Weyl local jet
+        (Sections \ref{sec:weyl}--\ref{sec:branches}).
+  \item $\PQ$: companion canonical diagnostic for the same jet.
+\end{itemize}
+
+In particular:
+\begin{itemize}
+  \item $\Pform=0$ does \emph{not} imply $\Pint=0$ or $\QNY=0$.
+  \item $\PX$ and $\PQ$ are canonical obstruction diagnostics, not Pontryagin
+        densities.
+  \item Retention of the $\dot N$ witness in $\PX$ while $\PQ$ is present
+        does not constitute local cancellation.
+\end{itemize}
+The full table, the mode-by-diagnostic matrix, and the visual firewall
+diagram are given in Appendix~\ref{app:E}.
+
+\subsection{$\QNY$ as a Boundary Channel}
+\label{sec:pontryagin:qny}
+
+The Nieh--Yan exact-form primitive is
+\begin{equation}
+  \QNY = e^a\wedge T_a.
+\end{equation}
+It carries an endpoint functional and is a boundary channel distinct from
+$\Pform$ and $\Pint$.  Therefore, even when $\Pform=0$, the off-shell
+endpoint functional of $\QNY$ need not vanish.  The global sign of the bulk
+exact-form identity depends on the frame-curvature convention; the endpoint
+formula is given in Section~\ref{sec:boundary} and the sign convention in
+Appendix~\ref{app:F}.
+
+\subsection{Scope and Restrictions}
+\label{sec:pontryagin:scope}
+
+\begin{itemize}
+  \item $\Pform=0$ does not imply $\Pint=0$.
+  \item $\Pform=0$ does not imply $\QNY=0$.
+  \item $P_{\mathrm{int}}^{\mathrm{MX}}\neq0$ does not imply Hamiltonian
+        inadmissibility.
+  \item $\PX$ and $\PQ$ are canonical obstruction diagnostics; they are not
+        Pontryagin densities.
+  \item Anomaly/chirality language is limited to the weak analogy in
+        Section~\ref{sec:discussion}.
+\end{itemize}

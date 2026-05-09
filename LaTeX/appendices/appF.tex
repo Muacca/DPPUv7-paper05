@@ -1,0 +1,110 @@
+%==============================================================================
+% Appendix F: Nieh-Yan Boundary Orientation and Sign Conventions
+%==============================================================================
+\section{Nieh--Yan Boundary Orientation and Sign Conventions}
+\label{app:F}
+
+This appendix records the exact-form primitive, endpoint orientation, and sign
+conventions for $\QNY$.
+
+\subsection{Definition}
+\label{app:F:def}
+
+The Nieh--Yan 4-form \cite{NiehYan1982} is
+\begin{equation}
+  N_{\mathrm{NY}} = T^a\wedge T_a - e^a\wedge e^b\wedge R_{ab}.
+\end{equation}
+Its exact-form primitive is
+\begin{equation}
+  \QNY = e^a\wedge T_a, \qquad d\QNY = N_{\mathrm{NY}},
+\end{equation}
+up to the global curvature sign convention of Appendix~\ref{app:A}.
+
+\subsection{Direct Evaluation for AX}
+\label{app:F:ax}
+
+For AX the torsion 2-forms are
+\begin{equation}
+  T^1 = \frac{2\eta}{r}\,e^{23},\qquad
+  T^2 = \frac{2\eta}{r}\,e^{31},\qquad
+  T^3 = \frac{2\eta}{r}\,e^{12}.
+\end{equation}
+Hence
+\begin{equation}
+  e^i\wedge T_i
+  = \frac{2\eta}{r}\!\left(e^1\wedge e^{23}
+                          + e^2\wedge e^{31}
+                          + e^3\wedge e^{12}\right)
+  = \frac{6\eta}{r}\,e^{123},
+\end{equation}
+and therefore
+\begin{equation}
+  \int_{\Sigma_t}\QNY^{\mathrm{AX}} = 6V_3 r^2\eta.
+\end{equation}
+
+\subsection{VT and MX}
+\label{app:F:vtmx}
+
+For VT, $T^i\propto e^0\wedge e^i$, so $e^i\wedge T_i$ contains repeated
+$e^i$ and vanishes:
+\begin{equation}
+  \QNY^{\mathrm{VT}} = 0.
+\end{equation}
+MX is the superposition of AX and VT, so
+\begin{equation}
+  \QNY^{\mathrm{MX}} = \QNY^{\mathrm{AX}} = \frac{6\eta}{r}\,e^{123}.
+\end{equation}
+
+\subsection{Bulk Exact-Form Sign}
+\label{app:F:sign}
+
+With the curvature sign convention of Appendix~\ref{app:A}, AX and MX satisfy
+\begin{equation}
+  d\QNY = -(T^a\wedge T_a - e^a\wedge e^b\wedge R_{ab}).
+\end{equation}
+For VT both sides vanish identically.  This is a convention statement, not a
+failure of exact-form tracking.  Reversing the frame-curvature sign convention
+would flip the sign of the AX/MX bulk relation but would not change the
+endpoint functional.
+
+\subsection{Endpoint Orientation}
+\label{app:F:orientation}
+
+The oriented boundary is
+\begin{equation}
+  \partial\mathcal{M} = \Sigma_{t_f} - \Sigma_{t_i}.
+\end{equation}
+Hence
+\begin{equation}
+  \int_{\partial\mathcal{M}}\QNY = \QNY(t_f) - \QNY(t_i).
+\end{equation}
+For AX and MX:
+\begin{equation}
+  \int_{\partial\mathcal{M}}\QNY
+  = 6V_3\!\left(r_f^2\eta_f - r_i^2\eta_i\right).
+\end{equation}
+For VT:
+\begin{equation}
+  \int_{\partial\mathcal{M}}\QNY = 0.
+\end{equation}
+
+\subsection{Boundary Condition Compatibility}
+\label{app:F:bc}
+
+Under the endpoint conditions $\delta r = \delta\eta = \delta V = 0$,
+\begin{equation}
+  \delta\!\left[6V_3\!\left(r_f^2\eta_f - r_i^2\eta_i\right)\right] = 0.
+\end{equation}
+The $\QNY$ endpoint channel is therefore compatible with the main boundary
+strategy.
+
+\subsection{Remarks}
+\label{app:F:remarks}
+
+\begin{itemize}
+  \item The MX local scalar $\theta_{\mathrm{NY}}\frac{2V\eta}{r}$ is not the same as
+        the exact endpoint functional.
+  \item $\Pform=0$ does not imply $\QNY=0$ off shell.
+  \item Orientation reversal changes the sign of the whole endpoint expression;
+        it does not define a new branch.
+\end{itemize}

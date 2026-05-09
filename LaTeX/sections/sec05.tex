@@ -1,0 +1,118 @@
+%==============================================================================
+% Section 5: Boundary Variational Consistency
+%==============================================================================
+\section{Boundary Variational Consistency: EH/GHY Lemma and Endpoint BC}
+\label{sec:boundary}
+
+For a minisuperspace with a Lorentzian interval $[t_i,t_f]$, total derivatives
+must not simply be discarded; the boundary functional and the endpoint
+boundary conditions must be stated explicitly.  This section separates the
+EH/GHY sector from the Nieh--Yan endpoint sector.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/fig2_boundary_geometry.png}
+  \caption{Spacetime cylinder, EH/GHY lemma, and oriented $\QNY$ endpoint.}
+  \label{fig:boundary_geometry}
+\end{figure}
+
+\subsection{EH/GHY Lemma}
+\label{sec:boundary:ghy}
+
+The total derivative separated in Appendix~\ref{app:B} is
+\begin{equation}
+  B_{\mathrm{EH}} = \frac{3V_3 r^2\dot r}{\kappa^2 N}.
+\end{equation}
+The induced metric on the constant-$t$ slice is $h_{ij}=r^2\gamma_{ij}$, and
+with future normal $n=N^{-1}\partial_t$ the extrinsic curvature is
+\begin{equation}
+  K_{ij} = \frac{\dot r}{Nr}h_{ij}, \qquad K = \frac{3\dot r}{Nr}.
+\end{equation}
+The GHY slice functional therefore equals
+\begin{equation}
+  S_{\mathrm{GHY}}[\Sigma_t]
+  = \frac{1}{\kappa^2}\int_{\Sigma_t}\sqrt{h}\,K
+  = \frac{3V_3 r^2\dot r}{\kappa^2 N}
+  = B_{\mathrm{EH}}.
+\end{equation}
+In the oriented boundary sense,
+\begin{equation}
+  S_{\mathrm{GHY},\partial}
+  = B_{\mathrm{EH}}(t_f) - B_{\mathrm{EH}}(t_i),
+\end{equation}
+which is consistent with the bulk action of Section~\ref{sec:hamiltonian}.
+
+\subsection{Boundary Variation}
+\label{sec:boundary:variation}
+
+After GHY completion the boundary variation of the EH sector is
+\begin{equation}
+  \delta(S_{\mathrm{EH}} + S_{\mathrm{GHY}})_\partial
+  = -\frac{6V_3 r\dot r}{\kappa^2 N}\,\delta r.
+\end{equation}
+The Dirichlet strategy $\delta r=0$ at $t_i$ and $t_f$ therefore cancels the
+EH endpoint variation.  The lapse is not gauge-fixed before variation; no
+independent $\delta N$ endpoint datum appears in the GHY-completed first-order
+boundary variation.
+
+\subsection{Nieh--Yan Endpoint Channel}
+\label{sec:boundary:ny}
+
+The Nieh--Yan exact-form primitive \cite{NiehYan1982} is defined as
+\begin{equation}
+  \QNY = e^a\wedge T_a.
+\end{equation}
+The exact-form statement must be read together with the frame-curvature sign
+convention of Appendix~\ref{app:F}: in the present convention AX and MX modes
+carry a global sign in the bulk identity, but this is a convention statement
+and does not affect the oriented endpoint functional.
+
+For AX and MX modes, off shell:
+\begin{equation}
+  \int_{\Sigma_t}\QNY = 6V_3 r(t)^2\eta(t).
+\end{equation}
+For VT this integral vanishes.  The oriented endpoint contribution is
+\begin{equation}
+  \Delta\QNY
+  = 6V_3\!\left(r_f^2\eta_f - r_i^2\eta_i\right).
+\end{equation}
+This boundary functional is distinct from $\Pform$ and $\Pint$; $\Pform=0$
+does not imply $\QNY=0$ off shell.
+
+\subsection{Endpoint Boundary Conditions}
+\label{sec:boundary:bc}
+
+The default endpoint conditions are
+\begin{equation}
+  \delta r = \delta\eta = \delta V = 0
+  \qquad\text{at}\quad t_i,\,t_f.
+\end{equation}
+Under these conditions $\delta\Delta\QNY=0$, so the Nieh--Yan endpoint channel
+is compatible with the variational principle.  Flux-type alternatives (fixing
+$\delta\QNY=0$ or $\QNY=0$ at endpoints) are more restrictive in the AX/MX
+sector; details are given in Appendix~\ref{app:G}.
+
+\subsection{Boundary Placement Summary}
+\label{sec:boundary:summary}
+
+\begin{itemize}
+  \item EH/GHY matching and the Dirichlet endpoint strategy are the main
+        boundary lemma.
+  \item The orientation, sign convention, and exact-form relation of $\QNY$
+        are detailed in Appendix~\ref{app:F}.
+  \item $Weyl^2$ boundary completion is not carried out for the main branch
+        and is left to future work.
+\end{itemize}
+
+\subsection{Scope and Restrictions}
+\label{sec:boundary:scope}
+
+\begin{itemize}
+  \item Discarding total derivatives as bulk-only is not the main strategy
+        here.
+  \item The $\QNY$ endpoint channel alone does not determine Hamiltonian
+        admissibility.
+  \item $\Pform=0$ does not imply $\QNY=0$.
+  \item $Weyl^2$ boundary completion is not used to remove the LCW
+        obstruction of Section~\ref{sec:weyl}.
+\end{itemize}

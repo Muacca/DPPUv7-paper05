@@ -1,0 +1,22 @@
+Paper05 EH/GHY matching check
+========================================================================
+
+[Slice quantities]
+normal=future_pointing
+K_trace=3*rd/(N*r)
+S_GHY_slice=3*V3*r**2*rd/(N*kappa**2)
+B_EH=3*V3*r**2*rd/(N*kappa**2)
+delta_boundary_EH_GHY=-6*V3*delta_r*r*rd/(N*kappa**2)
+
+[PASS] GHY slice functional equals the EH total-derivative primitive
+[PASS] direct Ricci reduction equals EH bulk after subtracting dB/dt
+[PASS] GHY-completed EH endpoint variation has the paper coefficient
+[PASS] GHY-completed EH endpoint variation has no independent delta_N term
+[PASS] oriented boundary is final minus initial -- B_EH(tf)-B_EH(ti)
+
+overall_verdict=PASS
+elapsed=0.1s
+
+Computation time: 0.1s
+
+*Script: scripts/paper05/eh_ghy_match.py

@@ -1,0 +1,144 @@
+%==============================================================================
+% Section 8: Lorentzian Branch Classification
+%==============================================================================
+\section{Lorentzian Branch Classification}
+\label{sec:branches}
+
+This section organises the $\alpha=0$ main branch, the Weyl-source diagnostic
+branches, and the EC Weyl-source quarantine branches in a single table.  The
+branch labels are formally introduced here.
+
+\subsection{LZ-H0: No-Torsion Baseline}
+\label{sec:branches:h0}
+
+LZ-H0 is the pure EH Lorentzian closed-FLRW reference branch.  The
+Hamiltonian constraint is the vacuum form from Section~\ref{sec:hamiltonian}:
+\begin{equation}
+  \HamEH = -\frac{p_r^2}{4Ar} - A\chi r = 0.
+\end{equation}
+The boundary treatment follows the EH/GHY lemma of Section~\ref{sec:boundary}.
+This branch is the comparison baseline; it carries no torsion response.
+
+\subsection{LZ-H1, H2, H3: $\alpha=0$ EC+NY Branches}
+\label{sec:branches:h123}
+
+LZ-H1 (AX), LZ-H2 (VT), and LZ-H3 (MX) are the $\alpha=0$ EC+NY branches.
+For real $\theta_{\mathrm{NY}}$ the torsion auxiliary equations close
+algebraically (Section~\ref{sec:hamiltonian}), so H1/H2/H3 are all
+Hamiltonian-admissible.
+
+H3/MX requires conditional treatment: the MX sector carries the off-shell
+$P_{\mathrm{int}}^{\mathrm{MX}}$ and the local Nieh--Yan scalar as additional
+diagnostic channels (Section~\ref{sec:pontryagin}).  These do not conflict
+with $\Pform=0$ and do not break Hamiltonian admissibility.
+
+\subsection{LZ-W0: Weyl Conditional Diagnostic}
+\label{sec:branches:w0}
+
+LZ-W0 is the torsionless Weyl diagnostic slice.  On isotropic FLRW the
+$Weyl^2$ term is conformally silent (Section~\ref{sec:weyl}), so the effect
+of $\alpha\neq0$ is invisible.  However, this silence does not probe the
+anisotropic spin-2 directions.  LZ-W0 is therefore not a main dynamical
+branch but serves as a bridge to Section~\ref{sec:weyl}.
+
+\subsection{LZ-LCW: Obstructed Weyl-Source Branch}
+\label{sec:branches:lcw}
+
+LZ-LCW is the $\alpha\neq0$ Levi-Civita Weyl-source branch.  By the LCW
+obstruction class of Section~\ref{sec:weyl}, the homogeneous spin-2 local jet
+carries a rank-five acceleration Hessian and a $\dot N$ witness.  LZ-LCW is
+therefore classified as locally obstructed.  This is not a full ghost theorem.
+
+\subsection{Local ECW Spin-2 Jet Quarantine}
+\label{sec:branches:ecw}
+
+The $\alpha\neq0$ branches with EC Weyl source are labelled ECW-AX, ECW-VT,
+ECW-MX.  The local diagnostic of the present paper is a conservative
+non-cancellation statement, not a full auxiliary-breakdown analysis.
+
+\textbf{Local ECW spin-2 non-cancellation criterion.}
+In the Lorentzian homogeneous $\Sthree$ spin-2 local jet tested here, none of
+the EC Weyl-source modes AX, VT, MX cancels the LCW-HD-LD metric witness.
+Here \emph{cancel} means simultaneously removing both the spin-2 acceleration
+Hessian witness $H_{AB}^{\mathrm{acc}}$ and the lapse-sensitive $\dot N$
+witness.  AX and MX additionally acquire torsion-momentum witnesses; VT does
+not acquire a torsion-momentum witness but retains the $\PX$ $\dot N$ witness
+and exhibits a $\PQ$ companion witness.
+
+The mode-level classification is:
+
+\begin{table}[H]
+\centering
+\begingroup
+\renewcommand{\arraystretch}{2.0}
+\begin{tabularx}{\linewidth}{YYYY}
+\toprule
+Branch & LCW witness & ECW effect & Classification \\
+\midrule
+ECW-AX & retained & torsion-momentum witness added & quarantine strengthened \\
+ECW-VT & retained & no torsion-momentum witness; no cancellation &
+  quarantine retained \\
+ECW-MX & retained & torsion-momentum witness added & quarantine strengthened \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\caption{Local ECW spin-2 jet quarantine results.}
+\label{tab:ecw}
+\end{table}
+
+Two readings of VT are possible.  In the source decomposition, the contortion
+time-derivative contribution of VT vanishes, so the LCW metric witness is not
+newly strengthened.  In the canonical obstruction diagnostic, however, the
+$\dot N$ dependence of $\PX$ is not removed and a $\PQ$ companion witness
+appears.  VT is therefore not classified as torsion-auxiliary breakdown but
+also not as a cancelling branch.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig4_five-channel_diagnostic_firewall.png}
+  \caption{Five-channel diagnostic firewall.  The figure separates the
+    form-Hodge Pontryagin statement ($\Pform$), the internal-pair diagnostic
+    ($\Pint$), the two canonical Weyl obstruction diagnostics ($\PX$, $\PQ$),
+    and the Nieh--Yan endpoint functional ($\QNY$).}
+  \label{fig:firewall}
+\end{figure}
+
+\subsection{Branch Taxonomy Table}
+\label{sec:branches:table}
+
+\begin{table}[H]
+\centering
+\begingroup
+\renewcommand{\arraystretch}{2.0}
+\begin{tabularx}{\linewidth}{YYY}
+\toprule
+Branch & Definition & Status in this paper \\
+\midrule
+LZ-H0  & pure EH reference & admissible reference \\
+LZ-H1  & $\alpha=0$ EC+NY AX & main admissible baseline \\
+LZ-H2  & $\alpha=0$ EC+NY VT & main admissible baseline \\
+LZ-H3  & $\alpha=0$ EC+NY MX & conditionally admissible; internal channel tracked \\
+LZ-W0  & isotropic Weyl diagnostic & conditional bridge only \\
+LZ-LCW & $\alpha\neq0$ LC Weyl-source & locally obstructed \\
+ECW-AX & $\alpha\neq0$ EC Weyl-source AX & locally quarantined, strengthened \\
+ECW-VT & $\alpha\neq0$ EC Weyl-source VT & locally quarantined, not strengthened \\
+ECW-MX & $\alpha\neq0$ EC Weyl-source MX & locally quarantined, strengthened \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\caption{Lorentzian branch taxonomy for the closed-FLRW $\Sthree$
+  minisuperspace.}
+\label{tab:taxonomy}
+\end{table}
+
+\subsection{Scope and Restrictions}
+\label{sec:branches:scope}
+
+\begin{itemize}
+  \item The ECW quarantine is a statement about the local homogeneous spin-2 jet.
+  \item A full ECW ghost theorem is not claimed.
+  \item A finite-amplitude EC-Weyl theorem is not claimed.
+  \item The $\alpha=0$ EC+NY baseline is excluded from the quarantine.
+  \item The $\PQ$ companion witness is not a genuine cancellation of the
+        lapse-sensitive witness.
+\end{itemize}

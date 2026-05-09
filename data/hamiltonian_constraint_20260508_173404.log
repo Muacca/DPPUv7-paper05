@@ -1,0 +1,43 @@
+Paper05 Hamiltonian constraint check
+========================================================================
+
+[EH reduction]
+L_before=-3*V3*(-chi*N(t)**3 - N(t)*r(t)*Derivative(r(t), (t, 2)) - N(t)*Derivative(r(t), t)**2 + r(t)*Derivative(N(t), t)*Derivative(r(t), t))*r(t)/(kappa**2*N(t)**2)
+B_EH=3*V3*r(t)**2*Derivative(r(t), t)/(kappa**2*N(t))
+L_EH=-3*V3*(-chi*N(t)**2 + Derivative(r(t), t)**2)*r(t)/(kappa**2*N(t))
+[PASS] direct R4 reduction equals EH bulk plus total derivative
+[PASS] ADM reduction equals the same EH bulk Lagrangian
+
+[Canonical constraint]
+p_r=-6*V3*r*rd/(N*kappa**2)
+H=-N*(36*F*V3**2*r**2 + kappa**4*p_r**2)/(12*V3*kappa**2*r)
+C=-(36*F*V3**2*r**2 + kappa**4*p_r**2)/(12*V3*kappa**2*r)
+dL_dN_normalized=(F*N**2 + rd**2)/N**2
+[PASS] Hamiltonian is N times the canonical constraint
+[PASS] lapse variation gives the normalized Friedmann constraint
+
+[Branch functions]
+H0: F=chi
+AX: F=chi - eta**2
+VT: F=(V**2*r**2 + 9*chi)/9
+MX: F=(V**2*r**2 + 6*V*eta*kappa**2*r*theta_NY + 9*chi - 9*eta**2)/9
+[PASS] AX auxiliary equation gives eta=0
+[PASS] VT auxiliary equation gives V=0
+
+[MX auxiliary closure]
+eq_eta_normalized=V*kappa**2*r*theta_NY - 3*eta
+eq_V_normalized=V*r + 3*eta*kappa**2*theta_NY
+aux_hessian_det=-4*r**2*(kappa**4*theta_NY**2 + 1)/9
+aux_det=-3*r*(kappa**4*theta_NY**2 + 1)
+[PASS] MX eta equation has paper normalization
+[PASS] MX V equation has paper normalization
+[PASS] MX true auxiliary Hessian determinant has the expected factor
+[PASS] MX auxiliary determinant has real-branch nonzero factor
+[PASS] MX equations imply V*r*(1+kappa^4*theta_NY^2)=0
+
+overall_verdict=PASS
+elapsed=0.2s
+
+Computation time: 0.2s
+
+*Script: scripts/paper05/hamiltonian_constraint.py

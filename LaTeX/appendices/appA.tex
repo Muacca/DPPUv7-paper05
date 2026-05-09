@@ -1,0 +1,140 @@
+%==============================================================================
+% Appendix A: Conventions / Hodge / Epsilon
+%==============================================================================
+\section{Conventions, Hodge, and Epsilon}
+\label{app:A}
+
+This appendix collects in table form the conventions fixed in
+Section~\ref{sec:conventions}.  All calculations in the paper follow these
+conventions.
+
+\subsection{Signature and Frame Indices}
+\label{app:A:sig}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+Object & Convention \\
+\midrule
+Signature & $(-,+,+,+)$ \\
+Frame metric & $\eta_{ab}=\mathrm{diag}(-1,+1,+1,+1)$ \\
+Time frame index & $0$ \\
+Spatial frame indices & $1,2,3$ \\
+Coframe & $e^0=N\,dt,\ e^i=r\,\sigma^i$ \\
+\bottomrule
+\end{tabular}
+\caption{Signature and frame index conventions.}
+\label{tab:app:A:sig}
+\end{table}
+
+\subsection{Epsilon Symbol and Tensor}
+\label{app:A:eps}
+
+The epsilon symbol is combinatorial:
+\begin{equation}
+  \tilde\epsilon_{0123} = +1.
+\end{equation}
+The Lorentzian epsilon tensor in an orthonormal frame satisfies
+\begin{equation}
+  \epsilon_{0123} = +1, \qquad \epsilon^{0123} = -1.
+\end{equation}
+The sign flip for the raised tensor follows from $\eta^{00}=-1$; it is not a
+free choice.
+
+\subsection{Hodge Table for Two-Forms}
+\label{app:A:hodge}
+
+With the ordered basis $\{01,02,03,12,13,23\}$, the Lorentzian Hodge dual is:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cc}
+\toprule
+Input & Hodge dual \\
+\midrule
+$e^{01}$ & $-e^{23}$ \\
+$e^{02}$ & $+e^{13}$ \\
+$e^{03}$ & $-e^{12}$ \\
+$e^{12}$ & $+e^{03}$ \\
+$e^{13}$ & $-e^{02}$ \\
+$e^{23}$ & $+e^{01}$ \\
+\bottomrule
+\end{tabular}
+\caption{Lorentzian Hodge duals for 2-forms.}
+\label{tab:app:A:hodge}
+\end{table}
+
+Consequently, ${*}{*}=-1$ on 2-forms.
+
+\subsection{Riemann and Curvature Two-Form}
+\label{app:A:riemann}
+
+The curvature two-form is
+\begin{equation}
+  R^a{}_{\!b} = d\omega^a{}_{\!b} + \omega^a{}_{\!c}\wedge\omega^c{}_{\!b}.
+\end{equation}
+In components this matches
+\begin{equation}
+  R^a{}_{\!bcd}
+  = \partial_c\Gamma^a{}_{\!db}
+  - \partial_d\Gamma^a{}_{\!cb}
+  + \Gamma^a{}_{\!ce}\Gamma^e{}_{\!db}
+  - \Gamma^a{}_{\!de}\Gamma^e{}_{\!cb}.
+\end{equation}
+The Nieh--Yan exact-form relation of Appendix~\ref{app:F} is stated under this
+curvature sign.
+
+\subsection{$S^3$ Curvature Normalisation}
+\label{app:A:s3norm}
+
+The principal convention is
+\begin{equation}
+  {}^{(3)}R = \frac{6\chi}{r^2}, \qquad \chi=1.
+\end{equation}
+Earlier DPPU computations often use $\chi=4$.  When comparing expressions,
+replace $\chi\to4$ or use the rule $4\leftrightarrow\chi$,
+$36\leftrightarrow9\chi$.  This appendix records only the normalisation rule;
+the MX internal diagnostic in the $\chi$ notation is given in
+Appendix~\ref{app:C}.
+
+\subsection{Legacy Index Map}
+\label{app:A:indexmap}
+
+In the Euclidean DPPU frame, spatial directions use indices $0,1,2$ and the
+Euclidean fibre uses index $3$.  In the present Lorentzian frame the mapping
+is
+\begin{equation}
+  a_{\mathrm{new}} = (a_{\mathrm{old}} + 1) \bmod 4.
+\end{equation}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Old index & New index & Meaning \\
+\midrule
+0 & 1 & spatial \\
+1 & 2 & spatial \\
+2 & 3 & spatial \\
+3 & 0 & fibre to time \\
+\bottomrule
+\end{tabular}
+\caption{Legacy index map from Euclidean to Lorentzian frame.}
+\label{tab:app:A:indexmap}
+\end{table}
+
+The permutation $(0,1,2,3)\mapsto(1,2,3,0)$ is odd, so epsilon signs must be
+recomputed after the mapping; simple relabelling is insufficient.
+
+\subsection{Lorentzian SD/ASD Convention}
+\label{app:A:sdasd}
+
+For a 2-form $\omega$,
+\begin{equation}
+  \omega^{\pm} = \tfrac{1}{2}(\omega\mp i\,{*}\omega)
+  \qquad\Rightarrow\qquad
+  {*}\omega^{\pm} = \pm i\,\omega^{\pm}.
+\end{equation}
+This convention is used only in Appendix~\ref{app:H} for the interpretive
+legacy discussion.  The main $\alpha=0$ Hamiltonian branch is real.

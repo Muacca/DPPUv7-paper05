@@ -1,0 +1,167 @@
+%==============================================================================
+% Section 4: Reduced Action and Hamiltonian Constraint
+%==============================================================================
+\section{Reduced Action and Hamiltonian Constraint}
+\label{sec:hamiltonian}
+
+This section derives the reduced action and Hamiltonian constraint of the
+$\alpha=0$ EC+NY branch.  The goal is not to find a new Friedmann equation
+but to show that lapse variation, torsion auxiliary equations, and boundary
+separation are mutually consistent in the same Lorentzian convention.
+
+\subsection{Einstein-Hilbert Reference}
+\label{sec:hamiltonian:eh}
+
+Define
+\begin{equation}
+  A = \frac{3V_3}{\kappa^2}.
+\end{equation}
+After separating the total derivative consistent with the GHY boundary term,
+the EH bulk Lagrangian is
+\begin{equation}
+  L_{\mathrm{EH}}
+  = A\!\left(\chi Nr - \frac{r\dot r^2}{N}\right).
+\end{equation}
+The detailed ADM reduction and the direct Ricci reduction are given in
+Appendix~\ref{app:B}.
+
+The canonical momentum is
+\begin{equation}
+  p_r = \frac{\partial L_{\mathrm{EH}}}{\partial\dot r}
+      = -\frac{2Ar\dot r}{N}.
+\end{equation}
+The Hamiltonian is
+\begin{equation}
+  H = N\HamEH, \qquad
+  \HamEH = -\frac{p_r^2}{4Ar} - A\chi r.
+\end{equation}
+The vacuum closed-FLRW constraint $\HamEH=0$ is therefore equivalent to
+\begin{equation}
+  \frac{\dot r^2}{N^2} + \chi = 0.
+\end{equation}
+This is the vacuum reference constraint; it does not assert the existence of a
+real-time vacuum solution.
+
+\subsection{EC+NY Reduced Branch Functions}
+\label{sec:hamiltonian:branches}
+
+In the $\alpha=0$ EC+NY branch the reduced Lagrangian takes the form
+\begin{equation}
+  L_{\mathrm{red}}
+  = Ar\!\left(NF - \frac{\dot r^2}{N}\right),
+\end{equation}
+where the branch function $F$ depends on the torsion content.
+The labels H0/H1/H2/H3 correspond to the branch labels LZ-H0/H1/H2/H3 of
+Section~\ref{sec:branches}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{llc}
+\toprule
+Branch & Torsion content & $F$ \\
+\midrule
+H0 & none & $\chi$ \\
+H1 / AX & $\eta$ & $\chi - \eta^2$ \\
+H2 / VT & $V$ & $\chi + \dfrac{V^2r^2}{9}$ \\
+H3 / MX & $\eta,\,V$ &
+  $\chi - \eta^2 + \dfrac{V^2r^2}{9}
+   + \dfrac{2}{3}V\eta\kappa^2 r\,\theta_{\mathrm{NY}}$ \\
+\bottomrule
+\end{tabular}
+\caption{Branch functions $F$ for the $\alpha=0$ EC+NY Lorentzian branches.
+  For $\chi=4$ the table gives the older $S^3$-normalisation form.}
+\label{tab:branch_functions}
+\end{table}
+
+\subsection{Hamiltonian Constraint}
+\label{sec:hamiltonian:constraint}
+
+For a general branch function $F$,
+\begin{equation}
+  p_r = -\frac{2Ar\dot r}{N},
+  \qquad
+  \Ham = -\frac{p_r^2}{4Ar} - ArF.
+\end{equation}
+Variation with respect to the lapse gives
+\begin{equation}
+  \frac{\partial L_{\mathrm{red}}}{\partial N}
+  = Ar\!\left(F + \frac{\dot r^2}{N^2}\right) = 0,
+\end{equation}
+i.e.,
+\begin{equation}
+  \boxed{\Ham = 0}
+  \qquad\Longleftrightarrow\qquad
+  \frac{\dot r^2}{N^2} + F = 0.
+\end{equation}
+After substituting the torsion auxiliary solutions $F\to F_*$, the same
+structural form is preserved.  In the real $\theta_{\mathrm{NY}}$ branch
+(see below), $F_*=\chi$, so torsion does not break the structure of the
+Hamiltonian constraint.
+
+\subsection{Torsion Auxiliary Equations}
+\label{sec:hamiltonian:auxiliary}
+
+Algebraic variation with $N$ and $r$ held fixed yields
+\begin{equation}
+  \frac{\partial F}{\partial\eta} = 0, \qquad
+  \frac{\partial F}{\partial V} = 0.
+\end{equation}
+For AX: $\eta=0$.  For VT: $V=0$.  For MX:
+\begin{equation}
+  V\kappa^2 r\,\theta_{\mathrm{NY}} - 3\eta = 0,
+  \qquad
+  Vr + 3\eta\kappa^2\theta_{\mathrm{NY}} = 0.
+\end{equation}
+Combining these gives $Vr(1+\kappa^4\theta_{\mathrm{NY}}^2)=0$.  For real
+$\theta_{\mathrm{NY}}$ the factor $(1+\kappa^4\theta_{\mathrm{NY}}^2)$ is
+non-zero, so
+\begin{equation}
+  V = 0, \qquad \eta = 0.
+\end{equation}
+The degenerate case $1+\kappa^4\theta_{\mathrm{NY}}^2=0$ requires a complex
+parameter and lies outside the main real branch.
+
+\subsection{Primary and Secondary Constraints}
+\label{sec:hamiltonian:constraints}
+
+The total Hamiltonian is
+\begin{equation}
+  H_T = N\Ham + \lambda_N p_N + \lambda_\eta p_\eta + \lambda_V p_V.
+\end{equation}
+The primary constraints are $p_N=p_\eta=p_V=0$.  Their preservation conditions
+\begin{equation}
+  \dot p_N = -\Ham \approx 0, \quad
+  \dot p_\eta = -ArN\,\partial_\eta F \approx 0, \quad
+  \dot p_V = -ArN\,\partial_V F \approx 0
+\end{equation}
+show that $\partial_\eta F=0$ and $\partial_V F=0$ are secondary auxiliary
+constraints arising from $p_\eta=p_V=0$.  At the next step the auxiliary
+Hessian
+\begin{equation}
+  H_{\mathrm{aux}} = \frac{\partial^2 F}{\partial(\eta,V)^2}
+\end{equation}
+is non-degenerate for real $\theta_{\mathrm{NY}}$ (its determinant is
+$-\tfrac{4r^2}{9}(1+\kappa^4\theta_{\mathrm{NY}}^2)\neq0$), so $\lambda_\eta$
+and $\lambda_V$ are determined and no tertiary auxiliary constraint arises.
+Torsion therefore closes as a non-propagating auxiliary sector.
+
+\subsection{Claim 1 (Hamiltonian Admissibility)}
+\label{sec:hamiltonian:claim1}
+
+The $\alpha=0$ EC+NY Lorentzian closed-FLRW branch is Hamiltonian-admissible:
+the Hamiltonian constraint from lapse variation and the torsion auxiliary
+equations are mutually consistent under the same Lorentzian convention.  This
+claim does not cover the $\alpha\neq0$ Weyl-source branches; the $Weyl^2$
+sector is treated separately in Sections \ref{sec:weyl}--\ref{sec:branches}.
+
+\subsection{Scope and Restrictions}
+\label{sec:hamiltonian:scope}
+
+\begin{itemize}
+  \item This section does not treat the full Bianchi~IX anisotropic Hamiltonian.
+  \item Hamiltonian admissibility is restricted to the $\alpha=0$ branch.
+  \item The vacuum constraint does not assert the existence of a real-time
+        vacuum solution.
+  \item For the $\alpha\neq0$ Weyl-source branches, see the local-jet
+        obstruction statement in Sections \ref{sec:weyl}--\ref{sec:branches}.
+\end{itemize}

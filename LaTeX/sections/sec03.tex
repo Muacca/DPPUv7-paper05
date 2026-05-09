@@ -1,0 +1,136 @@
+%==============================================================================
+% Section 3: Lorentzian Minisuperspace and Coframe Gauge
+%==============================================================================
+\section{Lorentzian Minisuperspace and Coframe Gauge}
+\label{sec:minisuperspace}
+
+This section defines the closed-FLRW ansatz, the Levi-Civita connection, the
+EC torsion modes, and the spin-2 local-jet variables.  The ansatz fixed here
+underpins all reduction calculations in Sections \ref{sec:hamiltonian}--\ref{sec:branches}.
+
+\subsection{Closed-FLRW Metric}
+\label{sec:minisuperspace:metric}
+
+The spacetime is $\mathcal{M}=\Sthree\times[t_i,t_f]$ with metric
+\begin{equation}
+  ds^2 = -N(t)^2\,dt^2 + r(t)^2\,d\Omega_3^2,
+\end{equation}
+where $d\Omega_3^2=\delta_{ij}\sigma^i\sigma^j$ is the unit-round $\Sthree$
+metric.  The spatial curvature is
+\begin{equation}
+  {}^{(3)}R = \frac{6\chi}{r^2}, \qquad \chi=1 \text{ (principal convention)}.
+\end{equation}
+
+\subsection{Coframe and Volume Form}
+\label{sec:minisuperspace:coframe}
+
+The coframe is
+\begin{equation}
+  e^0 = N\,dt, \qquad e^i = r\,\sigma^i.
+\end{equation}
+The volume form is
+\begin{equation}
+  \mathrm{vol}_4
+  = e^0\wedge e^1\wedge e^2\wedge e^3
+  = N r^3\,dt\wedge\sigma^1\wedge\sigma^2\wedge\sigma^3.
+\end{equation}
+Accordingly the spatial integration in the minisuperspace action yields $V_3$
+as an overall coefficient.
+
+\subsection{Levi-Civita Curvature}
+\label{sec:minisuperspace:lc}
+
+The Levi-Civita connection components are
+\begin{equation}
+  \bar\omega^0{}_{\!i} = \frac{\dot r}{Nr}\,e^i,
+  \qquad
+  \bar\omega^i{}_{\!j} = \frac{\sqrt\chi}{r}\epsilon^i{}_{\!jk}\,e^k.
+\end{equation}
+The Ricci scalar, retaining the lapse, is
+\begin{equation}
+  \bar R
+  = \frac{6}{N^2}
+    \left(
+      \frac{\ddot r}{r}
+      - \frac{\dot N\dot r}{Nr}
+      + \frac{\dot r^2}{r^2}
+      + \frac{N^2\chi}{r^2}
+    \right).
+\end{equation}
+Separating the total derivative
+$\tfrac{d}{dt}\!\left(\tfrac{3V_3 r^2\dot r}{\kappa^2 N}\right)$
+yields the EH bulk Lagrangian used in Section~\ref{sec:hamiltonian}.
+
+\subsection{Einstein-Cartan Connection}
+\label{sec:minisuperspace:ec}
+
+The EC connection is
+\begin{equation}
+  \omega^a{}_{\!b} = \bar\omega^a{}_{\!b} + K^a{}_{\!b},
+\end{equation}
+with curvature
+\begin{equation}
+  R^a{}_{\!b}[\omega]
+  = \bar R^a{}_{\!b}
+    + \bar D K^a{}_{\!b}
+    + K^a{}_{\!c}\wedge K^c{}_{\!b}.
+\end{equation}
+The contortion $K^a{}_{\!b}$ is equivalent to the torsion 2-form $T^a$, and
+is parametrised homogeneously by $\eta(t)$ and $V(t)$ in the present paper.
+
+\subsection{AX, VT, and MX Torsion Modes}
+\label{sec:minisuperspace:torsion}
+
+The \emph{axial} (AX) mode has non-zero components
+\begin{equation}
+  T^i{}_{\!jk} = \frac{2\eta(t)}{r(t)}\epsilon^i{}_{\!jk},
+  \qquad T^0{}_{\!ij} = 0.
+\end{equation}
+The \emph{vector} (VT) mode has non-zero components
+\begin{equation}
+  T^i{}_{\!0j} = \frac{V(t)}{N(t)}\delta^i_j,
+  \qquad T^i{}_{\!j0} = -\frac{V(t)}{N(t)}\delta^i_j.
+\end{equation}
+The \emph{mixed} (MX) mode is the superposition with both $\eta(t)$ and
+$V(t)$ non-zero.
+
+In all three modes no kinetic term $\dot\eta$ or $\dot V$ is introduced, so
+the torsion variables are processed as algebraic constraints in
+Section~\ref{sec:hamiltonian}.
+
+\subsection{Spin-2 Local-Jet Variables}
+\label{sec:minisuperspace:spin2}
+
+For the $Weyl^2$ diagnostic in Sections \ref{sec:weyl}--\ref{sec:branches}
+we employ a traceless symmetric orthonormal basis
+\begin{equation}
+  T_A, \quad A=1,\ldots,5,
+  \qquad
+  \tr(T_A)=0,\quad \tr(T_AT_B)=\delta_{AB}.
+\end{equation}
+An anisotropic perturbation is treated locally as a quadratic jet near
+$q_A=0$; the analysis extracts the dependence on $\ddot{q}_A$ and $\dot{N}$
+at quadratic order.  This is not a full finite-amplitude Bianchi IX analysis.
+
+\subsection{Minisuperspace Assumptions}
+\label{sec:minisuperspace:assumptions}
+
+This paper operates under the following assumptions:
+\begin{enumerate}
+  \item Spatial dependence is removed by the homogeneous ansatz.
+  \item The shift vanishes; it carries no physical degrees of freedom
+        compatible with the closed isotropic sector.
+  \item The lapse $N(t)$ is varied before any gauge fixing.
+  \item In the $\alpha=0$ branch the only dynamical variable is $r(t)$;
+        $N$, $\eta$, and $V$ are constraint or auxiliary variables.
+  \item The $\alpha\neq0$ Weyl-source branches are local diagnostic targets
+        in Sections \ref{sec:weyl}--\ref{sec:branches} and are not main
+        Hamiltonian branches.
+\end{enumerate}
+
+The Lorentzian curvature, Hodge, and Pontryagin diagnostics are verified
+with a symbolic implementation based on the same frozen ansatz: they
+independently check Riemann/Ricci agreement in trivial-spacetime limits, the
+Lorentzian Hodge relation ${*}{*}=-1$, legacy index map round-trip
+consistency, and the fixed definition of the form-Hodge Pontryagin density.
+The reproducibility table is given in Appendix~\ref{app:I}.

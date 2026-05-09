@@ -1,0 +1,109 @@
+%==============================================================================
+% Appendix C: P_form / P_int Computation Details
+%==============================================================================
+\section{$\Pform$ / $\Pint$ Computation Details}
+\label{app:C}
+
+This appendix records the two Pontryagin-type contractions used in
+Section~\ref{sec:pontryagin}.
+
+\subsection{Form-Hodge Channel}
+\label{app:C:pform}
+
+The form-Hodge density is
+\begin{equation}
+  \Pform = \tfrac{1}{4}\,R^{ab}{}_{\!cd}\,({*}R_{ab})^{cd}.
+\end{equation}
+The Hodge star acts on the form pair $(c,d)$, not on the internal pair
+$(a,b)$.  By the Lorentzian Hodge table in Appendix~\ref{app:A}, ${*}{*}=-1$
+on 2-forms.  In the homogeneous EC branches of this paper the contraction
+yields exact cancellations:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cc}
+\toprule
+Mode & $\Pform$ \\
+\midrule
+AX & $0$ \\
+VT & $0$ \\
+MX & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{Form-Hodge Pontryagin density in all homogeneous EC branches.}
+\label{tab:app:C:pform}
+\end{table}
+
+The zero does not mean the curvature vanishes.  Representative finite
+curvature blocks in the $S^3$ normalisation include
+\begin{align}
+  R_{12,12}^{\mathrm{AX}} &= -\frac{(\eta-2)(\eta+2)}{r^2},\\
+  R_{12,12}^{\mathrm{VT}} &= \frac{V^2r^2+36}{9r^2},
+\end{align}
+and in MX:
+\begin{align}
+  R_{01,23}^{\mathrm{MX}} &= \frac{2V\eta}{3r},\\
+  R_{12,12}^{\mathrm{MX}} &= \frac{V^2r^2 - 9\eta^2 + 36}{9r^2}.
+\end{align}
+The form-Hodge contraction involves form-pair duality together with the
+Lorentzian raising sign, so these individual blocks do not directly produce
+non-zero $\Pform$ terms; the total contraction is exactly zero.
+
+\subsection{Internal-Pair Channel}
+\label{app:C:pint}
+
+The internal-pair diagnostic contracts the internal curvature indices in a
+Pfaffian-like manner:
+\begin{equation}
+  \Pint = \sum_{c<d}\frac{1}{8}
+    \,\epsilon_{\eta}^{abef}R_{ab,cd}\,R_{ef,cd},
+  \qquad \epsilon_\eta^{0123} = -1.
+\end{equation}
+This contraction is different from the Hodge-channel density.
+
+For the older normalisation $\chi=4$ in the MX sector:
+\begin{equation}
+  P_{\mathrm{int}}^{\mathrm{MX}}
+  = \frac{2V\eta(-V^2r^2 + 9\eta^2 - 36)}{9r^3}.
+\end{equation}
+In symbolic $\chi$ notation:
+\begin{equation}
+  P_{\mathrm{int}}^{\mathrm{MX}}
+  = \frac{2V\eta(-V^2r^2 + 9\eta^2 - 9\chi)}{9r^3}.
+\end{equation}
+For AX and VT:
+\begin{equation}
+  P_{\mathrm{int}}^{\mathrm{AX}} = P_{\mathrm{int}}^{\mathrm{VT}} = 0.
+\end{equation}
+
+\subsection{Euclidean Comparison}
+\label{app:C:euclidean}
+
+In the Euclidean internal channel the MX expression has the opposite sign in
+the $V^2r^2$ term:
+\begin{equation}
+  P_{\mathrm{int,E}}^{\mathrm{MX}}
+  = \frac{2V\eta(V^2r^2 + 9\eta^2 - 9\chi)}{9r^3}.
+\end{equation}
+The Lorentzian sign change is not a contradiction; it follows from the
+Lorentzian epsilon-raising and the Lorentzian EC curvature structure.
+
+\subsection{Summary Table}
+\label{app:C:summary}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccp{5cm}}
+\toprule
+Quantity & AX & VT & MX & Role \\
+\midrule
+$\Pform$ & $0$ & $0$ & $0$ & main form-Hodge diagnostic \\
+$\Pint$ & $0$ & $0$ & nonzero off shell & internal-pair diagnostic \\
+$\Lambda_{\mathrm{NY}}^{\mathrm{MX}}$ & n/a & n/a & $\theta_{\mathrm{NY}}2V\eta/r$ &
+  local NY scalar channel \\
+\bottomrule
+\end{tabular}
+\caption{Diagnostic comparison across modes.  Non-zero MX entries vanish on
+  the real auxiliary solution $\eta=V=0$ but are significant off shell.}
+\label{tab:app:C:summary}
+\end{table}

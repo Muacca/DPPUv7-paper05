@@ -1,0 +1,65 @@
+Paper05 LCW quintet obstruction check
+========================================================================
+route=LC velocity-slice local homogeneous spin-2 jet
+spatial_norm=4
+
+[PASS] canonical spin-2 basis validates
+[T1]
+H_AA=4*V3*alpha*r**3/N**3
+dotN_witness_coeff=-4*V3*alpha*r**3/N**4
+[PASS] T1 acceleration Hessian coefficient matches
+[PASS] T1 dotN witness coefficient matches
+
+[T2]
+H_AA=4*V3*alpha*r**3/N**3
+dotN_witness_coeff=-4*V3*alpha*r**3/N**4
+[PASS] T2 acceleration Hessian coefficient matches
+[PASS] T2 dotN witness coefficient matches
+
+[T3]
+H_AA=4*V3*alpha*r**3/N**3
+dotN_witness_coeff=-4*V3*alpha*r**3/N**4
+[PASS] T3 acceleration Hessian coefficient matches
+[PASS] T3 dotN witness coefficient matches
+
+[T4]
+H_AA=4*V3*alpha*r**3/N**3
+dotN_witness_coeff=-4*V3*alpha*r**3/N**4
+[PASS] T4 acceleration Hessian coefficient matches
+[PASS] T4 dotN witness coefficient matches
+
+[T5]
+H_AA=4*V3*alpha*r**3/N**3
+dotN_witness_coeff=-4*V3*alpha*r**3/N**4
+[PASS] T5 acceleration Hessian coefficient matches
+[PASS] T5 dotN witness coefficient matches
+
+[Rank and determinant]
+H_matrix=Matrix([[4*V3*alpha*r**3/N**3, 0, 0, 0, 0], [0, 4*V3*alpha*r**3/N**3, 0, 0, 0], [0, 0, 4*V3*alpha*r**3/N**3, 0, 0], [0, 0, 0, 4*V3*alpha*r**3/N**3, 0], [0, 0, 0, 0, 4*V3*alpha*r**3/N**3]])
+det_H=1024*V3**5*alpha**5*r**15/N**15
+[PASS] diagonal Hessian matrix matches C*I_5
+[PASS] Hessian rank is five for generic alpha
+[PASS] determinant is C^5
+[PASS] alpha=0 drops the LCW acceleration Hessian rank
+
+[Mixed acceleration entries]
+T1_T2: H_AB=0
+T1_T3: H_AB=0
+T1_T4: H_AB=0
+T1_T5: H_AB=0
+T2_T3: H_AB=0
+T2_T4: H_AB=0
+T2_T5: H_AB=0
+T3_T4: H_AB=0
+T3_T5: H_AB=0
+T4_T5: H_AB=0
+[PASS] all off-diagonal acceleration Hessian entries vanish at the tested jet
+
+[PASS] dotN witness is present in every spin-2 direction
+
+overall_verdict=PASS
+elapsed=4.8s
+
+Computation time: 4.8s
+
+*Script: scripts/paper05/lcw_quintet_obstruction.py

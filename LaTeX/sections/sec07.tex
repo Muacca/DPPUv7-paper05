@@ -1,0 +1,119 @@
+%==============================================================================
+% Section 7: Weyl-Squared Local-Jet Diagnostic
+%==============================================================================
+\section{Weyl-Squared Local-Jet Diagnostic: Conformal Silence and the
+  LCW-HD-LD Obstruction Class}
+\label{sec:weyl}
+
+This section detaches the $Weyl^2$-coupling ($\alpha\neq0$) branch from the
+main Hamiltonian branch and treats it as an obstruction on a local spin-2 jet.
+The $Weyl^2$ higher-derivative gravity belongs to the Stelle-type framework
+\cite{Stelle1977}; here the Ostrogradsky-type diagnostic \cite{Ostrogradsky1850}
+is used only as a witness on a restricted local jet.  The $\alpha=0$ EC+NY
+baseline is not a target of the obstruction in this section.
+
+\subsection{Conformal Silence on Isotropic FLRW}
+\label{sec:weyl:silence}
+
+The closed-FLRW metric is conformally flat.  Therefore on the isotropic ansatz
+\begin{equation}
+  C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma} = 0,
+\end{equation}
+and the $Weyl^2$ term contributes nothing to the isotropic equations for
+$r(t)$ and $N(t)$.  We call this property \emph{isotropic Weyl silence}.
+
+This silence does not imply that the $Weyl^2$ dynamics is ghost-free.  The
+isotropic sector does not probe the spin-2 anisotropic perturbations, so a
+broader test on a homogeneous anisotropic local jet is required.
+
+\subsection{Anisotropic Spin-2 Activation}
+\label{sec:weyl:activation}
+
+Consider a local jet along the traceless symmetric basis $T_A$ ($A=1,\ldots,5$).
+In the quadratic acceleration sector,
+\begin{equation}
+  L_{W,\mathrm{jet}}
+  = \tfrac{1}{2}C\sum_A\ddot q_A^2
+    + D\,\dot N\sum_A\dot q_A\ddot q_A
+    + \text{lower-derivative terms},
+\end{equation}
+with coefficients
+\begin{equation}
+  C = \frac{4V_3\alpha r^3}{N^3}, \qquad
+  D = -\frac{4V_3\alpha r^3}{N^4}.
+\end{equation}
+The acceleration Hessian is therefore
+\begin{equation}
+  H_{AB}^{\mathrm{acc}}
+  = \frac{\partial^2 L_{W,\mathrm{jet}}}{\partial\ddot q_A\,\partial\ddot q_B}
+  = \frac{4V_3\alpha r^3}{N^3}\,\delta_{AB}.
+\end{equation}
+For $\alpha\neq0$ this has rank~5: all five canonical spin-2 directions are
+activated.  A $\dot N$-containing witness is also present.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/fig3_hessian_rank.png}
+  \caption{LCW spin-2 acceleration Hessian rank.  The $\alpha=0$ baseline has
+    zero spin-2 acceleration Hessian, while the $\alpha\neq0$ LC Weyl-source
+    branch has rank five and a lapse-sensitive $\PX$ witness.  The diagram is
+    a local homogeneous spin-2 jet diagnostic.}
+  \label{fig:hessian_rank}
+\end{figure}
+
+\subsection{Restricted Ostrogradsky Diagnostic}
+\label{sec:weyl:ostrogradsky}
+
+In the restricted jet, define
+\begin{equation}
+  P_{X,A} = C\ddot q_A + D\,\dot N\,\dot q_A.
+\end{equation}
+Inverting for $\alpha\neq0$ gives
+\begin{equation}
+  \ddot q_A
+  = \frac{N^3}{4V_3\alpha r^3}\,P_{X,A}
+    + \frac{\dot N}{N}\,\dot q_A.
+\end{equation}
+This is not a full Dirac--Bergmann closure, but it demonstrates that the
+$\alpha\neq0$ branch carries a higher-derivative and lapse-sensitive witness
+in the local jet.
+
+\subsection{The LCW-HD-LD Obstruction Class}
+\label{sec:weyl:class}
+
+We call the obstruction identified above the \textbf{LCW-HD-LD class} (full
+expansion on first occurrence: \emph{lapse-sensitive higher-derivative
+homogeneous spin-2 obstruction class}).  It is characterised by three
+conditions:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+Item & Statement \\
+\midrule
+Isotropic sector & Conformally silent \\
+Homogeneous spin-2 local jet & Acceleration Hessian rank~5 for $\alpha\neq0$ \\
+Lapse sensitivity & $\dot N$ witness present in restricted canonical diagnostic \\
+\bottomrule
+\end{tabular}
+\caption{Characterisation of the LCW-HD-LD obstruction class.}
+\label{tab:lcw}
+\end{table}
+
+For $\alpha=0$ the Weyl sector vanishes and this class is not triggered.
+The $\alpha=0$ EC+NY main baseline of Section~\ref{sec:hamiltonian} is
+therefore not included in the obstruction.
+
+\subsection{Scope and Restrictions}
+\label{sec:weyl:scope}
+
+\begin{itemize}
+  \item This section does not claim a $Weyl^2$ ghost-free theorem.
+  \item A choice $\alpha<0$ changes the sign of the Hessian but not the
+        derivative order or the lapse witness; it is not treated as a
+        stability rescue.
+  \item Full Dirac--Bergmann constraint closure is outside the scope of this
+        paper.
+  \item The finite-amplitude anisotropic Hamiltonian is left to future work.
+\end{itemize}

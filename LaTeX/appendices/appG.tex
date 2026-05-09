@@ -1,0 +1,68 @@
+%==============================================================================
+% Appendix G: Boundary Variations and BC Strategies
+%==============================================================================
+\section{Boundary Variations and BC Strategies}
+\label{app:G}
+
+This appendix supplements Section~\ref{sec:boundary}.
+
+\subsection{EH Variation}
+\label{app:G:eh}
+
+After GHY completion:
+\begin{equation}
+  \delta(S_{\mathrm{EH}} + S_{\mathrm{GHY}})_\partial
+  = -\frac{6V_3 r\dot r}{\kappa^2 N}\,\delta r.
+\end{equation}
+The Dirichlet condition $\delta r=0$ therefore cancels the EH endpoint
+variation.
+
+\subsection{Nieh--Yan Variation}
+\label{app:G:ny}
+
+For AX and MX,
+\begin{equation}
+  \QNY[\Sigma_t] = 6V_3 r^2\eta.
+\end{equation}
+Its endpoint variation is
+\begin{equation}
+  \delta\QNY[\Sigma_t] = 6V_3\!\left(2r\eta\,\delta r + r^2\delta\eta\right).
+\end{equation}
+VT has no Nieh--Yan endpoint variation in this sector.
+
+\subsection{Main Boundary Strategy}
+\label{app:G:main}
+
+The main strategy imposes
+\begin{equation}
+  \delta r = \delta\eta = \delta V = 0 \qquad\text{at}\quad t_i,\,t_f.
+\end{equation}
+This makes both the EH and the Nieh--Yan endpoint variations vanish.  The
+lapse variation remains well defined because $N(t)$ is varied in the bulk
+before gauge fixing.
+
+\subsection{Flux-Type Alternatives}
+\label{app:G:flux}
+
+Two alternative boundary strategies are useful for comparison:
+\begin{enumerate}
+  \item Fix $\delta\QNY=0$ together with $\delta r=0$.
+  \item Impose $\QNY=0$ at endpoints.
+\end{enumerate}
+The second condition forces $r^2\eta=0$ at AX/MX endpoints and is more
+restrictive than the main Dirichlet strategy.
+
+\subsection{Bulk-Only Discard}
+\label{app:G:bulk}
+
+Discarding total derivatives without boundary data is a diagnostic shortcut
+only and is not the variational strategy used in the main text.
+
+\subsection{Weyl Boundary Terms}
+\label{app:G:weyl}
+
+The $Weyl^2$ local jet contains higher derivatives and lapse-sensitive terms.
+Full Weyl boundary completion is not attempted here.  In this paper the
+absence of such completion is not used as a proof of the LCW obstruction;
+instead, the obstruction is diagnosed via the local spin-2 jet analysis of
+Sections \ref{sec:weyl}--\ref{sec:branches} and Appendix~\ref{app:D}.

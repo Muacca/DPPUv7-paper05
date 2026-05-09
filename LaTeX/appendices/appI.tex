@@ -1,0 +1,85 @@
+%==============================================================================
+% Appendix I: Reproducibility and Computational Basis
+%==============================================================================
+\section{Reproducibility and Computational Basis}
+\label{app:I}
+
+This appendix summarises the correspondence between the symbolic and auxiliary
+computational checks and the main-text claims.
+
+\subsection{Conventions and Implementation Basis}
+\label{app:I:basis}
+
+The conventions of this paper are fixed in Section~\ref{sec:conventions} and
+Appendix~\ref{app:A}.  The supporting calculations are carried out using
+Python, SymPy, and NumPy.  The library consists of the following modules:
+Lorentzian curvature engine, Hodge/epsilon utilities, torsion ansatz,
+Pontryagin diagnostics, and spin-2 local-jet modules.
+
+The following independent checks are used as a validation basis:
+
+\begin{table}[H]
+\centering
+\begingroup
+\renewcommand{\arraystretch}{2.0}
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+Validation item & Role in the paper \\
+\midrule
+Riemann/Ricci agreement in trivial spacetime limits &
+  Basis for curvature reduction in Sections~\ref{sec:minisuperspace}--\ref{sec:hamiltonian} \\
+Lorentzian Hodge relation ${*}{*}=-1$ on 2-forms &
+  Sections~\ref{sec:conventions}, \ref{sec:pontryagin} and Appendices~\ref{app:A}, \ref{app:C} \\
+Legacy index map round-trip consistency & Appendix~\ref{app:A} \\
+Epsilon tensor raising sign $\epsilon^{0123}=-1$ &
+  Appendices~\ref{app:A}, \ref{app:C} \\
+Form-Hodge Pontryagin definition fixed under Lorentzian convention &
+  Section~\ref{sec:pontryagin} and Appendix~\ref{app:C} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\caption{Validation items and their roles in the paper.}
+\label{tab:app:I:validation}
+\end{table}
+
+\subsection{Main Results and Reproducing Scripts}
+\label{app:I:scripts}
+
+\begin{table}[H]
+\centering
+\begingroup
+\renewcommand{\arraystretch}{2.0}
+\begin{tabularx}{\linewidth}{YYY}
+\toprule
+Main result & Paper location & Script \\
+\midrule
+Hamiltonian constraint and auxiliary torsion closure
+  (including MX Hessian determinant) &
+  Section~\ref{sec:hamiltonian}, Appendix~\ref{app:B} &
+  \code{scripts/paper05/hamiltonian_constraint.py} \\
+$\Pform=0$ in the Lorentzian form-Hodge channel,
+  with representative non-zero curvature blocks &
+  Section~\ref{sec:pontryagin}, Appendix~\ref{app:C} &
+  \code{scripts/paper05/pform_exact_zero.py} \\
+$\Pint$ channel split, MX non-zero expression,
+  on-shell vanishing, local NY scalar channel &
+  Section~\ref{sec:pontryagin}, Appendix~\ref{app:C} &
+  \code{scripts/paper05/pint_channel_split.py} \\
+EH/GHY endpoint matching and EH variation coefficient &
+  Sections~\ref{sec:boundary}, Appendices~\ref{app:B}, \ref{app:G} &
+  \code{scripts/paper05/eh_ghy_match.py} \\
+LCW spin-2 quintet obstruction &
+  Section~\ref{sec:weyl}, Appendix~\ref{app:D} &
+  \code{scripts/paper05/lcw_quintet_obstruction.py} \\
+ECW local spin-2 jet non-cancellation criterion &
+  Section~\ref{sec:branches}, Appendix~\ref{app:D} &
+  \code{scripts/paper05/ecw_non_cancellation_criterion.py} \\
+$\QNY$ endpoint orientation &
+  Section~\ref{sec:boundary}, Appendix~\ref{app:F} &
+  \code{scripts/paper05/qny_orientation.py} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\caption{Main results and corresponding reproducing scripts.}
+\label{tab:app:I:scripts}
+\end{table}
