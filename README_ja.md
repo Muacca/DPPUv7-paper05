@@ -1,5 +1,7 @@
 # Lorentzian Einstein-Cartan Minisuperspace with Nieh-Yan Torsion: Hamiltonian Branches, Pontryagin Diagnostics, and Weyl-Source Obstructions
 
+[10.5281/zenodo.20084722](https://doi.org/10.5281/zenodo.20084722)
+
 [English README](README.md)
 
 ## 論文内容
