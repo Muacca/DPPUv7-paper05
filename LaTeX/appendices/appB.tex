@@ -1,118 +1,61 @@
-%==============================================================================
-% Appendix B: Hamiltonian Derivations and Constraint Diagnostics
-%==============================================================================
-\section{Hamiltonian Derivations and Constraint Diagnostics}
-\label{app:B}
+\section{Isotropic variation and auxiliary elimination}
 
-This appendix supplements Section~\ref{sec:hamiltonian}.
+\label{appB}
 
-\subsection{ADM Reduction}
-\label{app:B:adm}
+For $L_{\rm EH}=V_3Nr^3R_{\rm LC}/(2\kappa^2)$, the endpoint variation before GHY contains coefficients of $\delta\dot r$ and $\delta N$. They are exactly the corresponding derivatives of $B_{\rm EH}$, so E-01 cancels both, including the lapse endpoint term.
 
-For the metric $ds^2=-N^2dt^2+r^2d\Omega_3^2$, the extrinsic curvature is
-\begin{equation}
-  K_{ij} = \frac{\dot r}{Nr}h_{ij}, \qquad K = \frac{3\dot r}{Nr}.
-\end{equation}
-Hence
-\begin{equation}
-  K_{ij}K^{ij} = \frac{3\dot r^2}{N^2r^2},
-  \qquad K^2 = \frac{9\dot r^2}{N^2r^2},
-  \qquad {}^{(3)}R = \frac{6\chi}{r^2}.
-\end{equation}
-The ADM bulk Lagrangian is
-\begin{equation}
-  L_{\mathrm{ADM}}
-  = \frac{V_3 r^3 N}{2\kappa^2}
-    \!\left({}^{(3)}R + K_{ij}K^{ij} - K^2\right)
-  = A\!\left(\chi Nr - \frac{r\dot r^2}{N}\right)
-  = L_{\mathrm{EH}},
-\end{equation}
-with $A=3V_3/\kappa^2$.
-
-\subsection{Direct Ricci Reduction}
-\label{app:B:ricci}
-
-From
-\begin{equation}
-  \bar R = \frac{6}{N^2}
-    \!\left(\frac{\ddot r}{r}
-           - \frac{\dot N\dot r}{Nr}
-           + \frac{\dot r^2}{r^2}
-           + \frac{N^2\chi}{r^2}\right),
-\end{equation}
-the Lagrangian before total-derivative removal is
-\begin{equation}
-  L_{\mathrm{before}}
-  = A\!\left(\frac{r^2\ddot r}{N}
-            + \frac{r\dot r^2}{N}
-            + \chi Nr
-            - \frac{r^2\dot r\dot N}{N^2}\right).
-\end{equation}
-The difference $L_{\mathrm{before}} - L_{\mathrm{EH}}$ equals
-\begin{equation}
-  \frac{d}{dt}\!\left(\frac{Ar^2\dot r}{N}\right).
-\end{equation}
-This equals the GHY slice functional of Appendix~\ref{app:G}.
-
-\subsection{Branch Functions}
-\label{app:B:branches}
-
-All $\alpha=0$ EC+NY branches share the form
-\begin{equation}
-  L_{\mathrm{red}} = Ar\!\left(NF - \frac{\dot r^2}{N}\right).
+\stepcounter{equation}\begin{equation}\tag{D-01}\label{eq:D-01}
+\begin{aligned}
+\frac{\partial L_{\mathrm{EH}}}{\partial\ddot r}&=\frac{3V_{3}r^2}{\kappa^2N}
+=\frac{\partial B_{\mathrm{EH}}}{\partial\dot r},\\
+\frac{\partial L_{\mathrm{EH}}}{\partial\dot N}&=-\frac{3V_{3}r^2\dot r}{\kappa^2N^2}
+=\frac{\partial B_{\mathrm{EH}}}{\partial N},\\
+\frac{\partial L_{\mathrm{EH}}}{\partial\dot r}-\frac d{dt}\frac{\partial L_{\mathrm{EH}}}{\partial\ddot r}
+-\frac{\partial B_{\mathrm{EH}}}{\partial r}&=-\frac{6V_{3}r\dot r}{\kappa^2N}=p_{r}.
+\end{aligned}
 \end{equation}
 
-\begin{table}[H]
-\centering
-\begin{tabular}{ll}
-\toprule
-Branch & $F$ \\
-\midrule
-H0 & $\chi$ \\
-AX & $\chi - \eta^2$ \\
-VT & $\chi + \dfrac{V^2r^2}{9}$ \\
-MX & $\chi - \eta^2 + \dfrac{V^2r^2}{9}
-       + \dfrac{2}{3}V\eta\kappa^2 r\,\theta_{\mathrm{NY}}$ \\
-\bottomrule
-\end{tabular}
-\caption{Branch functions for the $\alpha=0$ EC+NY Lorentzian branches.}
-\label{tab:app:B:branches}
-\end{table}
-
-The canonical momentum and constraint are
-\begin{equation}
-  p_r = -\frac{2Ar\dot r}{N},
-  \qquad
-  \mathcal{C} = -\frac{p_r^2}{4Ar} - ArF.
+\stepcounter{equation}\begin{equation}\tag{D-02}\label{eq:D-02}
+\delta S_{0}\big|_{\partial M}=\left[p_{r}\delta r+\delta(B_{\mathrm{EC}}+B_{\mathrm{NY}})\right]_{i}^{f},\qquad
+\{(p_{\eta},p_{V},\eta,V),(p_{\eta},p_{V},\eta,V)\}
+=\begin{pmatrix}0&-\mathbf1_{2}\\\mathbf1_{2}&0\end{pmatrix}.
 \end{equation}
 
-\subsection{Auxiliary Equations}
-\label{app:B:aux}
+The displayed bracket matrix has determinant one. The equivalent unrescaled secondary constraints differ by nonzero factors when $r,N>0$ and hence have the same auxiliary rank. After their elimination $\{p_N,\mathcal C\}=0$ and $\{\mathcal C,\mathcal C\}=0$.
 
-\paragraph{AX.}
-$\partial_\eta F = -2\eta = 0 \Rightarrow \eta=0$.
+Varying P-01 with independent $(r,N,\mathcal A_0,\mathcal B_0)$ gives $E_N^{\rm P}=3V_3r(2\mathcal A_0-\mathcal A_0^2+\mathcal B_0^2)/\kappa^2$ and $E_r^{\rm P}=3V_3[2r\dot{\mathcal B}_0+N(2\mathcal A_0-\mathcal A_0^2+\mathcal B_0^2)]/\kappa^2$, together with P-01. A vertical bar below denotes pullback to $(r,N,\eta,V)$. Integration by parts of $E_{\mathcal B_0}\delta\dot r/N$ gives
 
-\paragraph{VT.}
-$\partial_V F = \tfrac{2Vr^2}{9} = 0 \Rightarrow V=0$.
-
-\paragraph{MX.}
-\begin{align}
-  \partial_\eta F &= -2\eta + \tfrac{2}{3}V\kappa^2 r\,\theta_{\mathrm{NY}} = 0,\\
-  \partial_V F    &= \tfrac{2Vr^2}{9} + \tfrac{2}{3}\eta\kappa^2 r\,\theta_{\mathrm{NY}} = 0.
-\end{align}
-Equivalently,
-\begin{equation}
-  V\kappa^2 r\,\theta_{\mathrm{NY}} - 3\eta = 0,
-  \qquad
-  Vr + 3\eta\kappa^2\theta_{\mathrm{NY}} = 0.
+\stepcounter{equation}\begin{equation}\tag{P-02}\label{eq:P-02}
+\begin{aligned}
+E_\eta&=-E_{\mathcal A_0}|,\qquad E_V=-rE_{\mathcal B_0}|/3,\\
+E_N&=E_N^{\rm P}|-\dot rE_{\mathcal B_0}|/N^2,\\
+E_r&=E_r^{\rm P}|-VE_{\mathcal B_0}|/3-\frac d{dt}(E_{\mathcal B_0}|/N),\\
+\Theta&=\left[\frac{3V_3r^2}{\kappa^2}\delta\mathcal B_0|
++\frac{E_{\mathcal B_0}|}{N}\delta r-\delta B_{\rm EH}+\delta B_{\rm NY}\right]_i^f\\
+&=\left[p_r\delta r+\delta(B_{\rm EC}+B_{\rm NY})\right]_i^f.
+\end{aligned}
 \end{equation}
-The determinant of the $(\eta,V)$ auxiliary Hessian is
-\begin{equation}
-  -\frac{4r^2}{9}\!\left(1 + \kappa^4\theta_{\mathrm{NY}}^2\right).
+
+Spatial rotational covariance at an isotropic configuration permits only the two scalar connection equations and the lapse/radius coframe equations. The other connection representations have no invariant source; the spatial coframe source is proportional to $\delta_{ij}$ and its off-diagonal and time-space components vanish. Thus the scalar variations above give all nonzero homogeneous equations at this configuration. Their full component expressions are included in the supplement.
+
+For regular TF elimination, vary $B_{\rm eff}=B(r,\eta,V_\ast)$ by the chain rule: $\delta B_{\rm eff}=B_r\delta r+B_\eta\delta\eta+B_V\delta V_\ast$, with derivatives evaluated at $V_\ast$. The effective bulk momenta equal the pulled-back original momenta because $L_V|_{V_\ast}=0$. These two facts give the complete endpoint pullback in U-02, including the original condition $\delta V_\ast=0$.
+
+For local crossing existence retain $E_N$ and then set $N=1$. In a neighborhood with $r>0$, $\eta\ne0$ and $\alpha\ne0$, solve $E_V=0$ for the radius velocity:
+
+\stepcounter{equation}\begin{equation}\tag{U-06}\label{eq:U-06}
+\dot r=f(r,\eta,V)=-\frac{r\Delta V}{48\alpha\kappa^2\eta^2},\qquad
+\ddot r=f_r f+f_\eta\dot\eta+f_V\dot V.
 \end{equation}
-Up to a positive overall factor, the non-degeneracy is governed by
-$-(1+\kappa^4\theta_{\mathrm{NY}}^2)$.  For real $\theta_{\mathrm{NY}}$ this
-is non-zero, so $\eta=V=0$ follows.  In the Dirac-style language of
-Section~\ref{sec:hamiltonian}, $\partial_\eta F=\partial_V F=0$ are secondary
-auxiliary constraints; the non-degenerate Hessian determines the auxiliary
-multipliers at the next step.
+
+Substitute U-06 into the isotropic $E_r$ and $E_\eta$. Their coefficient matrix for $(\dot V,\ddot\eta)$ has determinant $-3V_3^2r^5/(\eta^2\kappa^4)$, including at $\Delta=0$. Writing $\zeta=\dot\eta$, U-06 and the following equations give the explicit smooth vector field
+
+\stepcounter{equation}\begin{equation}\tag{U-07}\label{eq:U-07}
+\begin{aligned}
+\dot\eta&=\zeta,\\
+\dot V&=\frac{-80V^2\alpha\eta^2\kappa^2r^4+7V^2r^6+192V\alpha\eta\zeta\kappa^2r^4}{96\alpha\eta^2\kappa^2r^4}\\
+&\quad+\frac{-9216\alpha^3\eta^4\zeta^2\kappa^6-2304\alpha^2\eta^6\kappa^4+2304\alpha^2\eta^4\kappa^4}{96\alpha\eta^2\kappa^2r^4},\\
+\dot\zeta&=\frac{V^2r^4-192V\alpha^2\eta^3\zeta\kappa^4+12V\alpha\eta\zeta\kappa^2r^2+144\alpha\eta^4\kappa^2}{576\alpha^2\eta^3\kappa^4}.
+\end{aligned}
+\end{equation}
+
+The ordinary local existence theorem applies to $(r,\eta,V,\zeta)$ because the right sides are smooth near U-05. The time-reparametrization identity gives $\dot E_N=\dot rE_r+\dot\eta E_\eta+\dot V E_V=0$ along this isotropic flow. Initial satisfaction of the lapse constraint is therefore preserved. Substitution of U-05 into U-06--07 and $E_N$ gives the displayed derivatives and zero constraint. Since $\dot\Delta\ne0$, the resulting local solution crosses the locus. This proves local existence using an equation chart regular at the crossing, without dividing by $\Delta$.

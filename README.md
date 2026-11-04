@@ -1,74 +1,45 @@
-# Lorentzian Einstein-Cartan Minisuperspace with Nieh-Yan Torsion: Hamiltonian Branches, Pontryagin Diagnostics, and Weyl-Source Obstructions
+# Lorentzian Einstein–Cartan Reduction
 
-[10.5281/zenodo.20084722](https://doi.org/10.5281/zenodo.20084722)
+**Boundary Terms, Curvature Identities, and Homogeneous Variations**
+Muacca — Version 2, revised 2026-11-04. First release: 2026-05-10.
 
-[日本語 README](README_ja.md)
+[日本語](README_ja.md) · [PDF](DPPUv7-paper05.pdf) · [English LaTeX](LaTeX/main.tex) · [Changes](CHANGELOG.md)
 
-## Paper Contents
+This paper derives isotropic boundary terms and dynamic endpoint quantities, a vector–axial Weyl identity, and the action quadratic in five homogeneous shapes within the two-amplitude torsion family on arbitrary isotropic backgrounds. Its nine-variable Hessian, including the radius velocity, and endpoint momenta describe variations within this family. Independent connection variations supply additional spin-2 equations. The Ricci-tracefree reduction admits local crossings of its vector-elimination locus and a concrete test of the relation between retained and independent equations.
 
-- [Official PDF (English, built from LaTeX)](DPPUv7-paper05.pdf)
-- [Draft in Japanese Markdown](DPPUv7-paper05_sec01.md)
+The three choices are LC-Weyl (`LC`), irreducible EC-Weyl (`EC_IRR`) and Ricci-tracefree EC (`EC_TRACEFREE`). They have different independent-connection equations even where their restricted curvature squares agree. Conditions and derivations are given in the manuscript.
 
-## Directory Structure
+## Manuscripts and supplement
 
-- `LaTeX/` — LaTeX manuscript and figures
-  - `sections/` — TeX files for each section
-  - `appendices/` — TeX files for appendices
-  - `figures/` — Figures
-- `script/` — Data processing and verification scripts
-  - For script details, see [script/README.md](script/README.md)
-- `data/` — Numerical data and computation logs
+The PDF and LaTeX contain the English paper. The Japanese sections are listed below. [Data](data/revised/README.md), [code](script/README.md) and [LaTeX](LaTeX/README.md) form the three-folder supplement; their links work when these folders are extracted together. [Legacy conventions](script/legacy_conventions.md) give the comparison dictionary.
 
-## Building the LaTeX PDF
+| Section | Appendix |
+| --- | --- |
+| [1 Introduction](DPPUv7-paper05_sec01.md) | [A Projections and Weyl identity](DPPUv7-paper05_appA.md) |
+| [2 Geometry and actions](DPPUv7-paper05_sec02.md) | [B Isotropic variation and elimination](DPPUv7-paper05_appB.md) |
+| [3 Isotropic equations](DPPUv7-paper05_sec03.md) | [C Shape and boundary derivation](DPPUv7-paper05_appC.md) |
+| [4 Signed boundary action](DPPUv7-paper05_sec04.md) | [D Independent connection](DPPUv7-paper05_appD.md) |
+| [5 Relative endpoint quantities](DPPUv7-paper05_sec05.md) | [E Supplement](DPPUv7-paper05_appE.md) |
+| [6 Quadratic shape action](DPPUv7-paper05_sec06.md) | [F Revision note](DPPUv7-paper05_appF.md) |
+| [7 Vector-amplitude elimination](DPPUv7-paper05_sec07.md) | [References](REFERENCES.md) |
+| [8 Additional connection equations](DPPUv7-paper05_sec08.md) | |
+| [9 Conclusions](DPPUv7-paper05_sec09.md) | |
 
-### Basic Build Command
+## Reproduce
 
-Navigate to the LaTeX directory and run pdflatex.
-**At least two compilation passes are required** to resolve cross-references (`\ref`, `\label`, etc.) correctly.
+Use Python 3.10 or later. Install [requirements](script/requirements.txt), then choose a new output directory for each command:
 
-- **First pass**: writes label information to the `.aux` file
-- **Second pass**: reads and resolves references from the `.aux` file
-
-If references appear as `??`, run the compilation once more.
-
-```bash
-cd LaTeX
-pdflatex -interaction=nonstopmode main.tex
-pdflatex -interaction=nonstopmode main.tex
+```sh
+python -m pip install -r script/requirements.txt
+python -B script/paper05.py render --data-dir data/revised --output-dir rendered
+python -B script/paper05.py recompute --output-dir recomputed
+python -B script/paper05.py render --data-dir recomputed --output-dir rendered_recomputed
 ```
 
-### Output Files
+Rendering reads saved data without symbolic recomputation. Recompute derives the curvature components, quadratic action, full Euler equations, connection variations and figure datasets; allow several minutes or longer depending on the machine. Existing output directories are rejected. See the [code guide](script/README.md).
 
-A successful build produces:
+Build the English PDF from the LaTeX directory with `pdflatex main.tex` twice. The only figures used are the three PNGs in LaTeX/figures.
 
-- `main.pdf` — Final PDF file
-- `main.aux` — Auxiliary file (cross-reference data)
-- `main.log` — Compilation log
-- `main.out` — hyperref outline information
+## Citation and license
 
-### Troubleshooting
-
-#### On Error
-
-Check the log file:
-```bash
-grep -i "error\|warning" main.log | tail -20
-```
-
-#### Clean Build
-
-Delete all auxiliary files and rebuild from scratch:
-```bash
-cd LaTeX
-rm -f *.aux *.log *.out *.synctex.gz *.fdb_latexmk *.fls
-pdflatex -interaction=nonstopmode main.tex
-pdflatex -interaction=nonstopmode main.tex
-```
-
-## Author
-
-Muacca
-
-## License
-
-See the LICENSE file in the repository root.
+Cite Muacca, *Lorentzian Einstein–Cartan Reduction: Boundary Terms, Curvature Identities, and Homogeneous Variations*, v2 (2026). The existing [Zenodo record](https://doi.org/10.5281/zenodo.20084722) identifies the project; use the version and date in the retrieved manuscript to determine its formulas. [Repository](https://github.com/Muacca/DPPUv7-paper05). Materials are under the [MIT License](LICENSE.txt). Contact: muacca@dmwp.jp.

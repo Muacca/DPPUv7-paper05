@@ -1,109 +1,110 @@
-%==============================================================================
-% Appendix C: P_form / P_int Computation Details
-%==============================================================================
-\section{$\Pform$ / $\Pint$ Computation Details}
-\label{app:C}
+\section{Shape expansion and boundary bilinear form}
+\label{appC}
 
-This appendix records the two Pontryagin-type contractions used in
-Section~\ref{sec:pontryagin}.
+Let $E_{ij}$ be the elementary three-by-three matrices. A normalized basis of symmetric tracefree shapes is
 
-\subsection{Form-Hodge Channel}
-\label{app:C:pform}
-
-The form-Hodge density is
-\begin{equation}
-  \Pform = \tfrac{1}{4}\,R^{ab}{}_{\!cd}\,({*}R_{ab})^{cd}.
-\end{equation}
-The Hodge star acts on the form pair $(c,d)$, not on the internal pair
-$(a,b)$.  By the Lorentzian Hodge table in Appendix~\ref{app:A}, ${*}{*}=-1$
-on 2-forms.  In the homogeneous EC branches of this paper the contraction
-yields exact cancellations:
-
-\begin{table}[H]
-\centering
-\begin{tabular}{cc}
-\toprule
-Mode & $\Pform$ \\
-\midrule
-AX & $0$ \\
-VT & $0$ \\
-MX & $0$ \\
-\bottomrule
-\end{tabular}
-\caption{Form-Hodge Pontryagin density in all homogeneous EC branches.}
-\label{tab:app:C:pform}
-\end{table}
-
-The zero does not mean the curvature vanishes.  Representative finite
-curvature blocks in the $S^3$ normalisation include
-\begin{align}
-  R_{12,12}^{\mathrm{AX}} &= -\frac{(\eta-2)(\eta+2)}{r^2},\\
-  R_{12,12}^{\mathrm{VT}} &= \frac{V^2r^2+36}{9r^2},
-\end{align}
-and in MX:
-\begin{align}
-  R_{01,23}^{\mathrm{MX}} &= \frac{2V\eta}{3r},\\
-  R_{12,12}^{\mathrm{MX}} &= \frac{V^2r^2 - 9\eta^2 + 36}{9r^2}.
-\end{align}
-The form-Hodge contraction involves form-pair duality together with the
-Lorentzian raising sign, so these individual blocks do not directly produce
-non-zero $\Pform$ terms; the total contraction is exactly zero.
-
-\subsection{Internal-Pair Channel}
-\label{app:C:pint}
-
-The internal-pair diagnostic contracts the internal curvature indices in a
-Pfaffian-like manner:
-\begin{equation}
-  \Pint = \sum_{c<d}\frac{1}{8}
-    \,\epsilon_{\eta}^{abef}R_{ab,cd}\,R_{ef,cd},
-  \qquad \epsilon_\eta^{0123} = -1.
-\end{equation}
-This contraction is different from the Hodge-channel density.
-
-For the older normalisation $\chi=4$ in the MX sector:
-\begin{equation}
-  P_{\mathrm{int}}^{\mathrm{MX}}
-  = \frac{2V\eta(-V^2r^2 + 9\eta^2 - 36)}{9r^3}.
-\end{equation}
-In symbolic $\chi$ notation:
-\begin{equation}
-  P_{\mathrm{int}}^{\mathrm{MX}}
-  = \frac{2V\eta(-V^2r^2 + 9\eta^2 - 9\chi)}{9r^3}.
-\end{equation}
-For AX and VT:
-\begin{equation}
-  P_{\mathrm{int}}^{\mathrm{AX}} = P_{\mathrm{int}}^{\mathrm{VT}} = 0.
+\stepcounter{equation}\begin{equation}\tag{K-01}\label{eq:K-01}
+\begin{aligned}
+T_{1}&=\mathrm{diag}(1,-1,0)/\sqrt2,&T_{2}&=\mathrm{diag}(1,1,-2)/\sqrt6,\\
+T_{3}&=(E_{12}+E_{21})/\sqrt2,&T_{4}&=(E_{13}+E_{31})/\sqrt2,&
+T_{5}&=(E_{23}+E_{32})/\sqrt2.
+\end{aligned}
 \end{equation}
 
-\subsection{Euclidean Comparison}
-\label{app:C:euclidean}
+With $de^a=\tfrac12 C^a{}_{bc}e^{bc}$, the simultaneous expansion $\mathsf Q,\mathsf S,\mathsf A\mapsto\varepsilon(\mathsf Q,\mathsf S,\mathsf A)$ gives
 
-In the Euclidean internal channel the MX expression has the opposite sign in
-the $V^2r^2$ term:
-\begin{equation}
-  P_{\mathrm{int,E}}^{\mathrm{MX}}
-  = \frac{2V\eta(V^2r^2 + 9\eta^2 - 9\chi)}{9r^3}.
+\stepcounter{equation}\begin{equation}\tag{S-03}\label{eq:S-03}
+\begin{aligned}
+C^i{}_{0j}&=H\delta_{ij}+\frac{\varepsilon}{N}\mathsf S_{ij}
++\frac{\varepsilon^2}{2N}[\mathsf Q,\mathsf S]_{ij}+O(\varepsilon^3),\\
+C^i{}_{jk}&=\frac2r(\mathbf1+2\varepsilon\mathsf Q+2\varepsilon^2\mathsf Q^2)_{il}\epsilon_{ljk}+O(\varepsilon^3),\\
+\dot C^i{}_{0j}&=\dot H\delta_{ij}+\varepsilon(\mathsf A/N-\dot N\mathsf S/N^2)_{ij}\\
+&\quad+\frac{\varepsilon^2}{2N}([\mathsf Q,\mathsf A]-\dot N[\mathsf Q,\mathsf S]/N)_{ij}+O(\varepsilon^3).
+\end{aligned}
 \end{equation}
-The Lorentzian sign change is not a contradiction; it follows from the
-Lorentzian epsilon-raising and the Lorentzian EC curvature structure.
 
-\subsection{Summary Table}
-\label{app:C:summary}
+The spatial derivative follows by differentiating its displayed polynomial: the quadratic derivative contains $2(\mathsf Q\mathsf S+\mathsf S\mathsf Q)-2(\dot r/r)\mathsf Q^2$ inside the factor $2/r$. Its evaluated form at $\mathsf Q=0$ is
 
-\begin{table}[H]
-\centering
-\begin{tabular}{lcccp{5cm}}
-\toprule
-Quantity & AX & VT & MX & Role \\
-\midrule
-$\Pform$ & $0$ & $0$ & $0$ & main form-Hodge diagnostic \\
-$\Pint$ & $0$ & $0$ & nonzero off shell & internal-pair diagnostic \\
-$\Lambda_{\mathrm{NY}}^{\mathrm{MX}}$ & n/a & n/a & $\theta_{\mathrm{NY}}2V\eta/r$ &
-  local NY scalar channel \\
-\bottomrule
-\end{tabular}
-\caption{Diagnostic comparison across modes.  Non-zero MX entries vanish on
-  the real auxiliary solution $\eta=V=0$ but are significant off shell.}
-\label{tab:app:C:summary}
-\end{table}
+\stepcounter{equation}\begin{equation}\tag{K-02}\label{eq:K-02}
+\begin{aligned}
+C^i{}_{0j}&=H\delta_{ij}+\mathsf S_{ij}/N,&C^i{}_{jk}&=2\epsilon_{ijk}/r,\\
+\dot C^i{}_{0j}&=\dot H\delta_{ij}+\mathsf A_{ij}/N-\dot N\mathsf S_{ij}/N^2,\\
+\dot C^i{}_{jk}&=-\frac{\dot r}{r}C^i{}_{jk}
++\frac2r\sum_a\left(\mathsf S_{ia}\epsilon_{ajk}-\epsilon_{iak}\mathsf S_{aj}-\epsilon_{ija}\mathsf S_{ak}\right).
+\end{aligned}
+\end{equation}
+
+For $s_a=g_{aa}$, construct the LC connection and curvature as follows (no sum over the displayed $a,b,k$ in the first line):
+
+\stepcounter{equation}\begin{equation}\tag{K-03}\label{eq:K-03}
+\begin{aligned}
+\Gamma^{a}{}_{bk}[C]&=\tfrac12s_a\left(s_k C^k{}_{ba}-s_b C^b{}_{ak}-s_a C^a{}_{kb}\right),\\
+R^{a}{}_{bcd}&=\frac{\delta_{c0}}N\dot\Gamma^{a}{}_{bd}-\frac{\delta_{d0}}N\dot\Gamma^{a}{}_{bc}
++\Gamma^{a}{}_{ec}\Gamma^{e}{}_{bd}-\Gamma^{a}{}_{ed}\Gamma^{e}{}_{bc}
++\Gamma^{a}{}_{be}C^e{}_{cd}.
+\end{aligned}
+\end{equation}
+
+Add $K^0{}_i=K^i{}_0=-(V/3)e^i$ and $K^i{}_j=-(\eta/r)\epsilon_{ijk}e^k$, including their derivatives. For a diagonal shape $e^i=re^{u_i}\sigma^i$, $\sum_i u_i=0$, the exact structure coefficients are $h_i=H+\dot u_i/N$ and $c_i=2e^{2u_i}/r$. The boost coefficient is $h_i-V/3$ and the spatial coefficient along $e^k$ is $(c_i+c_j-c_k)/2-\eta/r$. Cartan's equation and differentiation of these expressions give the three curvature coefficients $R^{[0]},R^{[1]},R^{[2]}$.
+
+To see why the diagonal calculation determines the full quadratic invariant, note that each of $\mathsf Q,\mathsf S,\mathsf A$ is a spin-2 representation. Its invariant bilinear form is unique up to normalization. The six quadratic scalars are therefore the traces of $\mathsf Q^2,\mathsf S^2,\mathsf A^2,\mathsf Q\mathsf S,\mathsf Q\mathsf A,\mathsf S\mathsf A$. Independent diagonal values and derivatives fix all six coefficients. The structure formula S-03 also provides a direct construction for noncommuting matrices. With $\mathcal F=\sum_A\mathcal F_AT_A$, the projected LC electric tensor $E^{\rm W}_{ij}$ is $-\mathcal F/2$ and the magnetic tensor $B^{\rm W}_{ij}$ has norm that of $3\mathsf S/(Nr)$. Their Lorentz norm $8(E^{\rm W}_{ij}E^{\rm W}_{ij}-B^{\rm W}_{ij}B^{\rm W}_{ij})$ gives the LC term of S-01; W-01 supplies IRR.
+
+For TF, if $W^{[n]}=\mathrm{TF}R^{[n]}$, the second-order norm is $\langle W^{[1]},W^{[1]}\rangle+2\langle W^{[0]},W^{[2]}\rangle$. Retaining the latter term gives $-8\eta^2\sum_A\sigma_A^2/r^2$ in addition to the LC quadratic term. The scalar contraction gives $\sum_A(\sigma_A^2-8q_A^2/r^2)$. At zero shape value, the Taylor polynomial in the shape derivatives alone, marked by the superscript $(2)$, is
+
+\stepcounter{equation}\begin{equation}\tag{J-04}\label{eq:J-04}
+\begin{aligned}
+I_{\mathrm{LC}}^{(2)}=I_{\mathrm{IRR}}^{(2)}
+&=2\sum_{A=1}^{5}\left(\mathcal E_{A}^{\,2}-\frac{36\sigma_{A}^2}{r^2}\right),\\
+I_{\mathrm{TF}}^{(2)}-I_{\mathrm{IRR}}^{(2)}
+&=-\frac{12\dot\eta^2}{N^2r^2}-\frac{48b^2\eta^2}{r^2}
+-\frac{8\eta^2}{r^2}\sum_{A=1}^{5}\sigma_{A}^2.
+\end{aligned}
+\end{equation}
+
+For $L_X^{(2)}=\alpha V_3Nr^3I_X^{(2)}$ in J-04, the partial coordinate blocks are
+
+\stepcounter{equation}\begin{equation}\tag{J-05}\label{eq:J-05}
+\begin{aligned}
+\frac{\partial^2L_X^{(2)}}{\partial\ddot q_{A}\partial\ddot q_{B}}
+&=\frac{4\alpha V_{3}r^3}{N^3}\delta_{AB},\\
+\frac{\partial^2L_X^{(2)}}{\partial\ddot q_{A}\partial(\dot\eta,\dot V)}&=(0,0),\\
+\frac{\partial^2L_X^{(2)}}{\partial\ddot q_{A}\partial\dot q_{B}}
+&=\frac{4\alpha V_{3}r^2(N\dot r-r\dot N)}{N^4}\delta_{AB}.
+\end{aligned}
+\end{equation}
+
+\stepcounter{equation}\begin{equation}\tag{J-06}\label{eq:J-06}
+\frac{\partial^2L_{X}^{(2)}}{\partial(\dot\eta,\dot V)^2}
+=\begin{cases}0_{2\times2},&X=\mathrm{LC},\mathrm{IRR},\\
+\mathrm{diag}(-24\alpha V_{3}r/N,0),&X=\mathrm{TF}.
+\end{cases}
+\end{equation}
+
+The mixed shape-acceleration and radius-velocity entry is $\partial^2L_X^{[0:2]}/(\partial\ddot q_A\partial\dot r)=4\alpha V_3r^2\dot q_A/N^3$. Completing the square in H-01 gives an invertible triangular transformation $\delta\ddot q\mapsto\delta\ddot q+(N/r)v\delta\dot r-v\delta\dot N$, with determinant one. Hence $\mathsf W_X$ is congruent to $\mathrm{diag}(\gamma_q\mathbf1_5,\gamma_{r,X},0,\chi_X\gamma_\eta,0)$. The scalar term contributes $-6V_3r/(\kappa^2N)$ to $\gamma_{r,X}$; the remaining radial contribution comes from the TF $b^2\eta^2$ term. The endpoint primitives are functions of $r,\eta,V$, so their total derivatives have zero Hessian in these coordinates.
+
+For nonzero coupling, the minor on the five shape accelerations and the radius velocity is $\gamma_q^5\gamma_{r,X}$. Adding $\dot\eta$ in TF gives $\gamma_q^5\gamma_{r,X}\gamma_\eta$. On $\Delta_+=0$ the shape-axial minor $\gamma_q^5\gamma_\eta$ is still nonzero, and $k_r$ becomes a further independent null vector. This proves the ranks and kernels in Section 6. The locus $\Delta_+=0$ differs from $\Delta=0$ in U-01: on the former, $\Delta=2r^2>0$. The additional Hessian null vector alone does not establish an additional gauge symmetry. Under an orientation-preserving time change, the density transforms with $dt$ and the Hessian by a nonsingular coordinate congruence, leaving its rank unchanged.
+
+For the curvature-square part alone, replace $\gamma_{r,X}$ by $-96\chi_X\alpha V_3\eta^2/(Nr)$ in this congruence. Its nine-variable ranks at nonzero coupling are five for LC and IRR, seven for TF with $\eta\ne0$, and six for TF with $\eta=0$. At zero coupling this part vanishes. For the full first-order action at $\alpha=0$, the five shape-velocity coefficients are $V_3r^3/(\kappa^2N)$ and the radial coefficient is $-6V_3r/(\kappa^2N)$, with no other velocity entries. Thus its ordinary velocity Hessian has rank six, whereas H-01 with the same nine-coordinate list has rank one.
+
+\stepcounter{equation}\begin{equation}\tag{V-03}\label{eq:V-03}
+\begin{aligned}
+\pi_r&=-\frac{6V_3r\dot r}{\kappa^2N}+4\alpha V_3r^2\sum_A\mathcal F_A\sigma_A
+-96\chi_X\alpha V_3b\eta^2,\\
+E_{q_A}&=-8V_3Nrq_A/\kappa^2-32\alpha V_3Nr\mathcal F_A-\dot p_A,\\
+0&=\sum_A\dot q_AE_{q_A}+\dot rE_r+\dot\eta E_\eta+\dot VE_V-N\dot E_N.
+\end{aligned}
+\end{equation}
+
+Two integrations by parts of the shape variation give $p_A\delta q_A+P_A\delta\dot q_A$. One integration for the other variables gives their momenta, yielding V-01--03. The last line follows from $\delta q=\xi\dot q$ and $\delta N=(\xi N)^{\boldsymbol\cdot}$, without imposing equations. Alternatively treat $\sigma_A$ as independent variables with multipliers $\lambda_A(\dot q_A-N\sigma_A)$. The density then contains no $\dot N$; the $\sigma_A$ momentum is $NP_A$ and the $\sigma_A$ equation gives $\lambda_A=p_A$. This gives V-02 directly.
+
+\stepcounter{equation}\begin{equation}\tag{O-03}\label{eq:O-03}
+\begin{aligned}
+P_\tau&=4\alpha V_3(q''-8q),\qquad
+p_\tau=(C_X-112\alpha V_3)q'-4\alpha V_3q^{(3)},\\
+\mathcal G_X(u,v)&=4\alpha V_3(uv^{(3)}-u'v''+u''v'-u^{(3)}v)
+-(C_X-80\alpha V_3)(uv'-u'v),\\
+u\mathscr E_Xv-v\mathscr E_Xu&=(\mathcal G_X(u,v))'.
+\end{aligned}
+\end{equation}
+
+The last identity follows by differentiating the preceding line. It is also the antisymmetric endpoint pairing $v p_\tau[u]+v'P_\tau[u]-u p_\tau[v]-u'P_\tau[v]$. Fixed $q,q'$ kills this form; on fixed backgrounds $q'=r\sigma$, so it agrees with V-02. Adding the endpoint term $-[P_\tau q']$ changes the variation to $p_\tau\delta q-q'\delta P_\tau$, giving fixed $q,P_\tau$ as another sufficient choice. These statements establish formal Green symmetry with the stated data.

@@ -1,0 +1,27 @@
+{
+  "convention": "geometric torsion; unit round sphere; signature (-,+,+,+); e0123 positive",
+  "connection": {
+    "a": "(1 - eta)/r",
+    "b": "-V/3 + rd/(N*r)"
+  },
+  "blocks": {
+    "x": "-(N**2*V*rd + N**2*Vd*r - 3*N*rdd + 3*Nd*rd)/(3*N**3*r)",
+    "y": "(N**2*V**2*r**2 - 9*N**2*eta**2 + 9*N**2 - 6*N*V*r*rd + 9*rd**2)/(9*N**2*r**2)",
+    "z": "-etad/(N*r)",
+    "w": "eta*(-2*V/3 + 2*rd/(N*r))/r"
+  },
+  "R_EC": "2*(N**3*V**2*r**2 - 9*N**3*eta**2 + 9*N**3 - 9*N**2*V*r*rd - 3*N**2*Vd*r**2 + 9*N*r*rdd + 9*N*rd**2 - 9*Nd*r*rd)/(3*N**3*r**2)",
+  "NY": "6*(2*eta*rd + etad*r)/(N*r**2)",
+  "TT": "4*V*eta/r",
+  "REE": "2*(2*N*V*eta*r - 6*eta*rd - 3*etad*r)/(N*r**2)",
+  "Q_integral": "6*V3*eta*r**2",
+  "Pontryagin": "-4*(2*N**3*V**2*eta*r*rd + N**3*V**2*etad*r**2 + 2*N**3*V*Vd*eta*r**2 - 9*N**3*eta**2*etad + 9*N**3*etad - 6*N**2*V*eta*r*rdd - 6*N**2*V*eta*rd**2 - 6*N**2*V*etad*r*rd - 6*N**2*Vd*eta*r*rd + 6*N*Nd*V*eta*r*rd + 18*N*eta*rd*rdd + 9*N*etad*rd**2 - 18*Nd*eta*rd**2)/(3*N**4*r**3)",
+  "CS_primitive": "-4*(N**2*V**2*eta*r**2 - 3*N**2*eta**3 + 9*N**2*eta - 6*N**2 - 6*N*V*eta*r*rd + 9*eta*rd**2)/(3*N**2)",
+  "internal_covariant": "-(2*N**4*V**3*eta*r**3 - 18*N**4*V*eta**3*r + 18*N**4*V*eta*r - 18*N**3*V**2*eta*r**2*rd + 54*N**3*eta**3*rd - 54*N**3*eta*rd + 54*N**2*V*eta*r*rd**2 + 9*N**2*V*etad*r**2*rd + 9*N**2*Vd*etad*r**3 - 54*N*eta*rd**3 - 27*N*etad*r**2*rdd + 27*Nd*etad*r**2*rd)/(9*N**4*r**4)",
+  "legacy_frame_sum": "-(2*N**4*V**3*eta*r**3 - 18*N**4*V*eta**3*r + 18*N**4*V*eta*r - 18*N**3*V**2*eta*r**2*rd + 54*N**3*eta**3*rd - 54*N**3*eta*rd + 54*N**2*V*eta*r*rd**2 - 9*N**2*V*etad*r**2*rd - 9*N**2*Vd*etad*r**3 - 54*N*eta*rd**3 + 27*N*etad*r**2*rdd - 27*Nd*etad*r**2*rd)/(9*N**4*r**4)",
+  "internal_covariant_blocks": "-3*(-w*y + x*z)",
+  "legacy_frame_sum_blocks": "3*(w*y + x*z)",
+  "I_LC": "0",
+  "I_EC_IRR": "0",
+  "I_EC_TRACEFREE": "-4*(4*N**2*V**2*eta**2*r**2 - 24*N*V*eta**2*r*rd + 36*eta**2*rd**2 + 9*etad**2*r**2)/(3*N**2*r**4)"
+}

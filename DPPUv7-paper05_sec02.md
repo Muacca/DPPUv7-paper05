@@ -1,109 +1,73 @@
-## 2. Conventions and legacy index map
+# 2. 幾何・作用・変分領域
 
-本節では、本稿全体で用いる Lorentzian convention を固定する。記号規約の詳細表は Appendix A に置き、本文では計算に必要な最小限のものだけを述べる。
+向き付けた正規直交frameを用い、signatureは  $`(-,+,+,+)`$ 、 $`\epsilon_{0123}=+1`$ 、 $`\epsilon^{0123}=-1`$  とする。正の体積形式は  $`e^{0123}`$  である。 $`r,N>0`$  とし、以下の左不変形式により物理半径を  $`r`$  に正規化する。構造方程式の空間添字は総和するので、循環する各空間外積の係数は2である。
 
-### 2.1 Signature, frame, orientation
-
-signature は
+式(G-01)。
 
 $$
-\eta_{ab}=\mathrm{diag}(-1,+1,+1,+1)
+\begin{aligned}
+e^0&=N\thinspace dt,& e^i&=r\sigma^i,& d\sigma^i&=\epsilon_{ijk}\sigma^j\wedge\sigma^k,\\
+V_{3}&=2\pi^2,& D_{t}&=N^{-1}d/dt,& H&=\dot r/(Nr).
+\end{aligned}
 $$
 
-とする。frame index は $a,b,\ldots=0,1,2,3$、空間 frame index は $i,j,k=1,2,3$ とする。時間方向は $a=0$ である。
+幾何学的torsionをCartanの第一方程式で定義する。空間式は  $`(i,j,k)=(1,2,3)`$  とその循環置換に対し、表示された外積について追加の総和を取らない。振幅はすべて実数とし、ベクトルtorsionのframe成分を  $`V/3`$  と定める。
 
-orientation は
-
-$$
-\epsilon_{0123}=+1,\qquad \epsilon^{0123}=-1
-$$
-
-で固定する。上付き epsilon の符号反転は $\eta^{00}=-1$ に由来する。以後、epsilon symbol と epsilon tensor は区別する。
-
-### 2.2 Coframe ansatz
-
-Lorentzian closed-FLRW coframe を
+式(G-02)。
 
 $$
-e^0=N(t)\,dt,\qquad e^i=r(t)\,\sigma^i
+T^a=de^a+\omega^a{}_{b}\wedge e^b,\qquad
+T^0=0,\qquad T^i=\frac V3 e^{0i}+\frac{2\eta}{r}e^{jk}.
 $$
 
-で定義する。 $\sigma^i$ は $S^3\simeq SU(2)$ の left-invariant 1-form であり、
+式(G-03)。
 
 $$
-\int_{S^3}\sigma^1\wedge\sigma^2\wedge\sigma^3=V_3
+\begin{aligned}
+a&=(1-\eta)/r,& b&=H-V/3,\\
+\omega^0{}_{i}&=\omega^i{}_{0}=b e^i,&
+\omega^i{}_{j}&=a\epsilon_{ijk}e^k.
+\end{aligned}
 $$
 
-と書く。unit-round normalization では $V_3=2\pi^2$ である。
+G-03をG-02へ代入すると指定torsionを得る。同じ接続を静的制限の前に微分すると、以下の四つの曲率blockを得る。
 
-本稿の Lorentzian 縮約 framework とは、この coframe, lapse $N(t)$, scale factor $r(t)$, 非伝播的 torsion variables $\eta(t),V(t)$ を用い、lapse variation の前に $N=1$ を置かない縮約手順を指す。
-
-### 2.3 $S^3$ normalization
-
-本文では unit-round $S^3$ normalization を主規約とし、
+式(G-04)。
 
 $$
-{}^{(3)}R=\frac{6\chi}{r^2},\qquad \chi=1
+\begin{aligned}
+R^a{}_{b}&=d\omega^a{}_{b}+\omega^a{}_{c}\wedge\omega^c{}_{b},\\
+R^0{}_{i}&=x e^{0i}+w e^{jk},& R^j{}_{k}&=z e^{0i}+y e^{jk},\\
+x&=D_{t}b+Hb,& y&=b^2+(1-\eta^2)/r^2,\\
+z&=-\dot\eta/(Nr),& w&=2b\eta/r,\qquad R=6(x+y).
+\end{aligned}
 $$
 
-を標準にする。ただし、従来の DPPU series では構造定数の規格化により同じ式が $\chi=4$ で表示されることがある。両者は curvature normalization の選択であり、branch status を変えない。本稿の数式では $\chi$ を残しておき、従来規格化との比較が必要な表だけで $\chi=4$ を明示する。
+一定の  $`\theta`$  に対し、三つの曲率二乗作用はEC scalarと完全Nieh–Yan項を共有する。 $`\kappa^2>0`$ 、実数の  $`\alpha`$  を用いる。第3–4節では、半径とtorsion振幅を端点で固定した  $`\alpha=0`$  の境界値問題を扱う。第6節では一般の結合について形状二次作用と端点条件を調べる。
 
-### 2.4 Hodge dual
-
-Lorentzian 4D で 2-form $\omega$ に対して
+式(G-05)。
 
 $$
-**\omega=-\omega
+\begin{aligned}
+S_{X}&=\int_{M} e^{0123}\left(\frac{R_{\mathrm{EC}}}{2\kappa^2}+\alpha I_{X}\right)
++\theta\int_{M} dQ+S_{\mathrm{GHY}},\\
+Q&=e^a\wedge T_{a},\qquad
+dQ=T^a\wedge T_{a}-e^a\wedge e^b\wedge R_{ab}.
+\end{aligned}
 $$
 
-である。したがって self-dual / anti-self-dual decomposition は複素化を必要とする:
+式(G-06)。
 
 $$
-\omega^\pm=\frac12(\omega\mp i*\omega),\qquad *\omega^\pm=\pm i\,\omega^\pm.
+I_{\mathrm{LC}}=W_{\mathrm{LC}\thinspace abcd}W_{\mathrm{LC}}^{abcd},\quad
+I_{\mathrm{IRR}}=W_{\mathrm{EC}\thinspace abcd}W_{\mathrm{EC}}^{abcd},\quad
+I_{\mathrm{TF}}=(\mathrm{TF}R)_{abcd}(\mathrm{TF}R)^{abcd}.
 $$
 
-この点は Euclidean DPPU の real SD/ASD decomposition と異なる。Appendix H では、この差を $P_{\rm int}$ の解釈に限って補足する。
+IRRは付録Aで定義する10成分の既約Weyl射影、TFは一般のmetric-compatible曲率に対する20成分のRicci-tracefree残余である。第3–5節はG-02の等方族を用い、第6節ではcoframeを明示的に変形し、同じframe定義のtorsion振幅を保持する。
 
-### 2.5 Riemann convention
 
-Riemann tensor は既存 DPPU convention と同じ符号で用いる:
 
-$$
-R^a{}_{bcd}
-=\partial_c\Gamma^a{}_{db}
--\partial_d\Gamma^a{}_{cb}
-+\Gamma^a{}_{ce}\Gamma^e{}_{db}
--\Gamma^a{}_{de}\Gamma^e{}_{cb}.
-$$
+第6〜7節はcoframeと二つのframe定義torsion振幅を族の中で変分し、第8節はcoframeを固定して残りの接続成分を独立に変分する。第6節では一般の曲率二乗結合について、形状二次作用と端点条件を与える。
 
-Nieh-Yan exact-form identity の bulk sign はこの curvature convention に依存する。Appendix F では、この convention のもとで AX/MX の $dQ_{\rm NY}$ relation が全体符号を伴うことを明示する。これは exact-form 性の破れではなく、curvature sign convention の選択である。
-
-### 2.6 Torsion conventions
-
-Einstein-Cartan connection は
-
-$$
-\omega^a{}_b=\bar\omega^a{}_b+K^a{}_b
-$$
-
-と書く。torsion 2-form は
-
-$$
-T^a=de^a+\omega^a{}_b\wedge e^b
-$$
-
-であり、 $K^a{}_b$ は contortion である。本稿では torsion kinetic term を導入しない。 $\eta(t)$ と $V(t)$ は時間依存を許すが、canonical momenta は primary constraints となる補助変数である。
-
-### 2.7 Legacy index map
-
-Euclidean DPPU convention では、Euclidean $S^1$ fiber が frame index $a=3$ に置かれ、空間 indices は $0,1,2$ であった。本稿では Lorentzian time を $a=0$ に置き、空間 indices を $1,2,3$ とする。対応写像は
-
-$$
-a_{\rm new}=(a_{\rm old}+1)\bmod 4
-$$
-
-である。この写像は epsilon の並びに奇置換を含むため、Euclidean 表の epsilon tensor と Hodge dual をそのまま適用することはできない。Appendix A.6 に対応表を置く。
-
-### 2.8 Scope of conventions
-
-本稿では上記 convention を固定し、以後の branch classification はこの convention の下で述べる。別 signature, 別 Riemann sign, または別 $S^3$ normalization に移る場合は、表現式の符号や係数は変化し得るが、主張の対象は本稿の convention に限定する。
+[論文の入口](README_ja.md) / [参考文献](REFERENCES.md)

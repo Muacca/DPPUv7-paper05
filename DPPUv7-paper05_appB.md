@@ -1,171 +1,74 @@
-## Appendix B. Hamiltonian derivations and constraint diagnostics
+# 付録B. 等方変分と補助場消去
 
-本付録では Section 4 の背後にある導出をまとめる。
+$`L_{\rm EH}=V_{3}Nr^3R_{\rm LC}/(2\kappa^2)`$  のGHY追加前の端点変分には  $`\delta\dot r`$  と  $`\delta N`$  が現れる。その係数はそれぞれ  $`B_{\rm EH}`$  の微分と一致し、E-01がlapse端点項を含めて両方を相殺する。
 
-### B.1 ADM reduction
-
-次の metric を考える。
+式(D-01)。
 
 $$
-ds^2=-N^2dt^2+r^2d\Omega_3^2,
+\begin{aligned}
+\frac{\partial L_{\mathrm{EH}}}{\partial\ddot r}&=\frac{3V_{3}r^2}{\kappa^2N}
+=\frac{\partial B_{\mathrm{EH}}}{\partial\dot r},\\
+\frac{\partial L_{\mathrm{EH}}}{\partial\dot N}&=-\frac{3V_{3}r^2\dot r}{\kappa^2N^2}
+=\frac{\partial B_{\mathrm{EH}}}{\partial N},\\
+\frac{\partial L_{\mathrm{EH}}}{\partial\dot r}-\frac d{dt}\frac{\partial L_{\mathrm{EH}}}{\partial\ddot r}
+-\frac{\partial B_{\mathrm{EH}}}{\partial r}&=-\frac{6V_{3}r\dot r}{\kappa^2N}=p_{r}.
+\end{aligned}
 $$
 
-extrinsic curvature は
+式(D-02)。
 
 $$
-K_{ij}=\frac{\dot r}{Nr}h_{ij},\qquad
-K=\frac{3\dot r}{Nr}.
+\delta S_{0}\big|_{\partial M}=\left[p_{r}\delta r+\delta(B_{\mathrm{EC}}+B_{\mathrm{NY}})\right]_{i}^{f},\qquad
+\lbrace (p_{\eta},p_{V},\eta,V),(p_{\eta},p_{V},\eta,V)\rbrace 
+=\begin{pmatrix}0&-\mathbf1_{2}\\
+\mathbf1_{2}&0\end{pmatrix}.
 $$
 
-したがって、
+表示したbracket行列の行列式は1である。元のsecondary拘束とは  $`r,N>0`$  で非零の因子だけ異なるため、補助場rankは同じである。消去後は  $`\{p_{N},\mathcal C\}=0`$ 、 $`\{\mathcal C,\mathcal C\}=0`$  となる。
+
+
+
+P-01を独立な $`(r,N,\mathcal A_{0},\mathcal B_{0})`$ で変分すると、P-01に加えて $`E_{N}^{\rm P}=3V_{3}r(2\mathcal A_{0}-\mathcal A_{0}^2+\mathcal B_{0}^2)/\kappa^2`$ と $`E_{r}^{\rm P}=3V_{3}[2r\dot{\mathcal B}_{0}+N(2\mathcal A_{0}-\mathcal A_{0}^2+\mathcal B_{0}^2)]/\kappa^2`$ を得る。以下の縦線は $`(r,N,\eta,V)`$ への引き戻しを表す。 $`E_{\mathcal B_{0}}\delta\dot r/N`$ を部分積分すると次式となる。
+
+式(P-02)。
 
 $$
-K_{ij}K^{ij}=\frac{3\dot r^2}{N^2r^2},\qquad
-K^2=\frac{9\dot r^2}{N^2r^2},
+\begin{aligned}
+E_{\eta}&=-E_{\mathcal A_{0}}|,\qquad E_{V}=-rE_{\mathcal B_{0}}|/3,\\
+E_{N}&=E_{N}^{\rm P}|-\dot rE_{\mathcal B_{0}}|/N^2,\\
+E_{r}&=E_{r}^{\rm P}|-VE_{\mathcal B_{0}}|/3-\frac d{dt}(E_{\mathcal B_{0}}|/N),\\
+\Theta&=\left[\frac{3V_{3}r^2}{\kappa^2}\delta\mathcal B_{0}|
++\frac{E_{\mathcal B_{0}}|}{N}\delta r-\delta B_{\rm EH}+\delta B_{\rm NY}\right]_{i}^f\\
+&=\left[p_{r}\delta r+\delta(B_{\rm EC}+B_{\rm NY})\right]_{i}^f.
+\end{aligned}
 $$
 
-また、
+等方配置では空間回転共変性により、接続の二つのscalar方程式とcoframeのlapse・radius方程式だけが不変sourceを持ち得る。他の接続表現に不変sourceはなく、空間coframe sourceは $`\delta_{ij}`$ に比例し、非対角成分と時間・空間混合成分は零となる。従って上のscalar変分が、この配置の非零斉次方程式をすべて与える。全成分の式を添付資料に収録する。
+
+正則なTF消去では $`B_{\rm eff}=B(r,\eta,V_{\ast})`$ を連鎖律で変分する。 $`V_{\ast}`$ で評価した偏微分を用いると $`\delta B_{\rm eff}=B_{r}\delta r+B_{\eta}\delta\eta+B_{V}\delta V_{\ast}`$ となる。 $`L_{V}|_{V_{\ast}}=0`$ のため、有効bulk運動量は元の運動量の引き戻しに等しい。この二点から、元の条件 $`\delta V_{\ast}=0`$ を含むU-02の端点引き戻しを得る。
+
+局所横断解の存在には $`E_{N}`$ を保持した後で $`N=1`$ とする。 $`r>0`$ 、 $`\eta\ne0`$ 、 $`\alpha\ne0`$ の近傍では、 $`E_{V}=0`$ をradius速度について解ける。
+
+式(U-06)。
 
 $$
-{}^{(3)}R=\frac{6\chi}{r^2}.
+\dot r=f(r,\eta,V)=-\frac{r\Delta V}{48\alpha\kappa^2\eta^2},\qquad
+\ddot r=f_{r} f+f_{\eta}\dot\eta+f_{V}\dot V.
 $$
 
-ADM bulk Lagrangian は
+U-06を等方 $`E_{r},E_{\eta}`$ に代入する。 $`(\dot V,\ddot\eta)`$ の係数行列の行列式は $`-3V_{3}^2r^5/(\eta^2\kappa^4)`$ で、 $`\Delta=0`$ でも非零である。 $`\zeta=\dot\eta`$ と置くと、U-06と次式により滑らかなvector fieldを明示できる。
+
+式(U-07)。
 
 $$
-L_{\rm ADM}
-=\frac{V_3r^3N}{2\kappa^2}
-\left({}^{(3)}R+K_{ij}K^{ij}-K^2\right)
-=A\left(\chi Nr-\frac{r\dot r^2}{N}\right),
+\begin{aligned}
+\dot\eta&=\zeta,\\
+\dot V&=\frac{-80V^2\alpha\eta^2\kappa^2r^4+7V^2r^6+192V\alpha\eta\zeta\kappa^2r^4}{96\alpha\eta^2\kappa^2r^4}\\
+&\quad+\frac{-9216\alpha^3\eta^4\zeta^2\kappa^6-2304\alpha^2\eta^6\kappa^4+2304\alpha^2\eta^4\kappa^4}{96\alpha\eta^2\kappa^2r^4},\\
+\dot\zeta&=\frac{V^2r^4-192V\alpha^2\eta^3\zeta\kappa^4+12V\alpha\eta\zeta\kappa^2r^2+144\alpha\eta^4\kappa^2}{576\alpha^2\eta^3\kappa^4}.
+\end{aligned}
 $$
 
-ここで $A=3V_3/\kappa^2$ である。これは Section 4 の $L_{\rm EH}$ と同じである。
+U-05の近傍で右辺は滑らかなので、 $`(r,\eta,V,\zeta)`$ に常微分方程式の局所存在定理を適用できる。時間再parametrization恒等式により、この等方flow上で $`\dot E_{N}=\dot rE_{r}+\dot\eta E_{\eta}+\dot V E_{V}=0`$ となり、初期点のlapse拘束は保存される。U-05をU-06〜07と $`E_{N}`$ に代入すると、表示した微分値と零拘束を得る。 $`\dot\Delta\ne0`$ より得られる局所解は退化集合を横断する。この証明では $`\Delta`$ で除算せず、通過点で正則な方程式の座標表示を用いている。
 
-### B.2 Direct Ricci reduction
-
-次の Ricci scalar を用いる。
-
-$$
-\bar R
-=\frac{6}{N^2}
-\left(
-\frac{\ddot r}{r}
--\frac{\dot N\dot r}{Nr}
-+\frac{\dot r^2}{r^2}
-+\frac{N^2\chi}{r^2}
-\right),
-$$
-
-これより
-
-$$
-L_{\rm before}
-=A\left(
-\frac{r^2\ddot r}{N}
-+\frac{r\dot r^2}{N}
-+\chi Nr
--\frac{r^2\dot r\dot N}{N^2}
-\right).
-$$
-
-$L_{\rm before}$ と $L_{\rm EH}$ の差は
-
-$$
-\frac{d}{dt}\left(\frac{Ar^2\dot r}{N}\right).
-$$
-
-これは Appendix G の GHY slice functional と一致する。
-
-### B.3 Branch functions
-
-$\alpha=0$ EC+NY branches は共通して
-
-$$
-L_{\rm red}
-=Ar\left(NF-\frac{\dot r^2}{N}\right).
-$$
-
-branch functions は
-
-| branch | $F$ |
-|---|---|
-| H0 | $\chi$ |
-| AX | $\chi-\eta^2$ |
-| VT | $\chi+\dfrac{V^2r^2}{9}$ |
-| MX | $\chi-\eta^2+\dfrac{V^2r^2}{9}+\dfrac{2}{3}V\eta\kappa^2r\theta_{\rm NY}$ |
-
-canonical momentum と constraint は
-
-$$
-p_r=-\frac{2Ar\dot r}{N},
-$$
-
-$$
-\mathcal C
-=-\frac{p_r^2}{4Ar}-ArF.
-$$
-
-### B.4 Auxiliary equations
-
-AX では、
-
-$$
-\partial_\eta F=-2\eta=0
-\quad\Longrightarrow\quad
-\eta=0.
-$$
-
-VT では、
-
-$$
-\partial_VF=\frac{2Vr^2}{9}=0
-\quad\Longrightarrow\quad
-V=0.
-$$
-
-MX では、
-
-$$
-\partial_\eta F=-2\eta+\frac23V\kappa^2r\theta_{\rm NY}=0,
-$$
-
-$$
-\partial_VF=\frac{2Vr^2}{9}+\frac23\eta\kappa^2r\theta_{\rm NY}=0.
-$$
-
-同値に、
-
-$$
-V\kappa^2r\theta_{\rm NY}-3\eta=0,
-\qquad
-Vr+3\eta\kappa^2\theta_{\rm NY}=0.
-$$
-
-実際の $(\eta,V)$ auxiliary Hessian の determinant は
-
-$$
--\frac{4r^2}{9}\left(1+\kappa^4\theta_{\rm NY}^2\right).
-$$
-
-正の overall factor を除けば、非退化性を支配する因子は $-(1+\kappa^4\theta_{\rm NY}^2)$ である。real $\theta_{\rm NY}$ ではこれは非零であり、 $\eta=V=0$ が従う。Section 4.5 の Dirac-style 言語では、 $\partial_\eta F=\partial_VF=0$ は secondary auxiliary constraints であり、この非退化 Hessian が次段階で auxiliary multipliers を固定する。
-
-### B.5 Constraint table
-
-| branch | Hamiltonian constraint | auxiliary sector | result |
-|---|---|---|---|
-| H0 | $\mathcal C=0$ | none | reference |
-| H1 / AX | $\mathcal C=0$ | $\eta=0$ | admissible |
-| H2 / VT | $\mathcal C=0$ | $V=0$ | admissible |
-| H3 / MX | $\mathcal C=0$ | $\eta=V=0$ for real $\theta_{\rm NY}$ | conditionally admissible |
-
-H3 に対して conditionally と書くのは、MX に追加の internal diagnostic bookkeeping が必要だからである。これは Hamiltonian failure ではない。
-
-### B.6 Proper-time gauge
-
-variation の後には $N=1$ を選んでよい。このとき constraint は
-
-$$
-\dot r^2+F_*=0.
-$$
-
-real $\alpha=0$ auxiliary branch では $F_*=\chi$ である。matter term や cosmological term は通常の方法で追加できるが、本稿で解析する最小 branch には含めない。
+[論文の入口](README_ja.md) / [参考文献](REFERENCES.md)

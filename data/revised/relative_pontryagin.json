@@ -1,0 +1,29 @@
+{
+  "identities": [
+    "transgression_full_form",
+    "Pontryagin_convention",
+    "LC_Pontryagin_isotropic_zero",
+    "CS_difference_equals_relative_form_in_chosen_frame",
+    "CS_exact_correction_vanishes_here",
+    "relative_slice_polynomial",
+    "relative_reference_zero",
+    "absolute_LC_reference_eight",
+    "relative_interval_density",
+    "boost_is_Lorentz",
+    "simultaneous_conjugation_control"
+  ],
+  "relative_form": {
+    "1,2,3": "-4*eta*(N**2*V**2*r**2 - 3*N**2*eta**2 + 9*N**2 - 6*N*V*r*rd + 9*rd**2)/(3*N**2*r**3)"
+  },
+  "relative_slice": "-4*V3*eta*(N**2*V**2*r**2 - 3*N**2*eta**2 + 9*N**2 - 6*N*V*r*rd + 9*rd**2)/(3*N**2)",
+  "absolute_LC_slice": "8*V3",
+  "Pontryagin": {
+    "0,1,2,3": "-4*(2*N**3*V**2*eta*r*rd + N**3*V**2*etad*r**2 + 2*N**3*V*Vd*eta*r**2 - 9*N**3*eta**2*etad + 9*N**3*etad - 6*N**2*V*eta*r*rdd - 6*N**2*V*eta*rd**2 - 6*N**2*V*etad*r*rd - 6*N**2*Vd*eta*r*rd + 6*N*Nd*V*eta*r*rd + 18*N*eta*rd*rdd + 9*N*etad*rd**2 - 18*Nd*eta*rd**2)/(3*N**4*r**3)"
+  },
+  "relative_derivative": {
+    "0,1,2,3": "-4*(2*N**3*V**2*eta*r*rd + N**3*V**2*etad*r**2 + 2*N**3*V*Vd*eta*r**2 - 9*N**3*eta**2*etad + 9*N**3*etad - 6*N**2*V*eta*r*rdd - 6*N**2*V*eta*rd**2 - 6*N**2*V*etad*r*rd - 6*N**2*Vd*eta*r*rd + 6*N*Nd*V*eta*r*rd + 18*N*eta*rd*rdd + 9*N*etad*rd**2 - 18*Nd*eta*rd**2)/(3*N**4*r**3)"
+  },
+  "definition": "T_P(omega,baromega)=-2 tr(K Rbar)-tr(K Dbar K)-(2/3)tr(K K K)",
+  "invariance_proof": "Under a simultaneous local Lorentz transformation, K, Rbar, Dbar K transform by conjugation, so cyclicity makes this 3-form invariant. Independent endpoint frames do not define the same two-connection comparison without an identification.",
+  "scope": "Isotropic family, smooth compatible reference and connection on the interval; no charge quantization or response claim."
+}

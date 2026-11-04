@@ -1,118 +1,83 @@
-%==============================================================================
-% Section 5: Boundary Variational Consistency
-%==============================================================================
-\section{Boundary Variational Consistency: EH/GHY Lemma and Endpoint BC}
-\label{sec:boundary}
+\section{Dynamic curvature and relative endpoint quantities}
 
-For a minisuperspace with a Lorentzian interval $[t_i,t_f]$, total derivatives
-must not simply be discarded; the boundary functional and the endpoint
-boundary conditions must be stated explicitly.  This section separates the
-EH/GHY sector from the Nieh--Yan endpoint sector.
+\label{sec05}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.9\textwidth]{figures/fig2_boundary_geometry.png}
-  \caption{Spacetime cylinder, EH/GHY lemma, and oriented $\QNY$ endpoint.}
-  \label{fig:boundary_geometry}
-\end{figure}
+Define the NY and Pontryagin densities as coefficients of the positive volume form, with full internal-pair summation.
 
-\subsection{EH/GHY Lemma}
-\label{sec:boundary:ghy}
-
-The total derivative separated in Appendix~\ref{app:B} is
-\begin{equation}
-  B_{\mathrm{EH}} = \frac{3V_3 r^2\dot r}{\kappa^2 N}.
+\stepcounter{equation}\begin{equation}\tag{C-01}\label{eq:C-01}
+\begin{aligned}
+Q&=\frac{6\eta}{r}e^{123},& Q_{\Sigma}&=6V_{3}r^2\eta,\\
+dQ&=\mathcal N e^{0123},& \mathcal N&=\frac{6(2\eta\dot r+r\dot\eta)}{Nr^2},\\
+\sum_{a,b}R_{ab}\wedge R^{ab}&=\mathcal P e^{0123},&
+\mathcal P&=12(yz-xw).
+\end{aligned}
 \end{equation}
-The induced metric on the constant-$t$ slice is $h_{ij}=r^2\gamma_{ij}$, and
-with future normal $n=N^{-1}\partial_t$ the extrinsic curvature is
-\begin{equation}
-  K_{ij} = \frac{\dot r}{Nr}h_{ij}, \qquad K = \frac{3\dot r}{Nr}.
+
+Direct wedge multiplication gives $T^a\wedge T_a=(4V\eta/r)e^{0123}$. The same term in the curvature part cancels in the complete NY combination, leaving the derivative in C-01. The three boost pairs contribute $-12xw$ to $\mathcal P$, and the three rotation pairs contribute $12yz$. These expressions determine the local densities and slice data for both static and time-dependent profiles.
+
+A local Chern--Simons primitive of the same connection is sufficient for the interval identity. With the indicated matrix trace, its slice value and derivative are
+
+\stepcounter{equation}\begin{equation}\tag{C-02}\label{eq:C-02}
+\begin{aligned}
+\mathrm{CS}_{\mathcal P}&=-\mathrm{tr}\left(\omega\wedge d\omega+\frac23\omega\wedge\omega\wedge\omega\right),\\
+\int_{\Sigma}\mathrm{CS}_{\mathcal P}&=V_{3}\Phi,&
+\Phi&=8-12\eta+4\eta^3-12\eta r^2b^2,\\
+\frac d{dt}\Phi&=Nr^3\mathcal P,&
+\int_M\mathcal P e^{0123}&=V_{3}[\Phi]_{i}^{f}.
+\end{aligned}
 \end{equation}
-The GHY slice functional therefore equals
-\begin{equation}
-  S_{\mathrm{GHY}}[\Sigma_t]
-  = \frac{1}{\kappa^2}\int_{\Sigma_t}\sqrt{h}\,K
-  = \frac{3V_3 r^2\dot r}{\kappa^2 N}
-  = B_{\mathrm{EH}}.
+
+Differentiating the polynomial using $D_tb=x-Hb$ reproduces C-01 term by term. Its additive constant is fixed by the chosen frame. Equal endpoint primitives give a zero integral while allowing nonzero local density. Figure 2 illustrates this relation on a prescribed off-shell profile.
+
+\stepcounter{equation}\begin{equation}\tag{C-03}\label{eq:C-03}
+r=N=1,\quad V=\dot V=\dot r=\ddot r=\dot N=0,\quad
+\eta=\tfrac12,\quad \dot\eta=1
+\quad\Longrightarrow\quad \mathcal P=-9,\quad\mathcal N=6.
 \end{equation}
-In the oriented boundary sense,
-\begin{equation}
-  S_{\mathrm{GHY},\partial}
-  = B_{\mathrm{EH}}(t_f) - B_{\mathrm{EH}}(t_i),
+
+C-03 gives a purely axial example with nonzero dynamic densities. A complementary contraction is the internal-dual scalar, with both form indices raised using the Lorentz metric:
+
+\stepcounter{equation}\begin{equation}\tag{C-04}\label{eq:C-04}
+\mathcal B=\frac1{16}\epsilon^{abef}R_{abcd}R_{ef}{}^{cd}=3(wy-xz).
 \end{equation}
-which is consistent with the bulk action of Section~\ref{sec:hamiltonian}.
 
-\subsection{Boundary Variation}
-\label{sec:boundary:variation}
+\begin{center}\small\begin{tabularx}{\textwidth}{Y Y Y}\toprule
 
-After GHY completion the boundary variation of the EH sector is
-\begin{equation}
-  \delta(S_{\mathrm{EH}} + S_{\mathrm{GHY}})_\partial
-  = -\frac{6V_3 r\dot r}{\kappa^2 N}\,\delta r.
+Family & NY / Pontryagin & Internal scalar / slice data\\\midrule
+
+Static: all time derivatives zero & $\mathcal N=\mathcal P=0$ & $\mathcal B=3wy$; $Q_\Sigma$ may be nonzero\\
+
+Dynamic AX: $V=0$ & Both generally nonzero & $\mathcal B$ generally nonzero; use C-01--04\\
+
+Dynamic VT: $\eta=\dot\eta=0$ & $\mathcal N=\mathcal P=0$ & $\mathcal B=Q_\Sigma=0$\\
+
+Dynamic MX & Both generally nonzero & Independent expressions C-01--04\\
+
+Auxiliary shell: $\eta=V=0$ identically & $\mathcal N=\mathcal P=0$ & $\mathcal B=Q_\Sigma=0$\\
+
+\bottomrule\end{tabularx}\end{center}
+
+In the static AX and VT subcases $\mathcal B=0$; static MX can have $\mathcal B\ne0$. A general torsionless profile is included in the auxiliary-shell row. AX, VT and MX label the axial, vector and mixed amplitude choices within the prescribed family.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figures/fig2_dynamic_pulse.png}\caption{Off-shell pulse $\eta=(2/5)e^{-t^2}$, $r=N=1$, $V=0$, on $[-2,2]$. Nonzero local NY and Pontryagin densities coexist with equal endpoint primitives, hence zero net integrals. The primitive curves are divided by $V_3$.}\label{fig:fig2_dynamic_pulse}\end{figure}
+
+A relative primitive uses the LC connection $\bar\omega$ of the same coframe as a reference. Put $K=\omega-\bar\omega$ and $\bar D K=dK+\bar\omega\wedge K+K\wedge\bar\omega$. With $\mathcal P(\omega)e^{0123}=-\mathrm{tr}(R\wedge R)$, define
+
+\stepcounter{equation}\begin{equation}\tag{T-01}\label{eq:T-01}
+\begin{aligned}
+\mathcal T_{\mathcal P}(\omega,\bar\omega)
+&=-2\mathrm{tr}(K\wedge\bar R)-\mathrm{tr}(K\wedge\bar D K)
+-\tfrac23\mathrm{tr}(K\wedge K\wedge K),\\
+d\mathcal T_{\mathcal P}&=-\mathrm{tr}(R\wedge R)+\mathrm{tr}(\bar R\wedge\bar R).
+\end{aligned}
 \end{equation}
-The Dirichlet strategy $\delta r=0$ at $t_i$ and $t_f$ therefore cancels the
-EH endpoint variation.  The lapse is not gauge-fixed before variation; no
-independent $\delta N$ endpoint datum appears in the GHY-completed first-order
-boundary variation.
 
-\subsection{Nieh--Yan Endpoint Channel}
-\label{sec:boundary:ny}
+To derive T-01, interpolate $\omega_s=\bar\omega+sK$, for which $R_s=\bar R+s\bar D K+s^2K\wedge K$. The Bianchi identity and cyclicity give $\partial_s[-\mathrm{tr}(R_s\wedge R_s)]=-2d\mathrm{tr}(K\wedge R_s)$. Integration from $s=0$ to $1$ yields both lines. Under a simultaneous local Lorentz transformation, $K$, $\bar R$ and $\bar D K$ transform by conjugation, so the relative form is invariant.
 
-The Nieh--Yan exact-form primitive \cite{NiehYan1982} is defined as
-\begin{equation}
-  \QNY = e^a\wedge T_a.
+\stepcounter{equation}\begin{equation}\tag{T-02}\label{eq:T-02}
+\int_\Sigma\mathcal T_{\mathcal P}
+=V_3(\Phi-8)=V_3(-12\eta+4\eta^3-12\eta r^2b^2),\qquad
+\int_\Sigma\mathrm{CS}_{\mathcal P}(\bar\omega)=8V_3.
 \end{equation}
-The exact-form statement must be read together with the frame-curvature sign
-convention of Appendix~\ref{app:F}: in the present convention AX and MX modes
-carry a global sign in the bulk identity, but this is a convention statement
-and does not affect the oriented endpoint functional.
 
-For AX and MX modes, off shell:
-\begin{equation}
-  \int_{\Sigma_t}\QNY = 6V_3 r(t)^2\eta(t).
-\end{equation}
-For VT this integral vanishes.  The oriented endpoint contribution is
-\begin{equation}
-  \Delta\QNY
-  = 6V_3\!\left(r_f^2\eta_f - r_i^2\eta_i\right).
-\end{equation}
-This boundary functional is distinct from $\Pform$ and $\Pint$; $\Pform=0$
-does not imply $\QNY=0$ off shell.
-
-\subsection{Endpoint Boundary Conditions}
-\label{sec:boundary:bc}
-
-The default endpoint conditions are
-\begin{equation}
-  \delta r = \delta\eta = \delta V = 0
-  \qquad\text{at}\quad t_i,\,t_f.
-\end{equation}
-Under these conditions $\delta\Delta\QNY=0$, so the Nieh--Yan endpoint channel
-is compatible with the variational principle.  Flux-type alternatives (fixing
-$\delta\QNY=0$ or $\QNY=0$ at endpoints) are more restrictive in the AX/MX
-sector; details are given in Appendix~\ref{app:G}.
-
-\subsection{Boundary Placement Summary}
-\label{sec:boundary:summary}
-
-\begin{itemize}
-  \item EH/GHY matching and the Dirichlet endpoint strategy are the main
-        boundary lemma.
-  \item The orientation, sign convention, and exact-form relation of $\QNY$
-        are detailed in Appendix~\ref{app:F}.
-  \item $Weyl^2$ boundary completion is not carried out for the main branch
-        and is left to future work.
-\end{itemize}
-
-\subsection{Scope and Restrictions}
-\label{sec:boundary:scope}
-
-\begin{itemize}
-  \item Discarding total derivatives as bulk-only is not the main strategy
-        here.
-  \item The $\QNY$ endpoint channel alone does not determine Hamiltonian
-        admissibility.
-  \item $\Pform=0$ does not imply $\QNY=0$.
-  \item $Weyl^2$ boundary completion is not used to remove the LCW
-        obstruction of Section~\ref{sec:weyl}.
-\end{itemize}
+The isotropic LC Pontryagin density vanishes, and T-02 differentiates to the same density as C-02. The relative slice value is zero at the reference connection. It compares the two connections using the same frame identification; it supplies an endpoint quantity without assigning a quantized charge.

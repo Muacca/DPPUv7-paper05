@@ -1,92 +1,60 @@
-## 7. Weyl-squared local-jet diagnostic: conformal silence and the LCW-HD-LD obstruction class
+# 7. TF縮約でのvector振幅の消去
 
-本節では、 $Weyl^2$ coupling $\alpha$ を持つ branch を main Hamiltonian branch から切り離し、local spin-2 jet における obstruction として扱う。 $Weyl^2$ 型の高階微分重力は Stelle 型の higher-derivative gravity [9] の文脈に属するが、本稿では Ostrogradsky 型の高階微分診断 [10] を restricted local jet の witness としてのみ用いる。 $\alpha=0$ EC+NY baseline は本節の obstruction 対象ではない。
+実変数の形状二次作用S-02で $`X=\mathrm{TF}`$ とする。形状依存部分は $`V`$ に依存しないため、その代数方程式は等方方程式に一致する。
 
-### 7.1 Conformal silence on isotropic FLRW
-
-closed-FLRW metric は conformally flat である。したがって isotropic ansatz 上では
+式(U-01)。
 
 $$
-C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma}=0
+\begin{aligned}
+\Delta&=r^2-16\alpha\kappa^2\eta^2,\\
+E_{V}&=\frac{2NV_{3}r}{3\kappa^2}(\Delta V+48\alpha\kappa^2H\eta^2),\\
+V_{\ast}&=-48\alpha\kappa^2H\eta^2/\Delta\qquad(\Delta\ne0).
+\end{aligned}
 $$
 
-であり、 $Weyl^2$ term は $r(t),N(t)$ の isotropic equations に直接寄与しない。この性質を本稿では isotropic Weyl silence と呼ぶ。
-
-ただし、これは $Weyl^2$ dynamics が ghost-free であることを意味しない。isotropic sector は spin-2 anisotropic perturbations を見ていないため、より広い homogeneous anisotropic local jet で検査する必要がある。
-
-### 7.2 Anisotropic spin-2 activation
-
-traceless symmetric basis $T_A$ ( $A=1,\ldots,5$) に沿った local jet を考える。quadratic acceleration sector では
+式(U-02)。
 
 $$
-L_{W,{\rm jet}}
-=\frac12 C\sum_A \ddot q_A^2
-+D\,\dot N\sum_A \dot q_A\ddot q_A
-+\text{lower-derivative terms}
+\begin{aligned}
+L_{\rm TF}^{[0:2]}&=L_{\rm eff}+\frac{V_{3}Nr\Delta}{3\kappa^2}(V-V_{\ast})^2,\\
+L_{\rm eff}^{\rm iso}&=\frac{3V_{3}Nr(1-\eta^2)}{\kappa^2}
+-\frac{3V_{3}r^3\dot r^2}{\kappa^2N\Delta}-\frac{12\alpha V_{3}r\dot\eta^2}{N},\\
+B_{\rm eff}&=\frac{48\alpha V_{3}r^2\dot r\eta^2}{N\Delta}+6\theta V_{3}r^2\eta.
+\end{aligned}
 $$
 
-の形が現れる。係数は
+$`L_{\rm eff}`$ の形状密度は変わらない。同じ組合せは共形時間の演算子O-01にも $`C_{\rm TF}=V_{3}\Delta/\kappa^2`$ として現れる。 $`\Delta=0`$ ではTF形状演算子の二階微分係数が消えるが、四階微分係数 $`4\alpha V_{3}`$ は消えない。元の端点条件の引き戻しには $`\delta V_{\ast}=0`$ も必要であり、この条件は $`\delta\dot r`$ と $`\delta N`$ に依存する。付録Bで境界条件の引き戻しを導く。
+
+$`\Delta=0`$ では $`r>0`$ より $`\alpha>0`$ 、 $`\eta\ne0`$ となる。除算前の方程式 $`E_{V}=0`$ は $`H=0`$ を要求する。この集合に区間全体で留まる停留配置では $`r,\eta`$ が定数となり、axial方程式は次式に帰着する。
+
+式(U-03)。
 
 $$
-C=\frac{4V_3\alpha r^3}{N^3},\qquad
-D=-\frac{4V_3\alpha r^3}{N^4}.
+E_{\eta}=-\frac{2V_{3}Nr\eta}{3\kappa^2}
+\left(9+16\alpha\kappa^2V^2+24\alpha\kappa^2\sum_{A}\sigma_{A}^2\right)\ne0.
 $$
 
-したがって acceleration Hessian は
+したがって、この二次作用の実停留配置が $`\Delta=0`$ に区間全体で留まることはない。一方、孤立した通過点では条件が異なる。 $`\Delta=H=0`$ で除算前のvector方程式を微分し、等方lapse方程式を課すと次式を得る。
+
+式(U-04)。
 
 $$
-H_{AB}^{\rm acc}
-=\frac{\partial^2L_{W,{\rm jet}}}
-{\partial\ddot q_A\partial\ddot q_B}
-=\frac{4V_3\alpha r^3}{N^3}\delta_{AB}.
+\frac{\ddot r}{N}=\frac{2rV\dot\eta}{3\eta},\qquad
+1-\eta^2+4\alpha\kappa^2(D_{t}\eta)^2=0.
 $$
 
-$\alpha\neq0$ では rank は 5 であり、五つの canonical spin-2 directions が全て activated される。また $\dot N$ を含む witness が存在する。
+等方縮約TF方程式では、 $`\alpha=\kappa=N=1`$ 、方程式を $`V_{3}`$ で割った規格化で、次の初期データが局所的な横断解を与える。gauge $`N=1`$ はlapse方程式を導いた後に課す。
 
-![Fig. 3 — LCW Hessian rank](LaTeX/figures/fig3_hessian_rank.png)
-
-**Fig. 3: LCW spin-2 acceleration Hessian rank.**  The $\alpha=0$ baseline has zero spin-2 acceleration Hessian, while the $\alpha\neq0$ LC Weyl-source branch has rank five and a lapse-sensitive $P_X$ witness. The diagram is a local homogeneous spin-2 jet diagnostic.
-
-### 7.3 Restricted Ostrogradsky diagnostic
-
-restricted jet において
+式(U-05)。
 
 $$
-P_{X,A}
-=C\ddot q_A+D\,\dot N\,\dot q_A
+\begin{aligned}
+(r,\eta,V,\dot\eta)&=(4\sqrt2,\sqrt2,0,\tfrac12),\qquad \dot r=0,\\
+(\dot V,\ddot r,\ddot\eta)&=(-\tfrac3{32},0,\tfrac{\sqrt2}{4}),\qquad
+\dot\Delta=-16\sqrt2\ne0.
+\end{aligned}
 $$
 
-を canonical obstruction diagnostic として用いると、
+付録Bでは $`E_{V}`$ を $`V`$ でなく $`\dot r`$ について解き、非零行列式を持つ残りの方程式から $`(\dot V,\ddot\eta)`$ を求め、lapse拘束の伝播を示す。これによりU-05を通る滑らかな局所縮約背景が得られる。第8節ではこの背景を用いて独立接続変分を調べる。
 
-$$
-\ddot q_A
-=\frac{N^3}{4V_3\alpha r^3}P_{X,A}
-+\frac{\dot N}{N}\dot q_A
-$$
-
-が得られる。これは full Dirac-Bergmann closure ではないが、 $\alpha\neq0$ branch に higher-derivative / lapse-sensitive witness が存在することを示す局所診断である。
-
-### 7.4 The LCW-HD-LD obstruction class
-
-本稿では、上記の obstruction を
-
-$$
-\text{LCW-HD-LD class}
-$$
-
-または LCW obstruction class と呼ぶ。初出での長い説明は「lapse-sensitive higher-derivative homogeneous spin-2 obstruction class」である。この class は次の三条件で特徴づけられる。
-
-| item | statement |
-|---|---|
-| isotropic sector | conformally silent |
-| homogeneous spin-2 local jet | acceleration Hessian rank $5$ for $\alpha\neq0$ |
-| lapse sensitivity | $\dot N$ witness present in restricted canonical diagnostic |
-
-$\alpha=0$ では Weyl sector が消え、この class は発動しない。したがって Section 4 の main EC+NY baseline は本節の obstruction に含まれない。
-
-### 7.5 射程と制限
-
-- 本節は $Weyl^2$ ghost-free theorem を主張しない。
-- $\alpha<0$ の符号選択は Hessian sign を変えるが、derivative order と lapse witness を消さないため、安定性救済とは扱わない。
-- full Dirac-Bergmann constraint closure は本稿の範囲外である。
-- finite-amplitude anisotropic Hamiltonian は future work とする。
+[論文の入口](README_ja.md) / [参考文献](REFERENCES.md)

@@ -1,0 +1,41 @@
+{
+  "schema": "paper05-v2",
+  "geometry": "S3 x time interval; physical round radius r",
+  "pulse": {
+    "r": 1,
+    "N": 1,
+    "V": 0,
+    "eta": "(2/5)*exp(-t**2)",
+    "interval": [
+      -2,
+      2
+    ],
+    "interpretation": "Off-shell profile; equal endpoint primitives and nonzero local densities."
+  },
+  "principal_blocks": {
+    "r": 1,
+    "N": 1,
+    "V3": 1,
+    "alpha": [
+      -1,
+      0,
+      1
+    ],
+    "interpretation": "Coordinate Hessian coefficients of the restricted curvature-squared jet, not physical degrees of freedom."
+  },
+  "symbolic_runtime": {
+    "sympy": "1.14.0"
+  },
+  "files": {
+    "connection_variation.json": "423bf7219c0300aead2dcc67d5422ad2faef4d96ee7415ed82f973dff47281c5",
+    "isotropic.json": "e21e9146b93e7882597baa406a531bc0fe4d76e58cbdb2001e8f363f80d49522",
+    "jets.json": "1095e287aba8a783fd98a0cd64ff66393610310655b60b7c8bc172c3fd06a805",
+    "principal_blocks.csv": "3de9d543984061c353a20cfd9ec89d78697df7b7d33a915315bbe2afe54e03c9",
+    "pulse.csv": "21f7d63521b8e3c91a762294d97d9109be2d76cc3150a23dcb4b7bf8ffaa271c",
+    "reduction.json": "9b2e42947964ea49e2a34f163df7cc055111184e037299dfaf7678ff0c2f2c02",
+    "relative_pontryagin.json": "e8171ec683447dbd91b95581cdf64b675e384c53722bd8f1073e31c32e117315",
+    "shape_action.json": "0ee74ba86c15648b884c5e415a5055c0000b854df437e715d20002c124b2474a",
+    "torsion_elimination.json": "ef4b71d396a8470c78236d08d419da37e23787826113e79177526afaa5bcb2e4",
+    "weyl_identity.json": "6e86a0ba1598156fb7c2b6e5ca7db8268107b36bd91d22779ec5c396b5caf3bf"
+  }
+}

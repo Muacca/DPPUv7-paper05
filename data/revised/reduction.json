@@ -1,0 +1,41 @@
+{
+  "full_density": "V3*r*(N**3*V**2*r**2 - 9*N**3*eta**2 + 9*N**3 - 9*N**2*V*r*rd - 3*N**2*Vd*r**2 + 36*N**2*eta*kappa**2*rd*theta + 18*N**2*etad*kappa**2*r*theta + 9*N*r*rdd + 9*N*rd**2 - 9*Nd*r*rd)/(3*N**2*kappa**2)",
+  "R_EC": "2*(N**3*V**2*r**2 - 9*N**3*eta**2 + 9*N**3 - 9*N**2*V*r*rd - 3*N**2*Vd*r**2 + 9*N*r*rdd + 9*N*rd**2 - 9*Nd*r*rd)/(3*N**3*r**2)",
+  "BEH": "3*V3*r**2*rd/(N*kappa**2)",
+  "BEC": "-V*V3*r**3/kappa**2",
+  "BNY": "6*V3*eta*r**2*theta",
+  "bulk": "V3*r*(N**2*V**2*r**2 - 9*N**2*eta**2 + 9*N**2 - 9*rd**2)/(3*N*kappa**2)",
+  "F": "(V**2*r**2 - 9*eta**2 + 9)/9",
+  "auxiliary_hessian": [
+    [
+      "-2",
+      "0"
+    ],
+    [
+      "0",
+      "2*r**2/9"
+    ]
+  ],
+  "auxiliary_determinant": "-4*r**2/9",
+  "p_r": "-6*V3*r*rd/(N*kappa**2)",
+  "H": "-N*(4*V**2*V3**2*r**4 - 36*V3**2*eta**2*r**2 + 36*V3**2*r**2 + kappa**4*p**2)/(12*V3*kappa**2*r)",
+  "C": "-(4*V**2*V3**2*r**4 - 36*V3**2*eta**2*r**2 + 36*V3**2*r**2 + kappa**4*p**2)/(12*V3*kappa**2*r)",
+  "Er": "V3*(N**3*V**2*r**2 - 3*N**3*eta**2 + 3*N**3 + 6*N*r*rdd + 3*N*rd**2 - 6*Nd*r*rd)/(N**2*kappa**2)",
+  "EN": "V3*r*(N**2*V**2*r**2 - 9*N**2*eta**2 + 9*N**2 + 9*rd**2)/(3*N**2*kappa**2)",
+  "Eeta": "-6*N*V3*eta*r/kappa**2",
+  "EV": "2*N*V*V3*r**3/(3*kappa**2)",
+  "noether": "0",
+  "EH_endpoint": {
+    "delta_rd": "0",
+    "delta_N": "0",
+    "delta_r": "-6*V3*r*rd/(N*kappa**2)"
+  },
+  "canonical_shift": {
+    "r": "-3*V*V3*r**2/kappa**2 + 12*V3*eta*r*theta",
+    "eta": "6*V3*r**2*theta",
+    "V": "-V3*r**3/kappa**2",
+    "N": "0"
+  },
+  "shell_F": "1",
+  "shell_C": "-(36*V3**2*r**2 + kappa**4*p**2)/(12*V3*kappa**2*r)"
+}

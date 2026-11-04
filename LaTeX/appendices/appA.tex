@@ -1,140 +1,49 @@
-%==============================================================================
-% Appendix A: Conventions / Hodge / Epsilon
-%==============================================================================
-\section{Conventions, Hodge, and Epsilon}
-\label{app:A}
+\section{Curvature projections and the vector--axial Weyl identity}
 
-This appendix collects in table form the conventions fixed in
-Section~\ref{sec:conventions}.  All calculations in the paper follow these
-conventions.
+\label{appA}
 
-\subsection{Signature and Frame Indices}
-\label{app:A:sig}
+All curvature components are lowered, $R_{ab}=\tfrac12 R_{abcd}e^c\wedge e^d$. They are antisymmetric in each pair. For any such metric-compatible curvature define the Ricci tensor, scalar and trace subtraction by
 
-\begin{table}[H]
-\centering
-\begin{tabular}{ll}
-\toprule
-Object & Convention \\
-\midrule
-Signature & $(-,+,+,+)$ \\
-Frame metric & $\eta_{ab}=\mathrm{diag}(-1,+1,+1,+1)$ \\
-Time frame index & $0$ \\
-Spatial frame indices & $1,2,3$ \\
-Coframe & $e^0=N\,dt,\ e^i=r\,\sigma^i$ \\
-\bottomrule
-\end{tabular}
-\caption{Signature and frame index conventions.}
-\label{tab:app:A:sig}
-\end{table}
-
-\subsection{Epsilon Symbol and Tensor}
-\label{app:A:eps}
-
-The epsilon symbol is combinatorial:
-\begin{equation}
-  \tilde\epsilon_{0123} = +1.
-\end{equation}
-The Lorentzian epsilon tensor in an orthonormal frame satisfies
-\begin{equation}
-  \epsilon_{0123} = +1, \qquad \epsilon^{0123} = -1.
-\end{equation}
-The sign flip for the raised tensor follows from $\eta^{00}=-1$; it is not a
-free choice.
-
-\subsection{Hodge Table for Two-Forms}
-\label{app:A:hodge}
-
-With the ordered basis $\{01,02,03,12,13,23\}$, the Lorentzian Hodge dual is:
-
-\begin{table}[H]
-\centering
-\begin{tabular}{cc}
-\toprule
-Input & Hodge dual \\
-\midrule
-$e^{01}$ & $-e^{23}$ \\
-$e^{02}$ & $+e^{13}$ \\
-$e^{03}$ & $-e^{12}$ \\
-$e^{12}$ & $+e^{03}$ \\
-$e^{13}$ & $-e^{02}$ \\
-$e^{23}$ & $+e^{01}$ \\
-\bottomrule
-\end{tabular}
-\caption{Lorentzian Hodge duals for 2-forms.}
-\label{tab:app:A:hodge}
-\end{table}
-
-Consequently, ${*}{*}=-1$ on 2-forms.
-
-\subsection{Riemann and Curvature Two-Form}
-\label{app:A:riemann}
-
-The curvature two-form is
-\begin{equation}
-  R^a{}_{\!b} = d\omega^a{}_{\!b} + \omega^a{}_{\!c}\wedge\omega^c{}_{\!b}.
-\end{equation}
-In components this matches
-\begin{equation}
-  R^a{}_{\!bcd}
-  = \partial_c\Gamma^a{}_{\!db}
-  - \partial_d\Gamma^a{}_{\!cb}
-  + \Gamma^a{}_{\!ce}\Gamma^e{}_{\!db}
-  - \Gamma^a{}_{\!de}\Gamma^e{}_{\!cb}.
-\end{equation}
-The Nieh--Yan exact-form relation of Appendix~\ref{app:F} is stated under this
-curvature sign.
-
-\subsection{$S^3$ Curvature Normalisation}
-\label{app:A:s3norm}
-
-The principal convention is
-\begin{equation}
-  {}^{(3)}R = \frac{6\chi}{r^2}, \qquad \chi=1.
-\end{equation}
-Earlier DPPU computations often use $\chi=4$.  When comparing expressions,
-replace $\chi\to4$ or use the rule $4\leftrightarrow\chi$,
-$36\leftrightarrow9\chi$.  This appendix records only the normalisation rule;
-the MX internal diagnostic in the $\chi$ notation is given in
-Appendix~\ref{app:C}.
-
-\subsection{Legacy Index Map}
-\label{app:A:indexmap}
-
-In the Euclidean DPPU frame, spatial directions use indices $0,1,2$ and the
-Euclidean fibre uses index $3$.  In the present Lorentzian frame the mapping
-is
-\begin{equation}
-  a_{\mathrm{new}} = (a_{\mathrm{old}} + 1) \bmod 4.
+\stepcounter{equation}\begin{equation}\tag{A-01}\label{eq:A-01}
+\begin{aligned}
+\mathrm{Ric}_{bd}&=g^{ac}R_{abcd},\qquad R=g^{bd}\mathrm{Ric}_{bd},\\
+(\mathrm{TF}R)_{abcd}&=R_{abcd}-\tfrac12\bigl(g_{ac}\mathrm{Ric}_{bd}-g_{ad}\mathrm{Ric}_{bc}
+-g_{bc}\mathrm{Ric}_{ad}+g_{bd}\mathrm{Ric}_{ac}\bigr)\\
+&\hspace{12mm}+\tfrac R6(g_{ac}g_{bd}-g_{ad}g_{bc}).
+\end{aligned}
 \end{equation}
 
-\begin{table}[H]
-\centering
-\begin{tabular}{ccc}
-\toprule
-Old index & New index & Meaning \\
-\midrule
-0 & 1 & spatial \\
-1 & 2 & spatial \\
-2 & 3 & spatial \\
-3 & 0 & fibre to time \\
-\bottomrule
-\end{tabular}
-\caption{Legacy index map from Euclidean to Lorentzian frame.}
-\label{tab:app:A:indexmap}
-\end{table}
-
-The permutation $(0,1,2,3)\mapsto(1,2,3,0)$ is odd, so epsilon signs must be
-recomputed after the mapping; simple relabelling is insufficient.
-
-\subsection{Lorentzian SD/ASD Convention}
-\label{app:A:sdasd}
-
-For a 2-form $\omega$,
-\begin{equation}
-  \omega^{\pm} = \tfrac{1}{2}(\omega\mp i\,{*}\omega)
-  \qquad\Rightarrow\qquad
-  {*}\omega^{\pm} = \pm i\,\omega^{\pm}.
+\stepcounter{equation}\begin{equation}\tag{A-02}\label{eq:A-02}
+\begin{aligned}
+\mathcal A_{abcd}&=\tfrac12(R_{abcd}+R_{cdab}),\\
+\mathcal U_{abcd}&=\tfrac13(\mathcal A_{abcd}+\mathcal A_{acdb}+\mathcal A_{adbc}),\\
+W_{\mathrm{EC}}&=\mathrm{TF}(\mathcal A-\mathcal U).
+\end{aligned}
 \end{equation}
-This convention is used only in Appendix~\ref{app:H} for the interpretive
-legacy discussion.  The main $\alpha=0$ Hamiltonian branch is real.
+
+Pair symmetrization leaves 21 components; removing its one-dimensional four-form part leaves an algebraic Riemann tensor with 20 components; subtracting its symmetric Ricci part leaves ten. In contrast TF applied directly to the original 36-component curvature removes its 16-component Ricci part and leaves 20. The residual pair-antisymmetric tracefree part (nine components) and four-form part (one) are orthogonal to the irreducible Weyl part under the full Lorentz contraction. This explains why the two quadratic actions are different. Both operations are idempotent and agree with the usual Weyl projection on a torsionless Riemann tensor.
+
+For the complete NY identity, the all-index alternating-symbol coefficients are $1/4$ in $T^a\wedge T_a$ and $1/2$ in $e^a\wedge e^b\wedge R_{ab}$. These are wedge coefficients using the oriented symbol with $[0123]=+1$; replacement by the raised Lorentz epsilon introduces its minus sign.
+
+For the proof of W-01, denote pair symmetrization followed by removal of the four-form by $\Pi_{\rm alg}$. For a symmetric tensor $S$, write $(g\mathbin{\wedge}S)_{abcd}=g_{ac}S_{bd}-g_{ad}S_{bc}-g_{bc}S_{ad}+g_{bd}S_{ac}$. At an LC-normal frame point, split the curvature difference into
+
+\stepcounter{equation}\begin{equation}\tag{W-02}\label{eq:W-02}
+\begin{aligned}
+(D_u)_{abcd}&=g_{ad}\bar\nabla_cu_b-g_{bd}\bar\nabla_cu_a
+-g_{ac}\bar\nabla_du_b+g_{bc}\bar\nabla_du_a,\\
+(D_a)_{abcd}&=\epsilon_{abdl}\bar\nabla_ca^l-\epsilon_{abcl}\bar\nabla_da^l,\\
+Q_{abcd}&=g^{ef}(K_{aec}K_{fbd}-K_{aed}K_{fbc}),\qquad R-\bar R=D_u+D_a+Q.
+\end{aligned}
+\end{equation}
+
+Pair symmetrization of $D_u$ replaces the derivative by its symmetric part with a minus sign. For $D_a$, antisymmetry of epsilon in five indices in dimension four makes its pair-symmetric part a four-form, which $\Pi_{\rm alg}$ removes. Expanding $Q$, the mixed vector--axial terms likewise contribute only a four-form after pair symmetrization. The two unmixed terms use the contraction of two epsilon tensors and give
+
+\stepcounter{equation}\begin{equation}\tag{W-03}\label{eq:W-03}
+\begin{aligned}
+\Pi_{\rm alg} D_u&=g\mathbin{\wedge}[-\bar\nabla_{(a}u_{b)}],\qquad \Pi_{\rm alg} D_a=0,\\
+\Pi_{\rm alg} Q&=g\mathbin{\wedge}S,\qquad
+S_{ab}=u_au_b-\tfrac12u^2g_{ab}-a_aa_b+\tfrac12a^2g_{ab}.
+\end{aligned}
+\end{equation}
+
+Here $a_a=g_{ab}a^b$, $u^2=g^{ab}u_au_b$ and $a^2=g_{ab}a^aa^b$. Contracting $g\mathbin{\wedge}S$ gives $\mathrm{Ric}=2S+g\,\mathrm{tr}S$ and scalar $6\,\mathrm{tr}S$. Substitution in A-01 cancels the tensor identically. Therefore all three terms in W-02 have zero irreducible Weyl projection, proving W-01 pointwise and hence for arbitrary smooth fields. This argument also identifies why four dimensions and the specified contortion type are used.

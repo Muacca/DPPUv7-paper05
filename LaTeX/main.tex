@@ -1,353 +1,76 @@
-%==============================================================================
-% Lorentzian Einstein-Cartan Minisuperspace with Nieh-Yan Torsion:
-% Hamiltonian Branches, Pontryagin Diagnostics, and Weyl-Source Obstructions
-%==============================================================================
-\documentclass[12pt,a4paper]{article}
-
-%------------------------------------------------------------------------------
-% Packages
-%------------------------------------------------------------------------------
-
-% Fonts / encoding
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{textcomp}
-\usepackage[final]{microtype}
-
-% Math
-\usepackage{amsmath,amssymb,amsfonts,amsthm}
-\usepackage{mathtools}
-\usepackage{bm}
-
-% Graphics and figures
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{subcaption}
-
-% Tables
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{multirow}
-\usepackage{longtable}
-\usepackage{xurl}
-
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,mathrsfs}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xurl,placeins}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Lorentzian Einstein-Cartan Reduction: Boundary Terms, Curvature Identities, and Homogeneous Variations},pdfauthor={Muacca},pdfsubject={Version 2, 2026-11-04}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\code}[1]{\path{#1}}
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-
-% Layout and formatting
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{setspace}
-\onehalfspacing
-
-% Misc (xcolor before hyperref)
-\usepackage{xcolor}
-\usepackage{enumitem}
-
-% References and links
-\definecolor{linkblue}{RGB}{0,0,180}
-\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
-\usepackage{cleveref}
-
-% Code listings
-\usepackage{listings}
-\lstset{
-  basicstyle=\ttfamily\small,
-  breaklines=true,
-  frame=single,
-  language=Python
-}
-
-% Section break
-\usepackage{titlesec}
-\newcommand{\sectionbreak}{\clearpage}
-
-%------------------------------------------------------------------------------
-% Theorem environments
-%------------------------------------------------------------------------------
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
-\newtheorem{lemma}{Lemma}
-\newtheorem{corollary}{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
-
-%------------------------------------------------------------------------------
-% Custom commands
-%------------------------------------------------------------------------------
-% Math shortcuts
-\newcommand{\dd}{\mathrm{d}}
-\newcommand{\Sthree}{S^3}
-\newcommand{\Sone}{S^1}
-\newcommand{\kap}{\kappa}
-
-% Branch labels
-\newcommand{\LZHO}{\mathrm{LZ\text{-}H0}}
-\newcommand{\LZHone}{\mathrm{LZ\text{-}H1}}
-\newcommand{\LZHtwo}{\mathrm{LZ\text{-}H2}}
-\newcommand{\LZHthree}{\mathrm{LZ\text{-}H3}}
-\newcommand{\LZWO}{\mathrm{LZ\text{-}W0}}
-\newcommand{\LZLCW}{\mathrm{LZ\text{-}LCW}}
-\newcommand{\ECWAX}{\mathrm{ECW\text{-}AX}}
-\newcommand{\ECWVT}{\mathrm{ECW\text{-}VT}}
-\newcommand{\ECWMX}{\mathrm{ECW\text{-}MX}}
-
-% Diagnostic quantities
-\newcommand{\Pform}{P_{\mathrm{form}}}
-\newcommand{\Pint}{P_{\mathrm{int}}}
-\newcommand{\PX}{P_X}
-\newcommand{\PQ}{P_Q}
-\newcommand{\QNY}{Q_{\mathrm{NY}}}
-\newcommand{\LambdaNY}{\Lambda_{\mathrm{NY}}}
-
-% Hamiltonian
-\newcommand{\Ham}{\mathcal{C}}
-\newcommand{\HamEH}{\mathcal{C}_{\mathrm{EH}}}
-
-% Geometry
-\newcommand{\Vol}{V_3}
-\newcommand{\tr}{\mathrm{tr}}
-\newcommand{\Tr}{\mathrm{Tr}}
-
-%------------------------------------------------------------------------------
-% Title and author
-%------------------------------------------------------------------------------
-\title{Lorentzian Einstein--Cartan Minisuperspace with Nieh--Yan Torsion:\\
-Hamiltonian Branches, Pontryagin Diagnostics,\\
-and Weyl-Source Obstructions}
-
+\setlength{\parskip}{4pt}
+\widowpenalty=10000\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\title{Lorentzian Einstein--Cartan Reduction: Boundary Terms, Curvature Identities, and Homogeneous Variations}
 \author{Muacca}
-
-\date{}
-
-%==============================================================================
+\date{Version 2: 2026-11-04\\First release: 2026-05-10}
 \begin{document}
-%==============================================================================
-
 \maketitle
-\begin{center}
-Version: v1\\
-First release: 2026-05-10
-\end{center}
-
-%------------------------------------------------------------------------------
-% Abstract
-%------------------------------------------------------------------------------
 \begin{abstract}
-We reduce Einstein--Cartan gravity with a Nieh--Yan term to a Lorentzian
-closed-FLRW $\Sthree$ minisuperspace and formulate the $\alpha=0$ EC+NY branch
-as the principal Hamiltonian-admissible branch.  Retaining the lapse $N(t)$
-through variation and treating the EH bulk action, GHY-type boundary term, and
-non-propagating torsion variables $\eta(t)$ and $V(t)$ as algebraic constraints
-in the same convention, we show that the closed-FLRW Hamiltonian constraint and
-the torsion auxiliary sector close consistently.
-
-We then separate the form-Hodge Pontryagin density $\Pform$ from the
-internal-pair diagnostic $\Pint$.  In the Lorentzian reduced branch, $\Pform$
-is exactly zero, while in the MX sector $\Pint$ can be non-zero as a separate
-internal channel.  This non-vanishing does not violate Hamiltonian admissibility.
-
-For the $Weyl^2$ coupling branch ($\alpha\neq0$), the Levi-Civita Weyl-source
-branch is conformally silent on isotropic FLRW but exhibits a lapse-sensitive
-spin-2 Weyl obstruction on a homogeneous spin-2 local jet.  We further show
-that for the EC Weyl-source branch, none of the AX, VT, or MX torsion modes
-cancels this Weyl witness locally, in the sense of removing both the spin-2
-acceleration Hessian witness and the lapse-sensitive $\dot{N}$ witness within
-the tested homogeneous spin-2 local-jet class.  This constitutes a local
-non-cancellation criterion and a sufficient local diagnostic separating the
-$\alpha=0$ baseline from the $\alpha\neq0$ Weyl-source branches.
+We study the bulk and boundary structure of closed Lorentzian Einstein--Cartan reductions with three curvature-square choices. The isotropic action separates auxiliary torsion terms from endpoint primitives, and its signed spacelike Gibbons--Hawking--York completion permits free endpoint lapse variation. At zero curvature-square coupling the source-free, zero-cosmological-constant model has no real isotropic trajectory. Dynamic curvature gives local Nieh--Yan and Pontryagin densities and a frame-invariant relative primitive. We prove that in four dimensions the irreducible EC-Weyl tensor equals LC Weyl for arbitrary vector--axial contortion. Within the two-amplitude torsion family, the quadratic action for five homogeneous shape variables on arbitrary isotropic backgrounds yields a nine-variable highest-derivative Hessian including the radius velocity, proper-velocity endpoint data and a conformal-time Green identity. The Ricci-tracefree reduction admits local isotropic solutions crossing its vector-elimination degeneracy, although no stationary interval can remain on that locus. Independent variations of the other homogeneous connection components give additional spin-2 equations; a local retained TF shape solution need not satisfy them. These results specify the variational content of the reduced family and its relation to independent connection equations.
 \end{abstract}
-
-%------------------------------------------------------------------------------
-% Main text
-%------------------------------------------------------------------------------
-\input{sections/sec01}   % Introduction
-\input{sections/sec02}   % Conventions and legacy index map
-\input{sections/sec03}   % Lorentzian minisuperspace and coframe gauge
-\input{sections/sec04}   % Reduced action and Hamiltonian constraint
-\input{sections/sec05}   % Boundary variational consistency
-\input{sections/sec06}   % Pontryagin and Nieh-Yan diagnostic channels
-\input{sections/sec07}   % Weyl-squared local-jet diagnostic
-\input{sections/sec08}   % Lorentzian branch classification
-\input{sections/sec09}   % Discussion
-
-%------------------------------------------------------------------------------
-% Acknowledgments
-%------------------------------------------------------------------------------
-\section*{Acknowledgments}
-
-The author acknowledges the use of the following AI tools during manuscript
-preparation: Claude Opus~4.7 (Anthropic; accessed 2026-05),
-Gemini~3.1 Pro (Google; accessed 2026-05), Grok~4.3 (xAI; accessed 2026-05),
-and GPT-5.5 Thinking via ChatGPT (OpenAI; accessed 2026-05).
-These tools were used for language editing (including Japanese--English
-translation), outlining and improving exposition, drafting and reviewing
-auxiliary code (scripts and pseudocode) that was subsequently tested and
-validated by the author, and proposing candidate consistency checks and
-alternative derivations to be independently verified by the author.
-
-The AI tools did not determine the scientific claims of this work and were not
-used to generate or modify research data or evidentiary figures.  The author
-takes full responsibility for the content and for any remaining errors.
-
-This work was developed within the informal collaborative project
-\textbf{DPPU} (\textbf{D}onut-like topology, \textbf{P}lanck-scale
-compactness, \textbf{P}recession dynamics, \textbf{U}niverse).
-
-%------------------------------------------------------------------------------
-% Availability and Contact
-%------------------------------------------------------------------------------
-\section*{Availability and Contact}
-
-\paragraph{Code and Data Availability}
-The code and supplemental data associated with this work are available at:
-
-\begin{itemize}
-  \item Zenodo: \texttt{10.5281/zenodo.20084722}
-  \item GitHub: \texttt{https://github.com/Muacca/DPPUv7-paper05}
-\end{itemize}
-
-They are released under the MIT License.
-
-\paragraph{Citation}
-If you use these materials, please cite the associated manuscript and Zenodo
-record:
-
-\begin{quote}
-\small
-Muacca, ``Lorentzian Einstein--Cartan Minisuperspace with Nieh--Yan Torsion:
-Hamiltonian Branches, Pontryagin Diagnostics, and Weyl-Source Obstructions.''
-\end{quote}
-
-\paragraph{Contact}
-For questions, bug reports, or collaboration inquiries:
-
-\begin{itemize}
-  \item Email: \texttt{muacca@dmwp.jp}
-  \item GitHub Issues: \texttt{https://github.com/Muacca/DPPUv7-paper05/issues}
-\end{itemize}
-
-%------------------------------------------------------------------------------
-% Appendices
-%------------------------------------------------------------------------------
+\input{sections/sec01}
+\input{sections/sec02}
+\input{sections/sec03}
+\input{sections/sec04}
+\input{sections/sec05}
+\input{sections/sec06}
+\FloatBarrier
+\input{sections/sec07}
+\input{sections/sec08}
+\input{sections/sec09}
 \appendix
-\input{appendices/appA}  % Conventions / Hodge / epsilon
-\input{appendices/appB}  % Hamiltonian derivations and constraint diagnostics
-\input{appendices/appC}  % P_form / P_int computation details
-\input{appendices/appD}  % Weyl-squared local-jet diagnostic and ECW non-cancellation
-\input{appendices/appE}  % Diagnostic channel firewall and independence table
-\input{appendices/appF}  % Nieh-Yan boundary orientation and sign conventions
-\input{appendices/appG}  % Boundary variations and BC strategies
-\input{appendices/appH}  % Legacy Euclidean vocabulary and Lorentzian tables
-\input{appendices/appI}  % Reproducibility and computational basis
+\input{appendices/appA}
+\input{appendices/appB}
+\input{appendices/appC}
+\input{appendices/appD}
+\input{appendices/appE}
+\input{appendices/appF}
+\section*{Acknowledgments}
+The first version acknowledged Claude Opus 4.7 (Anthropic), Gemini 3.1 Pro (Google), Grok 4.3 (xAI), and GPT-5.5 Thinking via ChatGPT (OpenAI), accessed in May 2026, for language editing, outlining, auxiliary code and proposed consistency checks. This revision additionally used Codex (OpenAI, November 2026) for drafting, derivation assistance, computational scripting and figure rendering. The calculations and figures in the supplement are generated by the disclosed deterministic code. Scientific responsibility remains with the author.
 
-%------------------------------------------------------------------------------
-% References
-%------------------------------------------------------------------------------
-\bibliographystyle{unsrt}
+This work was developed within the informal collaborative project DPPU (Donut-like topology, Planck-scale compactness, Precession dynamics, Universe).
 
+\section*{Availability and Contact}
+The accompanying materials are provided with this manuscript under the MIT License. Repository: \url{https://github.com/Muacca/DPPUv7-paper05}. The existing Zenodo record is \href{https://doi.org/10.5281/zenodo.20084722}{10.5281/zenodo.20084722}; the version and date in the retrieved artifact identify which formulas it contains. Cite the title and version of the manuscript used. Contact: \href{mailto:muacca@dmwp.jp}{muacca@dmwp.jp}; reports may also use the repository issue tracker.
 \begin{thebibliography}{99}
-
 \bibitem{paper1}
-Muacca,
-``Topology-Dependent Phase Classification of Effective Potentials
-in Einstein--Cartan + Nieh--Yan Minisuperspace,''
-Zenodo.\ \texttt{10.5281/zenodo.18213677} (2026).
+Muacca, ``Geometry-Dependent Classification of Reduced Potentials in Einstein--Cartan Gravity,'' Zenodo, v3 (2026). DOI: 10.5281/zenodo.18213677.
 
 \bibitem{paper2}
-Muacca,
-``Structural Robustness of Isotropic $\Sthree$ Vacua in
-Einstein--Cartan Minisuperspace via Chiral Equilibrium and Weyl Stability,''
-Zenodo.\ \texttt{10.5281/zenodo.18815498} (2026).
+Muacca, ``Curvature Identities and Restricted Potential Bounds in Einstein--Cartan--Nieh--Yan Minisuperspace with Irreducible EC-Weyl Corrections,'' Zenodo, v2 (2026). DOI: 10.5281/zenodo.18815498.
 
 \bibitem{paper3}
-Muacca,
-``Unified Geometric Landau EFT of Homogeneous $\Sthree\times\Sone$
-Minisuperspace in Einstein--Cartan + Nieh--Yan Theory,''
-Zenodo.\ \texttt{10.5281/zenodo.19144481} (2026).
+Muacca, ``Spin-0, Spin-1 and Spin-2 Deformations of $S^3\times S^1$ in Einstein--Cartan--Nieh--Yan Theory,'' Zenodo, v3 (2026). DOI: 10.5281/zenodo.19144481.
 
 \bibitem{paper3ec}
-Muacca,
-``Homogeneous Three-Topology Comparison and Mode Dictionary
-in Einstein--Cartan + Nieh--Yan Theory: Geometric Structure of EC--Weyl
-Coupling,''
-Zenodo.\ \texttt{10.5281/zenodo.19425147} (2026).
+Muacca, ``Curvature Components and Restricted Torsion Variations in Einstein--Cartan Minisuperspace,'' Zenodo, v4 (2026). DOI: 10.5281/zenodo.19425147.
 
 \bibitem{paper4}
-Muacca,
-``Euclidean Geometric Response Dictionary and Selection Rules
-for Four Thurston Geometries,''
-Zenodo.\ \texttt{10.5281/zenodo.19775695} (2026).
+Muacca, ``Kaluza--Klein Quadratic Forms and Torsion Boundary Data on Four Compact Geometries,'' Zenodo, v2 (2026). DOI: 10.5281/zenodo.19775695.
 
 \bibitem{Hehl1976}
-F.~W.~Hehl, P.~von der Heyde, G.~D.~Kerlick, and J.~M.~Nester,
-``General relativity with spin and torsion: Foundations and prospects,''
-Rev.\ Mod.\ Phys.\ \textbf{48}, 393--416 (1976).
+F. W. Hehl, P. von der Heyde, G. D. Kerlick and J. M. Nester, ``General relativity with spin and torsion: Foundations and prospects,'' Rev. Mod. Phys. \textbf{48}, 393--416 (1976). DOI: 10.1103/RevModPhys.48.393.
 
 \bibitem{NiehYan1982}
-H.~T.~Nieh and M.~L.~Yan,
-``An identity in Riemann--Cartan geometry,''
-J.\ Math.\ Phys.\ \textbf{23}, 373--374 (1982).
+H. T. Nieh and M. L. Yan, ``An identity in Riemann--Cartan geometry,'' J. Math. Phys. \textbf{23}, 373--374 (1982). DOI: 10.1063/1.525379.
 
-\bibitem{ChandiaZanelli1997}
-O.~Chandia and J.~Zanelli,
-``Topological invariants, instantons, and the chiral anomaly on spaces with
-torsion,''
-Phys.\ Rev.\ D \textbf{55}, 7580--7585 (1997).
+\bibitem{Nieh2013}
+H. T. Nieh, ``A torsional topological invariant,'' Int. J. Mod. Phys. A \textbf{22}, 5237--5244 (2007); arXiv:1309.0915.
 
-\bibitem{Stelle1977}
-K.~S.~Stelle,
-``Renormalization of higher-derivative quantum gravity,''
-Phys.\ Rev.\ D \textbf{16}, 953--969 (1977).
+\bibitem{GH1977}
+G. W. Gibbons and S. W. Hawking, ``Action integrals and partition functions in quantum gravity,'' Phys. Rev. D \textbf{15}, 2752--2756 (1977). DOI: 10.1103/PhysRevD.15.2752.
 
-\bibitem{Ostrogradsky1850}
-M.~Ostrogradsky,
-``M\'{e}moires sur les \'{e}quations diff\'{e}rentielles, relatives au
-probl\`{e}me des isop\'{e}rim\`{e}tres,''
-Mem.\ Acad.\ St.\ Petersbourg \textbf{6}, 385--517 (1850).
-
-\bibitem{NissinenVolovik2020}
-J.~Nissinen and G.~E.~Volovik,
-``On thermal Nieh--Yan anomaly in topological Weyl materials,''
-JETP Lett.\ \textbf{110}, 789--792 (2020),
-doi:10.1134/S0021364019240020.
-
-\bibitem{AlexanderYunes2009}
-S.~Alexander and N.~Yunes,
-``Chern-Simons modified general relativity,''
-Phys.\ Rept.\ \textbf{480}, 1--55 (2009),
-arXiv:0907.2562, doi:10.1016/j.physrep.2009.07.002.
-
-\bibitem{MaguejoZlosnik2019}
-J.~Magueijo and T.~Zlosnik,
-``Parity violating Friedmann Universes,''
-Phys.\ Rev.\ D \textbf{100}, 084036 (2019),
-arXiv:1908.05184, doi:10.1103/PhysRevD.100.084036.
-
-\bibitem{AlexanderJenks2020}
-S.~Alexander, L.~Jenks, P.~Jirousek, J.~Magueijo, and T.~Zlosnik,
-``Gravity waves in parity-violating Copernican Universes,''
-Phys.\ Rev.\ D \textbf{102}, 044039 (2020),
-arXiv:2001.06373, doi:10.1103/PhysRevD.102.044039.
-
-\bibitem{BaeklerHehl2011}
-P.~Baekler, F.~W.~Hehl, and J.~M.~Nester,
-``Poincar{\'e} gauge theory of gravity: Friedmann cosmology with even
-and odd parity modes. Analytic part,''
-Phys.\ Rev.\ D \textbf{83}, 024001 (2011),
-arXiv:1009.5112, doi:10.1103/PhysRevD.83.024001.
-
-\bibitem{Shie2008}
-K.-F.~Shie, J.~M.~Nester, and H.-J.~Yo,
-``Torsion cosmology and the accelerating universe,''
-Phys.\ Rev.\ D \textbf{78}, 023522 (2008),
-arXiv:0805.3834, doi:10.1103/PhysRevD.78.023522.
+\bibitem{HH1996}
+S. W. Hawking and G. T. Horowitz, ``The gravitational Hamiltonian, action, entropy and surface terms,'' Class. Quantum Grav. \textbf{13}, 1487--1498 (1996); arXiv:gr-qc/9501014.
 
 \end{thebibliography}
-
-%==============================================================================
 \end{document}
-%==============================================================================

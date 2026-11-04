@@ -1,119 +1,49 @@
-%==============================================================================
-% Section 7: Weyl-Squared Local-Jet Diagnostic
-%==============================================================================
-\section{Weyl-Squared Local-Jet Diagnostic: Conformal Silence and the
-  LCW-HD-LD Obstruction Class}
-\label{sec:weyl}
+\section{Vector-amplitude elimination in the TF reduction}
+\label{sec07}
 
-This section detaches the $Weyl^2$-coupling ($\alpha\neq0$) branch from the
-main Hamiltonian branch and treats it as an obstruction on a local spin-2 jet.
-The $Weyl^2$ higher-derivative gravity belongs to the Stelle-type framework
-\cite{Stelle1977}; here the Ostrogradsky-type diagnostic \cite{Ostrogradsky1850}
-is used only as a witness on a restricted local jet.  The $\alpha=0$ EC+NY
-baseline is not a target of the obstruction in this section.
+Consider the real quadratic shape action S-02 for $X=\mathrm{TF}$. The shape-dependent part is independent of $V$, so its algebraic equation is the isotropic equation
 
-\subsection{Conformal Silence on Isotropic FLRW}
-\label{sec:weyl:silence}
-
-The closed-FLRW metric is conformally flat.  Therefore on the isotropic ansatz
-\begin{equation}
-  C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma} = 0,
+\stepcounter{equation}\begin{equation}\tag{U-01}\label{eq:U-01}
+\begin{aligned}
+\Delta&=r^2-16\alpha\kappa^2\eta^2,\\
+E_V&=\frac{2NV_3r}{3\kappa^2}(\Delta V+48\alpha\kappa^2H\eta^2),\\
+V_\ast&=-48\alpha\kappa^2H\eta^2/\Delta\qquad(\Delta\ne0).
+\end{aligned}
 \end{equation}
-and the $Weyl^2$ term contributes nothing to the isotropic equations for
-$r(t)$ and $N(t)$.  We call this property \emph{isotropic Weyl silence}.
 
-This silence does not imply that the $Weyl^2$ dynamics is ghost-free.  The
-isotropic sector does not probe the spin-2 anisotropic perturbations, so a
-broader test on a homogeneous anisotropic local jet is required.
-
-\subsection{Anisotropic Spin-2 Activation}
-\label{sec:weyl:activation}
-
-Consider a local jet along the traceless symmetric basis $T_A$ ($A=1,\ldots,5$).
-In the quadratic acceleration sector,
-\begin{equation}
-  L_{W,\mathrm{jet}}
-  = \tfrac{1}{2}C\sum_A\ddot q_A^2
-    + D\,\dot N\sum_A\dot q_A\ddot q_A
-    + \text{lower-derivative terms},
+\stepcounter{equation}\begin{equation}\tag{U-02}\label{eq:U-02}
+\begin{aligned}
+L_{\rm TF}^{[0:2]}&=L_{\rm eff}+\frac{V_3Nr\Delta}{3\kappa^2}(V-V_\ast)^2,\\
+L_{\rm eff}^{\rm iso}&=\frac{3V_3Nr(1-\eta^2)}{\kappa^2}
+-\frac{3V_3r^3\dot r^2}{\kappa^2N\Delta}-\frac{12\alpha V_3r\dot\eta^2}{N},\\
+B_{\rm eff}&=\frac{48\alpha V_3r^2\dot r\eta^2}{N\Delta}+6\theta V_3r^2\eta.
+\end{aligned}
 \end{equation}
-with coefficients
-\begin{equation}
-  C = \frac{4V_3\alpha r^3}{N^3}, \qquad
-  D = -\frac{4V_3\alpha r^3}{N^4}.
+
+The shape density in $L_{\rm eff}$ is unchanged. The same combination appears in its conformal-time operator O-01, $C_{\rm TF}=V_3\Delta/\kappa^2$: on $\Delta=0$ the second-derivative coefficient of the TF shape operator vanishes, while its fourth-derivative coefficient $4\alpha V_3$ does not. Pulling back the original endpoint data also requires $\delta V_\ast=0$, which depends on $\delta\dot r$ and $\delta N$; Appendix B derives the boundary pullback.
+
+On $\Delta=0$, $r>0$ implies $\alpha>0$ and $\eta\ne0$. The undivided equation $E_V=0$ forces $H=0$. A stationary configuration that stayed on this locus for an interval would have constant $r$ and $\eta$, and its axial equation would reduce to
+
+\stepcounter{equation}\begin{equation}\tag{U-03}\label{eq:U-03}
+E_\eta=-\frac{2V_3Nr\eta}{3\kappa^2}
+\left(9+16\alpha\kappa^2V^2+24\alpha\kappa^2\sum_A\sigma_A^2\right)\ne0.
 \end{equation}
-The acceleration Hessian is therefore
-\begin{equation}
-  H_{AB}^{\mathrm{acc}}
-  = \frac{\partial^2 L_{W,\mathrm{jet}}}{\partial\ddot q_A\,\partial\ddot q_B}
-  = \frac{4V_3\alpha r^3}{N^3}\,\delta_{AB}.
+
+Thus no real stationary interval of this quadratic action can remain on $\Delta=0$. An isolated crossing behaves differently. At $\Delta=H=0$, differentiating the undivided vector equation and imposing the isotropic lapse equation gives
+
+\stepcounter{equation}\begin{equation}\tag{U-04}\label{eq:U-04}
+\frac{\ddot r}{N}=\frac{2rV\dot\eta}{3\eta},\qquad
+1-\eta^2+4\alpha\kappa^2(D_t\eta)^2=0.
 \end{equation}
-For $\alpha\neq0$ this has rank~5: all five canonical spin-2 directions are
-activated.  A $\dot N$-containing witness is also present.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=1.0\textwidth]{figures/fig3_hessian_rank.png}
-  \caption{LCW spin-2 acceleration Hessian rank.  The $\alpha=0$ baseline has
-    zero spin-2 acceleration Hessian, while the $\alpha\neq0$ LC Weyl-source
-    branch has rank five and a lapse-sensitive $\PX$ witness.  The diagram is
-    a local homogeneous spin-2 jet diagnostic.}
-  \label{fig:hessian_rank}
-\end{figure}
+In the isotropic reduced TF equations, a local transverse crossing is established by the following initial data, in units $\alpha=\kappa=N=1$ and with equations divided by $V_3$. The gauge $N=1$ is imposed after deriving the lapse equation.
 
-\subsection{Restricted Ostrogradsky Diagnostic}
-\label{sec:weyl:ostrogradsky}
-
-In the restricted jet, define
-\begin{equation}
-  P_{X,A} = C\ddot q_A + D\,\dot N\,\dot q_A.
+\stepcounter{equation}\begin{equation}\tag{U-05}\label{eq:U-05}
+\begin{aligned}
+(r,\eta,V,\dot\eta)&=(4\sqrt2,\sqrt2,0,\tfrac12),\qquad \dot r=0,\\
+(\dot V,\ddot r,\ddot\eta)&=(-\tfrac3{32},0,\tfrac{\sqrt2}{4}),\qquad
+\dot\Delta=-16\sqrt2\ne0.
+\end{aligned}
 \end{equation}
-Inverting for $\alpha\neq0$ gives
-\begin{equation}
-  \ddot q_A
-  = \frac{N^3}{4V_3\alpha r^3}\,P_{X,A}
-    + \frac{\dot N}{N}\,\dot q_A.
-\end{equation}
-This is not a full Dirac--Bergmann closure, but it demonstrates that the
-$\alpha\neq0$ branch carries a higher-derivative and lapse-sensitive witness
-in the local jet.
 
-\subsection{The LCW-HD-LD Obstruction Class}
-\label{sec:weyl:class}
-
-We call the obstruction identified above the \textbf{LCW-HD-LD class} (full
-expansion on first occurrence: \emph{lapse-sensitive higher-derivative
-homogeneous spin-2 obstruction class}).  It is characterised by three
-conditions:
-
-\begin{table}[H]
-\centering
-\begin{tabular}{ll}
-\toprule
-Item & Statement \\
-\midrule
-Isotropic sector & Conformally silent \\
-Homogeneous spin-2 local jet & Acceleration Hessian rank~5 for $\alpha\neq0$ \\
-Lapse sensitivity & $\dot N$ witness present in restricted canonical diagnostic \\
-\bottomrule
-\end{tabular}
-\caption{Characterisation of the LCW-HD-LD obstruction class.}
-\label{tab:lcw}
-\end{table}
-
-For $\alpha=0$ the Weyl sector vanishes and this class is not triggered.
-The $\alpha=0$ EC+NY main baseline of Section~\ref{sec:hamiltonian} is
-therefore not included in the obstruction.
-
-\subsection{Scope and Restrictions}
-\label{sec:weyl:scope}
-
-\begin{itemize}
-  \item This section does not claim a $Weyl^2$ ghost-free theorem.
-  \item A choice $\alpha<0$ changes the sign of the Hessian but not the
-        derivative order or the lapse witness; it is not treated as a
-        stability rescue.
-  \item Full Dirac--Bergmann constraint closure is outside the scope of this
-        paper.
-  \item The finite-amplitude anisotropic Hamiltonian is left to future work.
-\end{itemize}
+Appendix B solves $E_V$ for $\dot r$ instead of $V$, then solves the remaining equations for $(\dot V,\ddot\eta)$ with nonzero determinant and propagates the lapse constraint. This supplies a smooth local reduced background through U-05. Section 8 uses this background to test independent connection variations.

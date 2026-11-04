@@ -1,119 +1,57 @@
-%==============================================================================
-% Section 2: Conventions and Legacy Index Map
-%==============================================================================
-\section{Conventions and Legacy Index Map}
-\label{sec:conventions}
+\section{Geometry, action and variational domain}
 
-This section fixes the Lorentzian conventions used throughout the paper.
-Detailed convention tables are collected in Appendix~\ref{app:A}; the main
-text gives only the minimum needed for the calculations.
+\label{sec02}
 
-\subsection{Signature, Frame, and Orientation}
-\label{sec:conventions:signature}
+Use an oriented orthonormal frame with signature $(-,+,+,+)$, $\epsilon_{0123}=+1$ and $\epsilon^{0123}=-1$. The positive volume form is $e^{0123}$. For $r,N>0$, the left-invariant forms below normalize the physical radius to $r$. Repeated spatial indices in the structure equation are summed; each cyclic spatial wedge thus has coefficient two.
 
-The signature is
-\begin{equation}
-  \eta_{ab} = \mathrm{diag}(-1,+1,+1,+1).
+\stepcounter{equation}\begin{equation}\tag{G-01}\label{eq:G-01}
+\begin{aligned}
+e^0&=N\,dt,& e^i&=r\sigma^i,& d\sigma^i&=\epsilon_{ijk}\sigma^j\wedge\sigma^k,\\
+V_{3}&=2\pi^2,& D_{t}&=N^{-1}d/dt,& H&=\dot r/(Nr).
+\end{aligned}
 \end{equation}
-Frame indices are $a,b,\ldots=0,1,2,3$; spatial frame indices are
-$i,j,k=1,2,3$.  Time corresponds to $a=0$.
 
-The orientation is fixed by
-\begin{equation}
-  \epsilon_{0123} = +1, \qquad \epsilon^{0123} = -1.
+Define geometric torsion by Cartan's first equation. The spatial formula is for cyclic $(i,j,k)=(1,2,3)$ and its cyclic permutations, without an additional sum over the displayed wedge. All amplitudes are real, and $V/3$ denotes the vector-torsion frame component.
+
+\stepcounter{equation}\begin{equation}\tag{G-02}\label{eq:G-02}
+T^a=de^a+\omega^a{}_{b}\wedge e^b,\qquad
+T^0=0,\qquad T^i=\frac V3 e^{0i}+\frac{2\eta}{r}e^{jk}.
 \end{equation}
-The sign flip for the raised epsilon follows from $\eta^{00}=-1$.
-The epsilon symbol and the epsilon tensor are distinguished throughout.
 
-\subsection{Coframe Ansatz}
-\label{sec:conventions:coframe}
-
-The Lorentzian closed-FLRW coframe is
-\begin{equation}
-  e^0 = N(t)\,dt, \qquad e^i = r(t)\,\sigma^i,
+\stepcounter{equation}\begin{equation}\tag{G-03}\label{eq:G-03}
+\begin{aligned}
+a&=(1-\eta)/r,& b&=H-V/3,\\
+\omega^0{}_{i}&=\omega^i{}_{0}=b e^i,&
+\omega^i{}_{j}&=a\epsilon_{ijk}e^k.
+\end{aligned}
 \end{equation}
-where $\sigma^i$ are the left-invariant 1-forms on $\Sthree\simeq SU(2)$,
-normalised so that
-\begin{equation}
-  \int_{\Sthree}\sigma^1\wedge\sigma^2\wedge\sigma^3 = V_3.
+
+Substitution of G-03 into G-02 gives the stated torsion. Differentiating the same connection before any static restriction gives the four curvature blocks below.
+
+\stepcounter{equation}\begin{equation}\tag{G-04}\label{eq:G-04}
+\begin{aligned}
+R^a{}_{b}&=d\omega^a{}_{b}+\omega^a{}_{c}\wedge\omega^c{}_{b},\\
+R^0{}_{i}&=x e^{0i}+w e^{jk},& R^j{}_{k}&=z e^{0i}+y e^{jk},\\
+x&=D_{t}b+Hb,& y&=b^2+(1-\eta^2)/r^2,\\
+z&=-\dot\eta/(Nr),& w&=2b\eta/r,\qquad R=6(x+y).
+\end{aligned}
 \end{equation}
-The unit-round normalisation gives $V_3=2\pi^2$.
 
-\subsection{$S^3$ Curvature Normalisation}
-\label{sec:conventions:s3norm}
+With constant $\theta$, the three curvature-square actions share the EC scalar and the complete Nieh--Yan term. We take $\kappa^2>0$ and real $\alpha$. Sections 3--4 give the boundary-value problem for $\alpha=0$ with fixed endpoint radius and torsion amplitudes. Section 6 gives the quadratic shape action and its endpoint conditions for general coupling.
 
-The principal convention is the unit-round $\Sthree$ normalisation,
-\begin{equation}
-  {}^{(3)}R = \frac{6\chi}{r^2}, \qquad \chi = 1.
+\stepcounter{equation}\begin{equation}\tag{G-05}\label{eq:G-05}
+\begin{aligned}
+S_{X}&=\int_M e^{0123}\left(\frac{R_{\mathrm{EC}}}{2\kappa^2}+\alpha I_{X}\right)
++\theta\int_M dQ+S_{\mathrm{GHY}},\\
+Q&=e^a\wedge T_{a},\qquad
+dQ=T^a\wedge T_{a}-e^a\wedge e^b\wedge R_{ab}.
+\end{aligned}
 \end{equation}
-Earlier DPPU computations often use $\chi=4$.  The two conventions are related
-by the replacement $\chi\to4\chi$; they encode the same curvature geometry
-and do not affect the branch status.  In tables where a comparison with
-earlier conventions is needed, the value $\chi=4$ is shown explicitly.
 
-\subsection{Hodge Dual}
-\label{sec:conventions:hodge}
-
-For a 2-form $\omega$ in Lorentzian 4D,
-\begin{equation}
-  {*}{*}\,\omega = -\omega.
+\stepcounter{equation}\begin{equation}\tag{G-06}\label{eq:G-06}
+I_{\mathrm{LC}}=W_{\mathrm{LC}\,abcd}W_{\mathrm{LC}}^{abcd},\quad
+I_{\mathrm{IRR}}=W_{\mathrm{EC}\,abcd}W_{\mathrm{EC}}^{abcd},\quad
+I_{\mathrm{TF}}=(\mathrm{TF}R)_{abcd}(\mathrm{TF}R)^{abcd}.
 \end{equation}
-The self-dual / anti-self-dual decomposition therefore requires complexification:
-\begin{equation}
-  \omega^{\pm} = \tfrac{1}{2}(\omega \mp i\,{*}\omega), \qquad
-  {*}\omega^{\pm} = \pm i\,\omega^{\pm}.
-\end{equation}
-This differs from the real SD/ASD decomposition in the Euclidean DPPU papers.
-The difference affects only the interpretive Appendix~\ref{app:H}.
 
-\subsection{Riemann Convention}
-\label{sec:conventions:riemann}
-
-The Riemann tensor follows the existing DPPU sign convention:
-\begin{equation}
-  R^a{}_{\!bcd}
-  = \partial_c\Gamma^a{}_{\!db}
-  - \partial_d\Gamma^a{}_{\!cb}
-  + \Gamma^a{}_{\!ce}\Gamma^e{}_{\!db}
-  - \Gamma^a{}_{\!de}\Gamma^e{}_{\!cb}.
-\end{equation}
-The global sign of the bulk Nieh--Yan exact-form identity depends on this
-curvature convention and is tracked explicitly in Appendix~\ref{app:F}.
-
-\subsection{Torsion Conventions}
-\label{sec:conventions:torsion}
-
-The Einstein--Cartan connection decomposes as
-\begin{equation}
-  \omega^a{}_{\!b} = \bar\omega^a{}_{\!b} + K^a{}_{\!b},
-\end{equation}
-and the torsion 2-form is
-\begin{equation}
-  T^a = de^a + \omega^a{}_{\!b}\wedge e^b.
-\end{equation}
-Here $K^a{}_{\!b}$ is the contortion.  No torsion kinetic term is introduced.
-The variables $\eta(t)$ and $V(t)$ may depend on time but their canonical
-momenta are primary constraints, so they are auxiliary variables.
-
-\subsection{Legacy Index Map}
-\label{sec:conventions:indexmap}
-
-In the Euclidean DPPU convention the Euclidean $S^1$ fibre occupies frame
-index $a=3$ and the spatial indices are $0,1,2$.  In the present Lorentzian
-convention the time direction is $a=0$ and the spatial indices are $1,2,3$.
-The correspondence is
-\begin{equation}
-  a_{\mathrm{new}} = (a_{\mathrm{old}} + 1) \bmod 4.
-\end{equation}
-This map is an odd permutation of $(0,1,2,3)$, so epsilon tensors and Hodge
-duals from the Euclidean tables cannot be carried over by simple relabelling.
-The full correspondence table is given in Appendix~\ref{app:A}.
-
-\subsection{Scope of Conventions}
-\label{sec:conventions:scope}
-
-The above conventions are fixed for the entire paper.  All subsequent branch
-classifications are stated under these conventions.  Changing the signature,
-the Riemann sign, or the $\Sthree$ normalisation would alter signs and
-coefficients but would not change the subject of the claims, which are
-restricted to the present convention.
+Here IRR is the ten-component irreducible Weyl projection defined in Appendix A; TF is the twenty-component Ricci-tracefree remainder for a general metric-compatible curvature. Sections 3--5 use the isotropic family G-02. Sections 6--7 vary the coframe and the two frame-defined torsion amplitudes within this family. Section 8 varies the remaining connection components independently at fixed coframe. These variational domains are specified separately from the geometric definition of the connection.

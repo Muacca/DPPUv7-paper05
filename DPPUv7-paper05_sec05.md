@@ -1,111 +1,91 @@
-## 5. Boundary variational consistency: EH/GHY lemma and endpoint BC
+# 5. 時間依存曲率と相対端点量
 
-Lorentzian interval $[t_i,t_f]$ を持つ minisuperspace では、total derivative を単に除外するのではなく、境界 functional と endpoint boundary conditions を明示する必要がある。本節では EH/GHY sector と Nieh-Yan endpoint sector を分離して述べる。
+NY密度とPontryagin密度を正の体積形式の係数として定義し、内部添字対を全総和する。
 
-![Fig. 2 — Spacetime cylinder](LaTeX/figures/fig2_boundary_geometry.png)
-
-**Fig. 2: Spacetime cylinder, EH/GHY lemma, and oriented Q_NY endpoint**
-
-### 5.1 EH/GHY lemma
-
-Appendix B.2 の direct Ricci-scalar reduction から分離される total derivative は
+式(C-01)。
 
 $$
-B_{\rm EH}
-=\frac{3V_3r^2\dot r}{\kappa^2N}.
+\begin{aligned}
+Q&=\frac{6\eta}{r}e^{123},& Q_{\Sigma}&=6V_{3}r^2\eta,\\
+dQ&=\mathcal N e^{0123},& \mathcal N&=\frac{6(2\eta\dot r+r\dot\eta)}{Nr^2},\\
+\sum_{a,b}R_{ab}\wedge R^{ab}&=\mathcal P e^{0123},&
+\mathcal P&=12(yz-xw).
+\end{aligned}
 $$
 
-一方、constant- $t$ slice の induced metric は $h_{ij}=r^2\gamma_{ij}$ であり、future normal $n=N^{-1}\partial_t$ を用いると
+外積を直接取ると  $`T^a\wedge T_{a}=(4V\eta/r)e^{0123}`$  を得る。曲率側の同じ項は完全NYの組合せで相殺し、C-01の微分が残る。Pontryagin密度では三つのboost対が  $`-12xw`$ 、三つの回転対が  $`12yz`$  を与える。これらの式により静的・時間依存profileの局所密度とslice量が定まる。
+
+区間の恒等式には同一接続の局所Chern–Simons primitiveを用いればよい。以下のmatrix traceの定義で、slice値と微分は次のとおりである。
+
+式(C-02)。
 
 $$
-K_{ij}=\frac{\dot r}{Nr}h_{ij},\qquad
-K=\frac{3\dot r}{Nr}.
+\begin{aligned}
+\mathrm{CS}_{\mathcal P}&=-\mathrm{tr}\left(\omega\wedge d\omega+\frac23\omega\wedge\omega\wedge\omega\right),\\
+\int_{\Sigma}\mathrm{CS}_{\mathcal P}&=V_{3}\Phi,&
+\Phi&=8-12\eta+4\eta^3-12\eta r^2b^2,\\
+\frac d{dt}\Phi&=Nr^3\mathcal P,&
+\int_{M}\mathcal P e^{0123}&=V_{3}[\Phi]_{i}^{f}.
+\end{aligned}
 $$
 
-したがって GHY slice functional は
+多項式を微分し  $`D_{t}b=x-Hb`$  を用いると、C-01が項ごとに再現される。定数項はframeの選択によって固定される。端点primitiveが等しいと全積分は零となり、その間の局所密度は非零になり得る。図2は指定したoff-shell profileでこの関係を示す。
+
+式(C-03)。
 
 $$
-S_{\rm GHY}[\Sigma_t]
-=\frac{1}{\kappa^2}\int_{\Sigma_t}\sqrt{h}\,K
-=\frac{3V_3r^2\dot r}{\kappa^2N}
-=B_{\rm EH}.
+r=N=1,\quad V=\dot V=\dot r=\ddot r=\dot N=0,\quad
+\eta=\tfrac12,\quad \dot\eta=1
+\quad\Longrightarrow\quad \mathcal P=-9,\quad\mathcal N=6.
 $$
 
-向き付き境界では
+C-03は動的密度が非零となる純軸性の例である。相補的な縮約として、形式添字対をLorentz計量で上げた内部双対スカラーを用いる。
+
+式(C-04)。
 
 $$
-S_{\rm GHY,\partial}
-=B_{\rm EH}(t_f)-B_{\rm EH}(t_i)
+\mathcal B=\frac1{16}\epsilon^{abef}R_{abcd}R_{ef}{}^{cd}=3(wy-xz).
 $$
 
-となる。これは Section 4 の bulk action と整合する。
+| 族 | NY / Pontryagin | 内部スカラー / slice量 |
+| --- | --- | --- |
+| 静的：全時間微分が零 | $`\mathcal N=\mathcal P=0`$ | $`\mathcal B=3wy`$ 、 $`Q_{\Sigma}`$  は非零可 |
+| 動的AX： $`V=0`$ | 両者とも一般に非零 | $`\mathcal B`$  も一般に非零、C-01–04 |
+| 動的VT： $`\eta=\dot\eta=0`$ | $`\mathcal N=\mathcal P=0`$ | $`\mathcal B=Q_{\Sigma}=0`$ |
+| 動的MX | 両者とも一般に非零 | C-01–04の異なる式 |
+| 補助場shell：恒等的に  $`\eta=V=0`$ | $`\mathcal N=\mathcal P=0`$ | $`\mathcal B=Q_{\Sigma}=0`$  |
 
-### 5.2 Boundary variation
+静的AXおよびVTでは  $`\mathcal B=0`$ 、静的MXでは  $`\mathcal B\ne0`$  となり得る。任意のtorsionless profileは補助場shellの行に含まれる。AX・VT・MXは指定族の軸性・ベクトル・混合振幅を表す。
 
-GHY completion 後の EH sector の boundary variation は、最小変数集合では
+![fig2_dynamic_pulse](LaTeX/figures/fig2_dynamic_pulse.png)
 
-$$
-\delta(S_{\rm EH}+S_{\rm GHY})_{\partial}
-=-\frac{6V_3r\dot r}{\kappa^2N}\,\delta r
-$$
+区間  $`[-2,2]`$  のoff-shell pulse  $`\eta=(2/5)e^{-t^2}`$ 、 $`r=N=1`$ 、 $`V=0`$ 。局所NY・Pontryagin密度は非零だが、端点primitiveが等しいため全積分は零となる。primitiveの縦軸は  $`V_{3}`$  で除している。
 
-の形に整理される。したがって endpoint data として $\delta r=0$ を課す Dirichlet strategy は EH endpoint variation を消し、境界変分として整合する。lapse $N$ は variation 前に gauge fixing しないが、GHY-completed first-order boundary variation には独立の $\delta N$ endpoint datum は現れない。
 
-### 5.3 Nieh-Yan endpoint channel
 
-Nieh-Yan exact-form identity [7] に対応する primitive を
+同じcoframeのLC接続 $`\bar\omega`$ を参照に選ぶと、相対primitiveを構成できる。 $`K=\omega-\bar\omega`$ 、 $`\bar D K=dK+\bar\omega\wedge K+K\wedge\bar\omega`$ と置く。 $`\mathcal P(\omega)e^{0123}=-\mathrm{tr}(R\wedge R)`$ の規約で、次の形式を定める。
 
-$$
-Q_{\rm NY}=e^a\wedge T_a
-$$
-
-と定義する。
-
-この exact-form statement は、Appendix F.4 の frame-curvature sign convention と一緒に読む。現在の convention では AX/MX の bulk identity に全体符号の反転が現れるが、これは exactness failure ではなく、endpoint functional の向き付き差には影響しない。
-
-AX/MX では off shell に
+式(T-01)。
 
 $$
-\int_{\Sigma_t}Q_{\rm NY}=6V_3r(t)^2\eta(t)
+\begin{aligned}
+\mathcal T_{\mathcal P}(\omega,\bar\omega)
+&=-2\mathrm{tr}(K\wedge\bar R)-\mathrm{tr}(K\wedge\bar D K)
+-\tfrac23\mathrm{tr}(K\wedge K\wedge K),\\
+d\mathcal T_{\mathcal P}&=-\mathrm{tr}(R\wedge R)+\mathrm{tr}(\bar R\wedge\bar R).
+\end{aligned}
 $$
 
-を持ち、VT ではゼロである。したがって oriented endpoint contribution は
+導出には $`\omega_{s}=\bar\omega+sK`$ を用いる。この曲率は $`R_{s}=\bar R+s\bar D K+s^2K\wedge K`$ である。Bianchi恒等式とtraceの巡回性から $`\partial_{s}[-\mathrm{tr}(R_{s}\wedge R_{s})]=-2d\mathrm{tr}(K\wedge R_{s})`$ が従い、 $`s=0`$ から $`1`$ まで積分するとT-01を得る。同時local Lorentz変換では $`K`$ 、 $`\bar R`$ 、 $`\bar D K`$ が共役変換するので、相対形式は不変である。
+
+式(T-02)。
 
 $$
-\Delta Q_{\rm NY}
-=6V_3\left(r_f^2\eta_f-r_i^2\eta_i\right)
+\int_{\Sigma}\mathcal T_{\mathcal P}
+=V_{3}(\Phi-8)=V_{3}(-12\eta+4\eta^3-12\eta r^2b^2),\qquad
+\int_{\Sigma}\mathrm{CS}_{\mathcal P}(\bar\omega)=8V_{3}.
 $$
 
-である。この boundary functional は $P_{\rm form}$ とは別の対象であり、 $P_{\rm form}=0$ から off-shell triviality は従わない。
+等方LCのPontryagin密度は零であり、T-02の時間微分はC-02と同じ密度を与える。相対slice値は参照接続で零となる。この量は同じframeの同定を用いて二つの接続を比較する端点量であり、量子化電荷の割当ては行わない。
 
-### 5.4 Endpoint boundary conditions
-
-本稿の既定 endpoint condition は
-
-$$
-\delta r=\delta\eta=\delta V=0
-\qquad\text{at}\qquad t_i,t_f
-$$
-
-である。この condition のもとでは
-
-$$
-\delta\Delta Q_{\rm NY}=0
-$$
-
-となり、Nieh-Yan endpoint channel は variation principle と両立する。代替として $\delta Q_{\rm NY}=0$ または $Q_{\rm NY}=0$ を境界条件として課す flux-type strategy も考えられるが、AX/MX ではより制約的である。詳細は Appendix G に置く。
-
-### 5.5 Boundary placement
-
-本稿では
-
-- EH/GHY matching と Dirichlet endpoint strategy を main text の boundary lemma として扱う。
-- $Q_{\rm NY}$ の orientation, sign convention, exact-form relation は Appendix F に置く。
-- $Weyl^2$ boundary completion は本稿の main branch では扱わず、future work とする。
-
-### 5.6 射程と制限
-
-- total derivative を bulk-only として除外することは本稿の main strategy ではない。
-- $Q_{\rm NY}$ endpoint channel は Hamiltonian admissibility を単独で決定するものではない。
-- $P_{\rm form}=0$ は $Q_{\rm NY}=0$ を含意しない。
-- $Weyl^2$ boundary completion は Section 7 の local obstruction statement を消すためには用いない。
+[論文の入口](README_ja.md) / [参考文献](REFERENCES.md)

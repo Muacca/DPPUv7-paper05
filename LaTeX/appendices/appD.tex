@@ -1,152 +1,26 @@
-%==============================================================================
-% Appendix D: Weyl-Squared Local-Jet Diagnostic and ECW Non-Cancellation
-%==============================================================================
-\section{Weyl-Squared Local-Jet Diagnostic and ECW Non-Cancellation}
-\label{app:D}
+\section{Independent-connection equations at first shape order}
+\label{appD}
 
-This appendix supplements Sections \ref{sec:weyl} and \ref{sec:branches}.
+Use six ordered bivectors $(01,02,03,12,13,23)$ and list the 36 curvature entries $\rho_{(ab)(cd)}=R_{abcd}$ with $a<b$ and $c<d$. Pair symmetry is not assumed. The full Lorentz norm uses $M_{(ab)(cd),(ab)(cd)}=4s_as_bs_cs_d$. The two projection matrices $\Pi_X$ are obtained by applying A-01--02 to each antisymmetric-pair basis tensor. Therefore the gradient of the square is
 
-\subsection{Conformal Silence}
-\label{app:D:silence}
-
-On isotropic FLRW,
-\begin{equation}
-  C_{\mu\nu\rho\sigma} = 0,
+\stepcounter{equation}\begin{equation}\tag{X-04}\label{eq:X-04}
+I_X=\rho^T\Pi_X^TM\Pi_X\rho,\qquad
+\frac{\partial I_X}{\partial\rho}=2\Pi_X^TM\Pi_X\rho.
 \end{equation}
-so
-\begin{equation}
-  \int\!\sqrt{|g|}\,C^2 = 0.
+
+This formula includes the adjoint of the projection explicitly. For an independent connection perturbation $J^a{}_{bk}$ at fixed coframe, differentiate K-03:
+
+\stepcounter{equation}\begin{equation}\tag{X-05}\label{eq:X-05}
+\begin{aligned}
+\delta R^a{}_{bcd}&=\frac{\delta_{c0}}N\dot J^a{}_{bd}-\frac{\delta_{d0}}N\dot J^a{}_{bc}
++J^a{}_{be}C^e{}_{cd}\\
+&\quad+J^a{}_{ec}\Gamma^e{}_{bd}+\Gamma^a{}_{ec}J^e{}_{bd}
+-J^a{}_{ed}\Gamma^e{}_{bc}-\Gamma^a{}_{ed}J^e{}_{bc}.
+\end{aligned}
 \end{equation}
-This is a silence statement; it is not a stability theorem.
 
-\subsection{Canonical Spin-2 Quintet}
-\label{app:D:quintet}
+Write $\rho=\rho_0+\varepsilon\rho_1$ and $\delta\rho=\delta\rho_0+\varepsilon\delta\rho_1$. The first shape-order variation of the square is $2(\Pi_X\rho_1)^TM\Pi_X\delta\rho_0+2(\Pi_X\rho_0)^TM\Pi_X\delta\rho_1$. Insert $C^{[0]},C^{[1]}$ from S-03 and their Koszul connections plus the background contortion. For each of the 24 lower-antisymmetric connection directions, multiply by $V_3Nr^3$, add the scalar variation and integrate its $\dot J$ coefficient once. This constructs all connection Euler components.
 
-Let $T_A$ be a traceless symmetric orthonormal basis with
-$\tr(T_A)=0$, $\tr(T_AT_B)=\delta_{AB}$.
-The local jet is evaluated at $q_A=0$ retaining terms quadratic in $\ddot q_A$
-and lapse-derivative couplings.  For all five single-component directions:
-\begin{equation}
-  H_{AA}^{\mathrm{acc}} = \frac{4V_3\alpha r^3}{N^3},
-  \qquad
-  \frac{\partial^3 L}{\partial\dot N\,\partial\dot q_A\,\partial\ddot q_A}
-  = -\frac{4V_3\alpha r^3}{N^4}.
-\end{equation}
-At this quadratic isotropic point, mixed Hessian entries vanish:
-\begin{equation}
-  H_{AB}^{\mathrm{acc}} = 0, \qquad A\neq B.
-\end{equation}
-This is not a statement about arbitrary finite-amplitude spin-2 mixing.
+The temporal connection components and antisymmetric parts of the two spatial three-by-three matrices are the four vector representations. Their first-order sources vanish, as do the traces of the spatial matrices. Contracting the remaining symmetric tracefree parts with K-01 yields the ten sources. Rotational covariance makes each map from shape spin 2 to connection spin 2 proportional to the identity in the five-dimensional basis. Transforming the single-component coefficients to $\tau,u_A,z_A$ gives X-02 in all five directions. This derivation retains the background--variation cross term even when the background TF curvature is nonzero.
 
-\subsection{Restricted Ostrogradsky Variables}
-\label{app:D:ostrogradsky}
-
-The representative local Lagrangian is
-\begin{equation}
-  L_{W,\mathrm{jet}}
-  = \tfrac{1}{2}C\sum_A\ddot q_A^2
-    + D\,\dot N\sum_A\dot q_A\ddot q_A + \cdots,
-\end{equation}
-with
-\begin{equation}
-  C = \frac{4V_3\alpha r^3}{N^3}, \qquad
-  D = -\frac{4V_3\alpha r^3}{N^4}.
-\end{equation}
-Define
-\begin{equation}
-  P_{X,A} = C\ddot q_A + D\,\dot N\,\dot q_A.
-\end{equation}
-For $\alpha\neq0$ this is invertible:
-\begin{equation}
-  \ddot q_A
-  = \frac{N^3 P_{X,A}}{4V_3\alpha r^3}
-    + \frac{\dot N}{N}\,\dot q_A.
-\end{equation}
-The appearance of $\dot N$ is the lapse-sensitive witness of the LCW
-obstruction class.
-
-\subsection{LCW-HD-LD Class}
-\label{app:D:lcw}
-
-\begin{table}[H]
-\centering
-\begin{tabular}{ll}
-\toprule
-Condition & Value \\
-\midrule
-Weyl coupling & $\alpha\neq0$ \\
-Isotropic branch & Weyl silent \\
-Spin-2 acceleration Hessian & rank~5 \\
-Lapse witness & present \\
-Diagnostic level & local homogeneous jet \\
-\bottomrule
-\end{tabular}
-\caption{Characterisation of the LCW-HD-LD class.  The only window that
-  remains admissible is $\alpha=0$.}
-\label{tab:app:D:lcw}
-\end{table}
-
-\subsection{EC Weyl-Source Comparison}
-\label{app:D:ecw}
-
-For EC Weyl-source branches, we test whether torsion terms cancel the LCW
-metric witness in the local jet.  In this paper's local jet, the ECW-minus-LCW
-contribution does not cancel $H_{AA}^{\mathrm{acc}}$ or the $\dot N$ terms.
-The LCW witness is therefore retained in all three modes AX, VT, MX.
-
-\subsection{Mode Classification}
-\label{app:D:modes}
-
-\begin{table}[H]
-\centering
-\begin{tabular}{llll}
-\toprule
-Mode & Metric witness & Torsion-momentum witness & Result \\
-\midrule
-AX & retained & present & quarantine strengthened \\
-VT & retained & absent  & quarantine retained \\
-MX & retained & present & quarantine strengthened \\
-\bottomrule
-\end{tabular}
-\caption{Mode-level ECW non-cancellation classification.}
-\label{tab:app:D:modes}
-\end{table}
-
-In AX and MX, torsion-velocity terms add local canonical witnesses.  In VT
-these additional torsion-momentum terms are absent, but the original lapse
-witness remains and companion $\PQ$ terms appear.
-
-\subsection{ECW Non-Cancellation Criterion Check}
-\label{app:D:criterion}
-
-The criterion asks whether the ECW torsion modes cancel both the spin-2
-acceleration Hessian witness and the lapse-sensitive $\dot N$ witness of the
-LCW branch.  The answer follows from three local facts:
-\begin{enumerate}
-  \item The LCW branch has a non-zero spin-2 acceleration Hessian and lapse
-        witness for $\alpha\neq0$.
-  \item Replacing the LC Weyl source with an EC Weyl source does not subtract
-        these metric witnesses in the AX, VT, or MX local jet.
-  \item The remaining canonical diagnostics show no rescue cancellation:
-        AX/MX add torsion-momentum witnesses, and VT retains the LCW $\PX$
-        witness and carries $\PQ$ companion witnesses.
-\end{enumerate}
-
-This criterion check does not solve the full time-dependent
-auxiliary-breakdown structure of the torsion variables.  The strong problem is
-left to future work; what the present paper requires is only the weak but
-directly checkable statement that the metric witness is retained and
-canonical non-cancellation holds.
-
-Within the tested local homogeneous spin-2 jet, all three EC Weyl-source modes
-are therefore separated from the $\alpha=0$ baseline.
-
-\subsection{Remarks}
-\label{app:D:remarks}
-
-\begin{itemize}
-  \item This result is not a full finite-amplitude theorem.
-  \item This result is not a full Dirac--Bergmann ghost theorem.
-  \item VT is not classified as torsion-auxiliary breakdown in this jet.
-  \item The $\alpha=0$ EC+NY branch is excluded from the quarantine.
-\end{itemize}
+For the TF non-equivalence example, U-06--07 supply a smooth local isotropic background. On it O-01 is a regular linear fourth-order equation, so the initial value and first three derivatives can be independently prescribed. With the data used in X-03, $q=q'=q''=0$ and $q^{(3)}=(r/N)^3d^3q/dt^3=128\sqrt2$ at the initial point. Thus $E_{U_1}/V_3=NE_{u_1}/V_3=-512\sqrt2$. The retained equation fixes the fourth derivative; it is zero at that point. The other retained linear equations and all background connection equations vanish there. A local retained linear solution therefore exists but cannot satisfy the full connection equations, already at its initial point. This is a first-order shape statement on the reduced isotropic TF background.
